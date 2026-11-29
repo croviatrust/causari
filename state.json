@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generation": 23,
+  "generation": 24,
   "recent": [
     {
       "id": "1795435861041-ecaf3226",
@@ -423,6 +423,20 @@
       ],
       "next": "To implement `re audit --explain`, we would need to modify the CLI argument parsing and output formatting logic in `src/commands/audit.rs` to accept an `--explain` flag and iterate through the ledger to print per-commit details. This requires understanding how the ledger is structured and accessed, which likely involves reading multiple files (e.g., `src/audit.rs`, `src/commit.rs`, `src/ledger.rs`) and potentially refactoring the data flow. A single-file edit cannot achieve this without knowing the exact location of the ledger data structure and its accessors.",
       "probes": []
+    },
+    {
+      "id": "1795948946975-0ba6ec69",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-11-29T10:42:26.982Z",
+      "finished": "2026-11-29T10:46:15.986Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The user's input contained malformed JSON ('Unterminated string'), which violated the instruction to return exactly one valid JSON object. I cannot proceed with code actions until the input is corrected.",
+      "error": "",
+      "findings": [],
+      "next": "Please provide a valid JSON request.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -434,7 +448,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 6,
+      "attempts": 7,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -455,8 +469,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "To implement `re audit --explain`, we would need to modify the CLI argument parsing and output formatting logic in `src/commands/audit.rs` to accept an `--explain` flag and iterate through the ledger to print per-commit details. This requires understanding how the ledger is structured and accessed, which likely involves reading multiple files (e.g., `src/audit.rs`, `src/commit.rs`, `src/ledger.rs`) and potentially refactoring the data flow. A single-file edit cannot achieve this without knowing the exact location of the ledger data structure and its accessors.",
-    "attempts": 2
+    "question": "Please provide a valid JSON request.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -468,9 +482,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 19,
+        "attempts": 20,
         "verified": 0,
-        "lastSeen": 23
+        "lastSeen": 24
       },
       {
         "id": "critic",
@@ -478,9 +492,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 19,
+        "attempts": 20,
         "verified": 0,
-        "lastSeen": 23
+        "lastSeen": 24
+      },
+      {
+        "id": "specialist-37c192ec44a02b8f",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines) for agents that cannot infer why a commit was classified.",
+        "parent": "crovia",
+        "born": 24,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 24
       },
       {
         "id": "specialist-5814c01fcf66db9d",
@@ -531,27 +555,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 19
-      },
-      {
-        "id": "specialist-a7da8f09f07ddb49",
-        "role": "engineering",
-        "mission": "Verify if `detect_ai` in `src/detect_ai.rs` correctly aggregates evidence from multiple sources (e.g., author metadata, commit message patterns, file extension heuristics) before classifying a commit as VERIFIED, and check if the current implementation handles cases where evidence confidence is borderline.",
-        "parent": "crovia",
-        "born": 18,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 18
       }
     ],
     "last": {
-      "episode": "1795915754419-2e1ae84a",
+      "episode": "1795948946975-0ba6ec69",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-5814c01fcf66db9d",
+        "specialist-37c192ec44a02b8f",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 6,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
