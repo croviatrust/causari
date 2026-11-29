@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generation": 22,
+  "generation": 23,
   "recent": [
     {
       "id": "1795435861041-ecaf3226",
@@ -401,6 +401,28 @@
       "findings": [],
       "next": "I will implement `re audit --explain` to expose per-commit evidence directly in the CLI output. This requires reading the current audit.rs implementation and modifying it to include detailed commit-level information.",
       "probes": []
+    },
+    {
+      "id": "1795915754419-2e1ae84a",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-11-29T01:29:14.424Z",
+      "finished": "2026-11-29T01:33:41.592Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The codebase structure does not support the requested feature without significant architectural changes that violate the 'one small coherent change' principle and the constraint of editing only existing files.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
+          "note": "The `audit` command currently outputs a summary report. The ledger data containing per-commit evidence (SHA, agent, classification evidence) is stored internally but not exposed in the CLI output format requested by issue #68.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "To implement `re audit --explain`, we would need to modify the CLI argument parsing and output formatting logic in `src/commands/audit.rs` to accept an `--explain` flag and iterate through the ledger to print per-commit details. This requires understanding how the ledger is structured and accessed, which likely involves reading multiple files (e.g., `src/audit.rs`, `src/commit.rs`, `src/ledger.rs`) and potentially refactoring the data flow. A single-file edit cannot achieve this without knowing the exact location of the ledger data structure and its accessors.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -412,7 +434,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 5,
+      "attempts": 6,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -433,8 +455,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "I will implement `re audit --explain` to expose per-commit evidence directly in the CLI output. This requires reading the current audit.rs implementation and modifying it to include detailed commit-level information.",
-    "attempts": 1
+    "question": "To implement `re audit --explain`, we would need to modify the CLI argument parsing and output formatting logic in `src/commands/audit.rs` to accept an `--explain` flag and iterate through the ledger to print per-commit details. This requires understanding how the ledger is structured and accessed, which likely involves reading multiple files (e.g., `src/audit.rs`, `src/commit.rs`, `src/ledger.rs`) and potentially refactoring the data flow. A single-file edit cannot achieve this without knowing the exact location of the ledger data structure and its accessors.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -446,9 +468,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 18,
+        "attempts": 19,
         "verified": 0,
-        "lastSeen": 22
+        "lastSeen": 23
       },
       {
         "id": "critic",
@@ -456,9 +478,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 18,
+        "attempts": 19,
         "verified": 0,
-        "lastSeen": 22
+        "lastSeen": 23
+      },
+      {
+        "id": "specialist-5814c01fcf66db9d",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence directly in CLI output, removing the obstacle where users cannot verify why a specific commit was classified as AI-authored without inspecting raw ledger data.",
+        "parent": "crovia",
+        "born": 23,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 23
       },
       {
         "id": "specialist-9bd1c01cd171f720",
@@ -509,27 +541,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 18
-      },
-      {
-        "id": "specialist-5eb0043c9c835652",
-        "role": "engineering",
-        "mission": "Verify that the `re audit --explain` command can successfully retrieve per-commit evidence (SHA, agent, confidence) for commits classified as VERIFIED in a local ledger, rather than only returning aggregate totals.",
-        "parent": "crovia",
-        "born": 17,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 17
       }
     ],
     "last": {
-      "episode": "1795897383950-347d2ff8",
+      "episode": "1795915754419-2e1ae84a",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-9bd1c01cd171f720",
+        "specialist-5814c01fcf66db9d",
         "critic"
       ],
-      "modelCalls": 6,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
