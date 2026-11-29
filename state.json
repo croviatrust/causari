@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generation": 24,
+  "generation": 25,
   "recent": [
     {
       "id": "1795435861041-ecaf3226",
@@ -437,6 +437,20 @@
       "findings": [],
       "next": "Please provide a valid JSON request.",
       "probes": []
+    },
+    {
+      "id": "1795980569135-10807880",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-11-29T19:29:29.146Z",
+      "finished": "2026-11-29T19:34:03.970Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files; cannot proceed without evidence.",
+      "error": "",
+      "findings": [],
+      "next": "Retry reading src/audit.rs with a smaller scope or check file permissions; if still failing, stop and request manual intervention.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -454,7 +468,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 4,
+      "attempts": 5,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -468,9 +482,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Please provide a valid JSON request.",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "Retry reading src/audit.rs with a smaller scope or check file permissions; if still failing, stop and request manual intervention.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -482,9 +496,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 20,
+        "attempts": 21,
         "verified": 0,
-        "lastSeen": 24
+        "lastSeen": 25
       },
       {
         "id": "critic",
@@ -492,9 +506,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 20,
+        "attempts": 21,
         "verified": 0,
-        "lastSeen": 24
+        "lastSeen": 25
+      },
+      {
+        "id": "specialist-25100404570c52ff",
+        "role": "engineering",
+        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
+        "parent": "crovia",
+        "born": 25,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 25
       },
       {
         "id": "specialist-37c192ec44a02b8f",
@@ -545,27 +569,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 20
-      },
-      {
-        "id": "specialist-c287d0ae7d4c6e98",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) and add a regression test that fails when the JSON output omits these fields.",
-        "parent": "crovia",
-        "born": 19,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 19
       }
     ],
     "last": {
-      "episode": "1795948946975-0ba6ec69",
+      "episode": "1795980569135-10807880",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-37c192ec44a02b8f",
+        "specialist-25100404570c52ff",
         "critic"
       ],
-      "modelCalls": 6,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
