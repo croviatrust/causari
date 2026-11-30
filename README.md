@@ -1,6 +1,6 @@
 # Crovia resident memory
 
-Generation: 26
+Generation: 27
 
 Latest: stopped
 
@@ -10,10 +10,10 @@ No pull request produced.
 
 | Agent | Role | Attempts | Verified source-case repairs |
 | --- | --- | --- | --- |
-| scout | research | 22 | 0 |
-| critic | review | 22 | 0 |
+| scout | research | 23 | 0 |
+| critic | review | 23 | 0 |
+| specialist-25100404570c52ff | engineering | 2 | 0 |
 | specialist-6a023a24a5e474f7 | engineering | 1 | 0 |
-| specialist-25100404570c52ff | engineering | 1 | 0 |
 | specialist-37c192ec44a02b8f | engineering | 1 | 0 |
 | specialist-5814c01fcf66db9d | engineering | 1 | 0 |
 | specialist-9bd1c01cd171f720 | engineering | 1 | 0 |
