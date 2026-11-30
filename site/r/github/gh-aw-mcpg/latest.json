@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/github/gh-aw-mcpg/",
  "badge": "https://causari.dev/r/github/gh-aw-mcpg/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,89 +16,89 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 5733,
-  "introduced": 494208,
-  "surviving": 269699,
-  "survival_rate": 0.545719616032116,
-  "capped_survival_rate": 0.6151069053047282,
-  "median_survival": 0.6896551724137931,
-  "largest_commit_share": 0.0259101430976431
+  "commits": 5811,
+  "introduced": 502781,
+  "surviving": 273408,
+  "survival_rate": 0.5437914320549105,
+  "capped_survival_rate": 0.6151577152329534,
+  "median_survival": 0.6875,
+  "largest_commit_share": 0.02546834506474986
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 556,
-   "introduced": 141013,
-   "surviving": 48508,
-   "survival_rate": 0.34399665279087743,
-   "median_survival": 0.3076923076923077,
-   "capped_survival_rate": 0.3943844366086357,
+   "commits": 582,
+   "introduced": 141029,
+   "surviving": 48116,
+   "survival_rate": 0.3411780555772217,
+   "median_survival": 0.3038461538461539,
+   "capped_survival_rate": 0.3909528983331712,
    "cap_lines": 1607,
-   "largest_commit_share": 0.06217866437846156
+   "largest_commit_share": 0.06217161009437775
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 323,
-     "introduced": 35180,
-     "surviving": 24780,
-     "survival_rate": 0.7043774872086412
+     "commits": 332,
+     "introduced": 40344,
+     "surviving": 26462,
+     "survival_rate": 0.65590918104303
     },
     "untagged": {
-     "commits": 72,
-     "introduced": 7642,
-     "surviving": 976,
-     "survival_rate": 0.1277152577859199
+     "commits": 88,
+     "introduced": 2693,
+     "surviving": 534,
+     "survival_rate": 0.19829186780542146
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 840,
-     "introduced": 70517,
-     "surviving": 39436,
-     "survival_rate": 0.5592410340768893
+     "commits": 805,
+     "introduced": 64705,
+     "surviving": 36023,
+     "survival_rate": 0.5567266826365814
     },
     "untagged": {
-     "commits": 53,
-     "introduced": 19356,
-     "surviving": 5738,
-     "survival_rate": 0.2964455466005373
+     "commits": 61,
+     "introduced": 23574,
+     "surviving": 5483,
+     "survival_rate": 0.23258674811232713
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 1842,
-     "introduced": 112177,
-     "surviving": 58083,
-     "survival_rate": 0.5177799370637475
+     "commits": 1791,
+     "introduced": 113421,
+     "surviving": 60361,
+     "survival_rate": 0.5321853977658458
     },
     "untagged": {
-     "commits": 15,
-     "introduced": 13889,
-     "surviving": 5334,
-     "survival_rate": 0.38404492764057885
+     "commits": 17,
+     "introduced": 14636,
+     "surviving": 5934,
+     "survival_rate": 0.40543864443837113
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 2728,
-     "introduced": 276334,
-     "surviving": 147400,
-     "survival_rate": 0.5334124646261408
+     "commits": 2883,
+     "introduced": 284311,
+     "surviving": 150562,
+     "survival_rate": 0.52956797309988
     },
     "untagged": {
      "commits": 416,
      "introduced": 100126,
-     "surviving": 36460,
-     "survival_rate": 0.3641411821105407
+     "surviving": 36165,
+     "survival_rate": 0.3611948944330144
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.545719616032116,
-   "untagged_rate": 0.3421698366756712,
-   "gap": 0.20354977935644486,
+   "tagged_rate": 0.5437914320549105,
+   "untagged_rate": 0.34155298385050203,
+   "gap": 0.2022384482044085,
    "buckets_used": 4,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2025-12-10",
-   "age_days": 347,
+   "age_days": 354,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 6289,
+ "total_commits": 6393,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit github/gh-aw-mcpg --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/github__gh-aw-mcpg.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/github__gh-aw-mcpg.json",
  "license": "CC-BY-4.0"
 }

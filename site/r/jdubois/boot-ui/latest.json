@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/jdubois/boot-ui/",
  "badge": "https://causari.dev/r/jdubois/boot-ui/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,89 +16,89 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 1898,
-  "introduced": 1232615,
-  "surviving": 909490,
-  "survival_rate": 0.7378540744676967,
-  "capped_survival_rate": 0.8082744253852125,
+  "commits": 1916,
+  "introduced": 1234276,
+  "surviving": 909157,
+  "survival_rate": 0.7365913296539834,
+  "capped_survival_rate": 0.8076442724169187,
   "median_survival": 0.8333333333333334,
-  "largest_commit_share": 0.0962376735639271
+  "largest_commit_share": 0.09610816381425225
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 499,
-   "introduced": 117877,
-   "surviving": 90856,
-   "survival_rate": 0.7707695309517548,
-   "median_survival": 0.42857142857142855,
-   "capped_survival_rate": 0.7227081751072639,
+   "commits": 511,
+   "introduced": 118188,
+   "surviving": 90761,
+   "survival_rate": 0.7679375232680137,
+   "median_survival": 0.37735849056603776,
+   "capped_survival_rate": 0.7163498560246354,
    "cap_lines": 802,
-   "largest_commit_share": 0.13479304698965872
+   "largest_commit_share": 0.13443835245541003
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 253,
-     "introduced": 157524,
-     "surviving": 138166,
-     "survival_rate": 0.8771107894670018
+     "commits": 271,
+     "introduced": 159185,
+     "surviving": 137897,
+     "survival_rate": 0.8662688067343028
     },
     "untagged": {
-     "commits": 34,
-     "introduced": 18450,
-     "surviving": 17600,
-     "survival_rate": 0.9539295392953929
+     "commits": 46,
+     "introduced": 18761,
+     "surviving": 17530,
+     "survival_rate": 0.9343851607057193
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 866,
-     "introduced": 695426,
-     "surviving": 478829,
-     "survival_rate": 0.6885405492460737
+     "commits": 851,
+     "introduced": 682934,
+     "surviving": 469767,
+     "survival_rate": 0.6878658845510693
     },
     "untagged": {
-     "commits": 147,
-     "introduced": 22210,
-     "surviving": 18029,
-     "survival_rate": 0.8117514633048176
+     "commits": 146,
+     "introduced": 22161,
+     "surviving": 18003,
+     "survival_rate": 0.8123730878570462
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 720,
-     "introduced": 356600,
-     "surviving": 274879,
-     "survival_rate": 0.7708328659562536
+     "commits": 658,
+     "introduced": 330579,
+     "surviving": 257338,
+     "survival_rate": 0.7784463017917048
     },
     "untagged": {
-     "commits": 300,
-     "introduced": 74826,
-     "surviving": 53319,
-     "survival_rate": 0.7125731697538289
+     "commits": 286,
+     "introduced": 66594,
+     "surviving": 51077,
+     "survival_rate": 0.7669910202120311
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 59,
-     "introduced": 23065,
-     "surviving": 17616,
-     "survival_rate": 0.7637546065467158
+     "commits": 136,
+     "introduced": 61578,
+     "surviving": 44155,
+     "survival_rate": 0.7170580402091656
     },
     "untagged": {
-     "commits": 18,
-     "introduced": 2391,
-     "surviving": 1908,
-     "survival_rate": 0.7979924717691342
+     "commits": 33,
+     "introduced": 10672,
+     "surviving": 4151,
+     "survival_rate": 0.3889617691154423
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.7378540744676967,
-   "untagged_rate": 0.8009712347843846,
-   "gap": -0.0631171603166879,
+   "tagged_rate": 0.7365913296539834,
+   "untagged_rate": 0.7948302620149527,
+   "gap": -0.05823893236096922,
    "buckets_used": 4,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2026-05-25",
-   "age_days": 181,
+   "age_days": 187,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 2397,
+ "total_commits": 2427,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit jdubois/boot-ui --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/jdubois__boot-ui.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/jdubois__boot-ui.json",
  "license": "CC-BY-4.0"
 }

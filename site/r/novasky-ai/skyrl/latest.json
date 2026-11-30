@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/novasky-ai/skyrl/",
  "badge": "https://causari.dev/r/novasky-ai/skyrl/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,105 +16,105 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 531,
-  "introduced": 199609,
-  "surviving": 162558,
-  "survival_rate": 0.8143821170388109,
-  "capped_survival_rate": 0.8045270406756002,
-  "median_survival": 0.8619857795835449,
-  "largest_commit_share": 0.027744239989178843
+  "commits": 547,
+  "introduced": 202996,
+  "surviving": 165417,
+  "survival_rate": 0.8148781256773533,
+  "capped_survival_rate": 0.8047266144436632,
+  "median_survival": 0.8642506142506143,
+  "largest_commit_share": 0.027281325740408677
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 961,
-   "introduced": 419410,
-   "surviving": 135484,
-   "survival_rate": 0.32303473927660287,
-   "median_survival": 0.5121951219512195,
-   "capped_survival_rate": 0.5795815770593999,
-   "cap_lines": 982,
-   "largest_commit_share": 0.18969743210700746
+   "commits": 962,
+   "introduced": 419494,
+   "surviving": 135463,
+   "survival_rate": 0.32291999408811567,
+   "median_survival": 0.5109995217599235,
+   "capped_survival_rate": 0.5795598298775234,
+   "cap_lines": 963,
+   "largest_commit_share": 0.1896594468574044
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 91,
-     "introduced": 49312,
-     "surviving": 45329,
-     "survival_rate": 0.9192285853341986
+     "commits": 68,
+     "introduced": 29868,
+     "surviving": 27427,
+     "survival_rate": 0.9182737377795634
     },
     "untagged": {
-     "commits": 11,
-     "introduced": 2133,
-     "surviving": 2006,
-     "survival_rate": 0.9404594467885607
+     "commits": 7,
+     "introduced": 827,
+     "surviving": 736,
+     "survival_rate": 0.8899637243047158
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 123,
-     "introduced": 57301,
-     "surviving": 50977,
-     "survival_rate": 0.8896354339365805
+     "commits": 161,
+     "introduced": 79794,
+     "surviving": 71636,
+     "survival_rate": 0.8977617364714139
     },
     "untagged": {
-     "commits": 65,
-     "introduced": 27725,
-     "surviving": 23117,
-     "survival_rate": 0.8337962128043283
+     "commits": 63,
+     "introduced": 17073,
+     "surviving": 14839,
+     "survival_rate": 0.8691501200726293
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 85,
-     "introduced": 31615,
-     "surviving": 26484,
-     "survival_rate": 0.8377036216985608
+     "commits": 72,
+     "introduced": 28425,
+     "surviving": 23362,
+     "survival_rate": 0.8218821459982409
     },
     "untagged": {
-     "commits": 115,
-     "introduced": 22249,
-     "surviving": 18712,
-     "survival_rate": 0.8410265629915952
+     "commits": 113,
+     "introduced": 33800,
+     "surviving": 27964,
+     "survival_rate": 0.8273372781065089
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 174,
-     "introduced": 52089,
-     "surviving": 34667,
-     "survival_rate": 0.6655339899018987
+     "commits": 187,
+     "introduced": 55503,
+     "surviving": 37893,
+     "survival_rate": 0.68271985298092
     },
     "untagged": {
-     "commits": 393,
-     "introduced": 227318,
-     "surviving": 44884,
-     "survival_rate": 0.197450267906633
+     "commits": 390,
+     "introduced": 216257,
+     "surviving": 36569,
+     "survival_rate": 0.16909972856369967
     }
    },
    {
     "from_days": 365,
     "to_days": 730,
     "tagged": {
-     "commits": 58,
-     "introduced": 9292,
-     "surviving": 5101,
-     "survival_rate": 0.5489668532070598
+     "commits": 59,
+     "introduced": 9406,
+     "surviving": 5099,
+     "survival_rate": 0.5421007867318732
     },
     "untagged": {
-     "commits": 377,
-     "introduced": 139985,
-     "surviving": 46765,
-     "survival_rate": 0.33407150766153515
+     "commits": 389,
+     "introduced": 151537,
+     "surviving": 55355,
+     "survival_rate": 0.3652903251351155
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.8143821170388109,
-   "untagged_rate": 0.6719713403358425,
-   "gap": 0.14241077670296842,
+   "tagged_rate": 0.8148781256773533,
+   "untagged_rate": 0.6516036097335812,
+   "gap": 0.16327451594377207,
    "buckets_used": 5,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2025-05-07",
-   "age_days": 562,
+   "age_days": 571,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 5,
- "total_commits": 1497,
+ "total_commits": 1514,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit NovaSky-AI/SkyRL --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/NovaSky-AI__SkyRL.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/NovaSky-AI__SkyRL.json",
  "license": "CC-BY-4.0"
 }

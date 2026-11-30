@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/anthropics/claude-code/",
  "badge": "https://causari.dev/r/anthropics/claude-code/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,57 +16,57 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 84,
-  "introduced": 32159,
-  "surviving": 1817,
-  "survival_rate": 0.05650051307565534,
-  "capped_survival_rate": 0.20253169607375648,
-  "median_survival": 0.023531230674087817,
-  "largest_commit_share": 0.6831991044497653
+  "commits": 85,
+  "introduced": 32168,
+  "surviving": 1820,
+  "survival_rate": 0.05657796568017906,
+  "capped_survival_rate": 0.20266447463628032,
+  "median_survival": 0.02727272727272727,
+  "largest_commit_share": 0.6830079582193485
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 882,
-   "introduced": 131328,
-   "surviving": 102871,
-   "survival_rate": 0.7833135355750487,
-   "median_survival": 0.9191176470588235,
-   "capped_survival_rate": 0.7270403958077721,
+   "commits": 959,
+   "introduced": 140174,
+   "surviving": 109850,
+   "survival_rate": 0.7836688686917688,
+   "median_survival": 0.9189041095890411,
+   "capped_survival_rate": 0.7331287111402761,
    "cap_lines": 356,
-   "largest_commit_share": 0.15652412280701755
+   "largest_commit_share": 0.1466463110134547
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 6,
-     "introduced": 420,
-     "surviving": 275,
-     "survival_rate": 0.6547619047619048
+     "commits": 5,
+     "introduced": 336,
+     "surviving": 194,
+     "survival_rate": 0.5773809523809523
     },
     "untagged": {
-     "commits": 158,
-     "introduced": 46283,
-     "surviving": 44647,
-     "survival_rate": 0.9646522481256616
+     "commits": 225,
+     "introduced": 53288,
+     "surviving": 50305,
+     "survival_rate": 0.9440211679927939
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 7,
-     "introduced": 482,
-     "surviving": 449,
-     "survival_rate": 0.9315352697095436
+     "commits": 9,
+     "introduced": 575,
+     "surviving": 533,
+     "survival_rate": 0.9269565217391305
     },
     "untagged": {
-     "commits": 186,
-     "introduced": 60387,
-     "surviving": 46233,
-     "survival_rate": 0.7656118038650703
+     "commits": 190,
+     "introduced": 61730,
+     "surviving": 47324,
+     "survival_rate": 0.7666288676494412
     }
    },
    {
@@ -79,10 +79,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 91,
-     "introduced": 8143,
-     "surviving": 5719,
-     "survival_rate": 0.7023210119120717
+     "commits": 89,
+     "introduced": 8231,
+     "surviving": 5767,
+     "survival_rate": 0.7006439071801726
     }
    },
    {
@@ -96,9 +96,9 @@
     },
     "untagged": {
      "commits": 238,
-     "introduced": 12975,
-     "surviving": 4015,
-     "survival_rate": 0.3094412331406551
+     "introduced": 12954,
+     "surviving": 4161,
+     "survival_rate": 0.3212135247799907
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.03167070217917676
     },
     "untagged": {
-     "commits": 209,
-     "introduced": 3540,
-     "surviving": 2257,
-     "survival_rate": 0.6375706214689265
+     "commits": 217,
+     "introduced": 3971,
+     "surviving": 2293,
+     "survival_rate": 0.5774364140015109
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.05650051307565534,
-   "untagged_rate": 0.6408840841264157,
-   "gap": -0.5843835710507604,
+   "tagged_rate": 0.05657796568017906,
+   "untagged_rate": 0.582401077127231,
+   "gap": -0.525823111447052,
    "buckets_used": 4,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2025-02-22",
-   "age_days": 638,
+   "age_days": 645,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 966,
+ "total_commits": 1044,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit anthropics/claude-code --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/anthropics__claude-code.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/anthropics__claude-code.json",
  "license": "CC-BY-4.0"
 }

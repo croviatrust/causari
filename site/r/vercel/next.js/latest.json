@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/vercel/next.js/",
  "badge": "https://causari.dev/r/vercel/next.js/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,105 +16,105 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 294,
-  "introduced": 80468,
-  "surviving": 62638,
-  "survival_rate": 0.7784212357707412,
-  "capped_survival_rate": 0.7566014440443423,
-  "median_survival": 0.8148148148148148,
-  "largest_commit_share": 0.05793607396729135
+  "commits": 302,
+  "introduced": 81547,
+  "surviving": 63620,
+  "survival_rate": 0.7801635866432854,
+  "capped_survival_rate": 0.7588891301655998,
+  "median_survival": 0.8160919540229885,
+  "largest_commit_share": 0.05716948508222252
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 36453,
-   "introduced": 13262308,
-   "surviving": 2962243,
-   "survival_rate": 0.22335803089477338,
-   "median_survival": 0.1346153846153846,
-   "capped_survival_rate": 0.4127652121598072,
-   "cap_lines": 601,
-   "largest_commit_share": 0.03760114755289954
+   "commits": 36556,
+   "introduced": 13316809,
+   "surviving": 2997627,
+   "survival_rate": 0.22510099829471159,
+   "median_survival": 0.13333333333333333,
+   "capped_survival_rate": 0.4132057109836251,
+   "cap_lines": 603,
+   "largest_commit_share": 0.03744725932466254
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 29,
-     "introduced": 12526,
-     "surviving": 11244,
-     "survival_rate": 0.8976528820054287
+     "commits": 31,
+     "introduced": 11824,
+     "surviving": 10635,
+     "survival_rate": 0.8994418132611637
     },
     "untagged": {
-     "commits": 517,
-     "introduced": 187891,
-     "surviving": 144764,
-     "survival_rate": 0.7704679840971627
+     "commits": 499,
+     "introduced": 209308,
+     "surviving": 165241,
+     "survival_rate": 0.7894633745485122
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 64,
-     "introduced": 13580,
-     "surviving": 11429,
-     "survival_rate": 0.8416053019145803
+     "commits": 57,
+     "introduced": 13885,
+     "surviving": 11996,
+     "survival_rate": 0.8639539070939863
     },
     "untagged": {
-     "commits": 970,
-     "introduced": 309335,
-     "surviving": 236199,
-     "survival_rate": 0.7635702393844861
+     "commits": 996,
+     "introduced": 315903,
+     "surviving": 241899,
+     "survival_rate": 0.7657382171109486
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 38,
-     "introduced": 19383,
-     "surviving": 17167,
-     "survival_rate": 0.8856730124335758
+     "commits": 46,
+     "introduced": 20020,
+     "surviving": 17575,
+     "survival_rate": 0.8778721278721279
     },
     "untagged": {
-     "commits": 1258,
-     "introduced": 322253,
-     "surviving": 200646,
-     "survival_rate": 0.622635010380043
+     "commits": 1255,
+     "introduced": 327076,
+     "surviving": 206006,
+     "survival_rate": 0.6298413824309946
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 156,
-     "introduced": 34425,
-     "surviving": 22392,
-     "survival_rate": 0.6504575163398693
+     "commits": 160,
+     "introduced": 35261,
+     "surviving": 23005,
+     "survival_rate": 0.6524205212557783
     },
     "untagged": {
-     "commits": 2132,
-     "introduced": 537493,
-     "surviving": 285593,
-     "survival_rate": 0.5313427337658351
+     "commits": 2169,
+     "introduced": 538456,
+     "surviving": 285968,
+     "survival_rate": 0.5310888912000238
     }
    },
    {
     "from_days": 365,
     "to_days": 730,
     "tagged": {
-     "commits": 7,
-     "introduced": 554,
-     "surviving": 406,
-     "survival_rate": 0.7328519855595668
+     "commits": 8,
+     "introduced": 557,
+     "surviving": 409,
+     "survival_rate": 0.7342908438061041
     },
     "untagged": {
-     "commits": 5794,
-     "introduced": 1750763,
-     "surviving": 719865,
-     "survival_rate": 0.41117215751075387
+     "commits": 5743,
+     "introduced": 1753375,
+     "surviving": 721743,
+     "survival_rate": 0.41163071219790404
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 25782,
-     "introduced": 10154573,
-     "surviving": 1375176,
-     "survival_rate": 0.13542430587677098
+     "commits": 25894,
+     "introduced": 10172691,
+     "surviving": 1376770,
+     "survival_rate": 0.1353398034010863
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.7784212357707412,
-   "untagged_rate": 0.6289203560544389,
-   "gap": 0.14950087971630233,
+   "tagged_rate": 0.7801635866432854,
+   "untagged_rate": 0.6319339553976715,
+   "gap": 0.14822963124561395,
    "buckets_used": 5,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2016-10-05",
-   "age_days": 3700,
+   "age_days": 3707,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -151,8 +151,8 @@
    "commits_before_share": 0.0
   }
  },
- "probable_commits": 14,
- "total_commits": 36761,
+ "probable_commits": 17,
+ "total_commits": 36875,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit vercel/next.js --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/vercel__next.js.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/vercel__next.js.json",
  "license": "CC-BY-4.0"
 }

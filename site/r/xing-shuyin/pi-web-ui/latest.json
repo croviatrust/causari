@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/xing-shuyin/pi-web-ui/",
  "badge": "https://causari.dev/r/xing-shuyin/pi-web-ui/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,41 +16,41 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 36,
-  "introduced": 4149,
-  "surviving": 3200,
-  "survival_rate": 0.7712701855868884,
-  "capped_survival_rate": 0.7413868588742278,
-  "median_survival": 0.7759856630824373,
-  "largest_commit_share": 0.25138587611472646
+  "commits": 37,
+  "introduced": 4797,
+  "surviving": 3664,
+  "survival_rate": 0.7638107150302272,
+  "capped_survival_rate": 0.7497576931604784,
+  "median_survival": 0.7441860465116279,
+  "largest_commit_share": 0.21742755889097354
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 1724,
-   "introduced": 3042617,
-   "surviving": 1156765,
-   "survival_rate": 0.380187516207265,
-   "median_survival": 0.6871843434343434,
-   "capped_survival_rate": 0.6756439698893002,
-   "cap_lines": 4297,
-   "largest_commit_share": 0.4400481559131498
+   "commits": 1884,
+   "introduced": 3270392,
+   "surviving": 1222587,
+   "survival_rate": 0.3738350020425686,
+   "median_survival": 0.625,
+   "capped_survival_rate": 0.6352928160993809,
+   "cap_lines": 4193,
+   "largest_commit_share": 0.40939985176088983
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 2,
-     "introduced": 1097,
-     "surviving": 1009,
-     "survival_rate": 0.9197812215132178
+     "commits": 3,
+     "introduced": 1745,
+     "surviving": 1596,
+     "survival_rate": 0.9146131805157593
     },
     "untagged": {
-     "commits": 612,
-     "introduced": 822624,
-     "surviving": 581043,
-     "survival_rate": 0.7063287723188236
+     "commits": 676,
+     "introduced": 874878,
+     "surviving": 574059,
+     "survival_rate": 0.6561589158716987
     }
    },
    {
@@ -59,14 +59,14 @@
     "tagged": {
      "commits": 32,
      "introduced": 2984,
-     "surviving": 2146,
-     "survival_rate": 0.7191689008042895
+     "surviving": 2028,
+     "survival_rate": 0.6796246648793566
     },
     "untagged": {
-     "commits": 907,
-     "introduced": 2088270,
-     "surviving": 500633,
-     "survival_rate": 0.2397357621380377
+     "commits": 874,
+     "introduced": 2199111,
+     "surviving": 553350,
+     "survival_rate": 0.2516244064078621
     }
    },
    {
@@ -75,14 +75,14 @@
     "tagged": {
      "commits": 2,
      "introduced": 68,
-     "surviving": 45,
-     "survival_rate": 0.6617647058823529
+     "surviving": 40,
+     "survival_rate": 0.5882352941176471
     },
     "untagged": {
-     "commits": 205,
-     "introduced": 131723,
-     "surviving": 75089,
-     "survival_rate": 0.570052306734587
+     "commits": 334,
+     "introduced": 196403,
+     "surviving": 95178,
+     "survival_rate": 0.484605632296859
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.7191689008042895,
-   "untagged_rate": 0.2397357621380377,
-   "gap": 0.4794331386662518,
+   "tagged_rate": 0.6796246648793566,
+   "untagged_rate": 0.2516244064078621,
+   "gap": 0.4280002584714945,
    "buckets_used": 1,
-   "tagged_lines_covered": 0.7192094480597735
+   "tagged_lines_covered": 0.622055451323744
   },
   "oldest_surviving": {
    "date": "2026-08-04",
-   "age_days": 111,
+   "age_days": 118,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 1760,
+ "total_commits": 1921,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit xing-shuyin/pi-web-ui --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/xing-shuyin__pi-web-ui.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/xing-shuyin__pi-web-ui.json",
  "license": "CC-BY-4.0"
 }

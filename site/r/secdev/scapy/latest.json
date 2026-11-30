@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/secdev/scapy/",
  "badge": "https://causari.dev/r/secdev/scapy/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,73 +16,73 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 90,
-  "introduced": 10334,
-  "surviving": 9787,
-  "survival_rate": 0.9470679311012192,
-  "capped_survival_rate": 0.9066234209627859,
-  "median_survival": 1.0,
-  "largest_commit_share": 0.2365976388620089
+  "commits": 96,
+  "introduced": 12737,
+  "surviving": 12097,
+  "survival_rate": 0.9497526890162519,
+  "capped_survival_rate": 0.9304976079563502,
+  "median_survival": 0.993993993993994,
+  "largest_commit_share": 0.1919604302426003
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 5724,
-   "introduced": 669125,
-   "surviving": 391346,
-   "survival_rate": 0.5848623201942835,
-   "median_survival": 0.4782608695652174,
-   "capped_survival_rate": 0.5884285321336346,
-   "cap_lines": 411,
-   "largest_commit_share": 0.0355225107416402
+   "commits": 5727,
+   "introduced": 669571,
+   "surviving": 391600,
+   "survival_rate": 0.5848520918618041,
+   "median_survival": 0.47849213691026826,
+   "capped_survival_rate": 0.5885954089570067,
+   "cap_lines": 413,
+   "largest_commit_share": 0.03549884926318494
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 21,
-     "introduced": 1493,
-     "surviving": 1375,
-     "survival_rate": 0.9209645010046885
+     "commits": 27,
+     "introduced": 3896,
+     "surviving": 3682,
+     "survival_rate": 0.9450718685831622
     },
     "untagged": {
-     "commits": 46,
-     "introduced": 17613,
-     "surviving": 17088,
-     "survival_rate": 0.9701924714699369
+     "commits": 45,
+     "introduced": 17641,
+     "surviving": 17162,
+     "survival_rate": 0.9728473442548609
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 57,
-     "introduced": 2841,
-     "surviving": 2497,
-     "survival_rate": 0.8789158746920098
+     "commits": 44,
+     "introduced": 2459,
+     "surviving": 2133,
+     "survival_rate": 0.8674257828385522
     },
     "untagged": {
-     "commits": 132,
-     "introduced": 12300,
-     "surviving": 11059,
-     "survival_rate": 0.8991056910569105
+     "commits": 122,
+     "introduced": 12217,
+     "surviving": 10858,
+     "survival_rate": 0.8887615617582058
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 7,
-     "introduced": 387,
-     "surviving": 346,
-     "survival_rate": 0.8940568475452196
+     "commits": 20,
+     "introduced": 769,
+     "surviving": 713,
+     "survival_rate": 0.9271781534460338
     },
     "untagged": {
-     "commits": 61,
-     "introduced": 9563,
-     "surviving": 8967,
-     "survival_rate": 0.9376764613614974
+     "commits": 71,
+     "introduced": 8351,
+     "surviving": 7719,
+     "survival_rate": 0.9243204406657886
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.9977896481856695
     },
     "untagged": {
-     "commits": 83,
-     "introduced": 26482,
-     "surviving": 21684,
-     "survival_rate": 0.8188203307907258
+     "commits": 86,
+     "introduced": 28184,
+     "surviving": 23376,
+     "survival_rate": 0.8294067556060176
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.8260869565217391
     },
     "untagged": {
-     "commits": 176,
-     "introduced": 26820,
-     "surviving": 21878,
-     "survival_rate": 0.8157345264727816
+     "commits": 175,
+     "introduced": 26777,
+     "surviving": 21804,
+     "survival_rate": 0.814280912723606
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 5226,
-     "introduced": 576347,
-     "surviving": 310670,
-     "survival_rate": 0.5390329089940609
+     "commits": 5228,
+     "introduced": 576401,
+     "surviving": 310681,
+     "survival_rate": 0.5390014937517458
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.8934547765303961,
-   "untagged_rate": 0.9247484470968436,
-   "gap": -0.031293670566447496,
+   "tagged_rate": 0.9163391353172375,
+   "untagged_rate": 0.9385851140444074,
+   "gap": -0.022245978727169824,
    "buckets_used": 3,
-   "tagged_lines_covered": 0.456841494097155
+   "tagged_lines_covered": 0.5593153803878465
   },
   "oldest_surviving": {
    "date": "2003-03-26",
-   "age_days": 8643,
+   "age_days": 8649,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 5814,
+ "total_commits": 5823,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit secdev/scapy --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/secdev__scapy.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/secdev__scapy.json",
  "license": "CC-BY-4.0"
 }

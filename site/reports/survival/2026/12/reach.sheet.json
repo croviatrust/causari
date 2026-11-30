@@ -1,0 +1,84 @@
+{
+ "profile": "crovia.pnx.v1",
+ "run_id": "survival-report-gh-46467552885",
+ "salt_hex": "1930376c5e82a7918ef5716ff03dc326",
+ "params": {
+  "k_gram": 32,
+  "window": 16,
+  "threshold": 47,
+  "hash": "sha256"
+ },
+ "egress": {
+  "bodies": 0,
+  "bytes": 0,
+  "first_at": null,
+  "last_at": null
+ },
+ "normalization": [
+  "json-strings-v1"
+ ],
+ "fingerprints": 0,
+ "root": "sha256:98d40796b5cedb4e1fb1ea01fec3043782309c447fcdc575381c1dff03b3e81e",
+ "closed_at": "2026-11-30T21:08:02Z",
+ "witness": {
+  "id": "urn:causari:survival-report:witness",
+  "pubkey": {
+   "alg": "ed25519",
+   "key_hex": "8213f0683a1fa966dfa2b045e44a78683da5725cd307f71f9d19650e3b5760c6"
+  }
+ },
+ "reach": {
+  "version": "crovia.pnx.reach.v1",
+  "capture": "proxy-connect",
+  "disclosure": "clear",
+  "policy": {
+   "kind": "allowlist",
+   "mode": "enforce",
+   "hash": "sha256:7a501cbe66356070f9c6c6a5372a8dd425be059bb2315a71bffcccff64692e21",
+   "rules": 1
+  },
+  "destinations": [
+   {
+    "port": 443,
+    "outcome": "allowed",
+    "connections": 128,
+    "bytes_out": 460311,
+    "bytes_in": 33058301392,
+    "ips": [
+     "140.82.112.3",
+     "140.82.112.4",
+     "140.82.113.3",
+     "140.82.113.4",
+     "140.82.114.3",
+     "140.82.114.4",
+     "172.139.64.112",
+     "172.182.252.133",
+     "172.194.218.192",
+     "20.169.109.160",
+     "20.29.134.23",
+     "20.64.190.225",
+     "4.149.173.80",
+     "4.236.95.112",
+     "48.200.82.112",
+     "48.202.10.80",
+     "57.166.80.144"
+    ],
+    "first_at": "2026-11-30T16:56:42Z",
+    "last_at": "2026-11-30T20:00:23Z",
+    "host": "github.com"
+   }
+  ],
+  "summary": {
+   "destinations": 1,
+   "connections": 128,
+   "allowed": 1,
+   "blocked": 0,
+   "failed": 0
+  }
+ },
+ "signature": {
+  "alg": "ed25519",
+  "domain": "CROVIA-PNX-SHEET-v1",
+  "sig_hex": "a2619d9dd895145a0dd1dcb2850bc37a1715fb53f6c1b3972278b5498f061d50b6d9b13cc12b76d6c25cb70be11c173f3231973de36eb7024ed5def58c7d440e"
+ }
+}

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/roocodeinc/roo-code/",
  "badge": "https://causari.dev/r/roocodeinc/roo-code/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit RooCodeInc/Roo-Code --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/RooCodeInc__Roo-Code.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/RooCodeInc__Roo-Code.json",
  "license": "CC-BY-4.0"
 }

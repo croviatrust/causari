@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/lidge-ai/ima2-gen/",
  "badge": "https://causari.dev/r/lidge-ai/ima2-gen/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -18,23 +18,23 @@
  "verified": {
   "commits": 455,
   "introduced": 127661,
-  "surviving": 46456,
-  "survival_rate": 0.36390126976915427,
-  "capped_survival_rate": 0.5248231497876458,
+  "surviving": 46438,
+  "survival_rate": 0.36376027134363664,
+  "capped_survival_rate": 0.5247023709224485,
   "median_survival": 0.5903614457831325,
   "largest_commit_share": 0.19149936159046224
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 1794,
-   "introduced": 636618,
-   "surviving": 513879,
-   "survival_rate": 0.8072014928889852,
-   "median_survival": 0.8725465483632453,
-   "capped_survival_rate": 0.7559000857095158,
-   "cap_lines": 1130,
-   "largest_commit_share": 0.09603247159206935
+   "commits": 2497,
+   "introduced": 742339,
+   "surviving": 603910,
+   "survival_rate": 0.8135232016639298,
+   "median_survival": 0.8868021346469622,
+   "capped_survival_rate": 0.7768088693507725,
+   "cap_lines": 926,
+   "largest_commit_share": 0.08235590478204702
   },
   "by_age": [
    {
@@ -47,10 +47,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 173,
-     "introduced": 12667,
-     "surviving": 10480,
-     "survival_rate": 0.8273466487724007
+     "commits": 876,
+     "introduced": 118388,
+     "surviving": 100991,
+     "survival_rate": 0.853050984897118
     }
    },
    {
@@ -59,46 +59,46 @@
     "tagged": {
      "commits": 38,
      "introduced": 14478,
-     "surviving": 12563,
-     "survival_rate": 0.8677303494957868
+     "surviving": 12545,
+     "survival_rate": 0.8664870838513606
     },
     "untagged": {
-     "commits": 558,
-     "introduced": 148374,
-     "surviving": 136998,
-     "survival_rate": 0.9233288851146427
+     "commits": 443,
+     "introduced": 126570,
+     "surviving": 116032,
+     "survival_rate": 0.9167417239472229
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 283,
-     "introduced": 73118,
-     "surviving": 17272,
-     "survival_rate": 0.23622090319757105
+     "commits": 132,
+     "introduced": 61686,
+     "surviving": 10638,
+     "survival_rate": 0.172454041435658
     },
     "untagged": {
-     "commits": 796,
-     "introduced": 371137,
-     "surviving": 309103,
-     "survival_rate": 0.8328541751428717
+     "commits": 734,
+     "introduced": 372062,
+     "surviving": 322233,
+     "survival_rate": 0.8660733963694223
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 134,
-     "introduced": 40065,
-     "surviving": 16621,
-     "survival_rate": 0.4148508673405716
+     "commits": 285,
+     "introduced": 51497,
+     "surviving": 23255,
+     "survival_rate": 0.4515797036720586
     },
     "untagged": {
-     "commits": 267,
-     "introduced": 104440,
-     "surviving": 57298,
-     "survival_rate": 0.548621217924167
+     "commits": 444,
+     "introduced": 125319,
+     "surviving": 64654,
+     "survival_rate": 0.5159153839401847
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.36390126976915427,
-   "untagged_rate": 0.7539115021260843,
-   "gap": -0.39001023235693,
+   "tagged_rate": 0.36376027134363664,
+   "untagged_rate": 0.7305699057231243,
+   "gap": -0.36680963437948766,
    "buckets_used": 3,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2026-04-21",
-   "age_days": 215,
+   "age_days": 221,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 2249,
+ "total_commits": 2952,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 9,
+ "reports": 10,
  "reproduce": "re audit lidge-ai/ima2-gen --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/lidge-ai__ima2-gen.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/lidge-ai__ima2-gen.json",
  "license": "CC-BY-4.0"
 }

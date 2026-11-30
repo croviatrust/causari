@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/googlecloudplatform/scion/",
  "badge": "https://causari.dev/r/googlecloudplatform/scion/badge.svg",
  "report": {
-  "number": 11,
-  "id": "2026/11",
-  "date": "2026-11-23",
-  "url": "https://causari.dev/reports/survival/2026/11/"
+  "number": 12,
+  "id": "2026/12",
+  "date": "2026-11-30",
+  "url": "https://causari.dev/reports/survival/2026/12/"
  },
  "method": "v6",
  "tool": {
@@ -16,25 +16,25 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 87,
-  "introduced": 24177,
-  "surviving": 19792,
-  "survival_rate": 0.8186292757579517,
-  "capped_survival_rate": 0.73743128963328,
-  "median_survival": 0.763631479989256,
-  "largest_commit_share": 0.35360052942879594
+  "commits": 88,
+  "introduced": 25255,
+  "surviving": 20686,
+  "survival_rate": 0.8190853296376955,
+  "capped_survival_rate": 0.7412851175375006,
+  "median_survival": 0.7560975609756098,
+  "largest_commit_share": 0.3385072262918234
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 7768,
-   "introduced": 6069270,
-   "surviving": 5075543,
-   "survival_rate": 0.8362691064988046,
-   "median_survival": 0.8355387523629489,
-   "capped_survival_rate": 0.8373565718047663,
-   "cap_lines": 3009,
-   "largest_commit_share": 0.025508669082113664
+   "commits": 8472,
+   "introduced": 7205359,
+   "surviving": 6052320,
+   "survival_rate": 0.839974802088279,
+   "median_survival": 0.837291064837975,
+   "capped_survival_rate": 0.8412752354652285,
+   "cap_lines": 3441,
+   "largest_commit_share": 0.021486646258708275
   },
   "by_age": [
    {
@@ -42,15 +42,15 @@
     "to_days": 30,
     "tagged": {
      "commits": 1,
-     "introduced": 24,
-     "surviving": 22,
-     "survival_rate": 0.9166666666666666
+     "introduced": 1078,
+     "surviving": 891,
+     "survival_rate": 0.826530612244898
     },
     "untagged": {
-     "commits": 1224,
-     "introduced": 1492872,
-     "surviving": 1334005,
-     "survival_rate": 0.8935829729541448
+     "commits": 1685,
+     "introduced": 2305906,
+     "surviving": 2037511,
+     "survival_rate": 0.8836054028221445
     }
    },
    {
@@ -58,31 +58,31 @@
     "to_days": 90,
     "tagged": {
      "commits": 22,
-     "introduced": 14048,
-     "surviving": 12354,
-     "survival_rate": 0.8794134396355353
+     "introduced": 13008,
+     "surviving": 12049,
+     "survival_rate": 0.9262761377613776
     },
     "untagged": {
-     "commits": 2840,
-     "introduced": 3163220,
-     "surviving": 2664358,
-     "survival_rate": 0.8422929799381643
+     "commits": 2932,
+     "introduced": 3211746,
+     "surviving": 2741231,
+     "survival_rate": 0.8535018024463952
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 62,
-     "introduced": 9933,
-     "surviving": 7258,
-     "survival_rate": 0.730695660928219
+     "commits": 63,
+     "introduced": 10997,
+     "surviving": 7588,
+     "survival_rate": 0.6900063653723743
     },
     "untagged": {
-     "commits": 981,
-     "introduced": 759316,
-     "surviving": 601628,
-     "survival_rate": 0.7923288854706078
+     "commits": 1092,
+     "introduced": 1013295,
+     "surviving": 782413,
+     "survival_rate": 0.772147301624897
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.9186046511627907
     },
     "untagged": {
-     "commits": 2723,
-     "introduced": 653862,
-     "surviving": 475552,
-     "survival_rate": 0.7272971972679251
+     "commits": 2763,
+     "introduced": 674412,
+     "surviving": 491165,
+     "survival_rate": 0.7282862701138176
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.8178141028314082,
-   "untagged_rate": 0.8215977065823311,
-   "gap": -0.0037836037509229037,
+   "tagged_rate": 0.8180379087690065,
+   "untagged_rate": 0.8162322567045073,
+   "gap": 0.0018056520644992302,
    "buckets_used": 2,
-   "tagged_lines_covered": 0.991893121561815
+   "tagged_lines_covered": 0.9505048505246486
   },
   "oldest_surviving": {
    "date": "2025-12-20",
-   "age_days": 337,
+   "age_days": 344,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 7855,
+ "total_commits": 8560,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit GoogleCloudPlatform/scion --json",
- "bytes": "https://causari.dev/reports/survival/2026/11/repos/GoogleCloudPlatform__scion.json",
+ "bytes": "https://causari.dev/reports/survival/2026/12/repos/GoogleCloudPlatform__scion.json",
  "license": "CC-BY-4.0"
 }
