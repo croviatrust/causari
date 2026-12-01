@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generation": 27,
+  "generation": 28,
   "recent": [
     {
       "id": "1795435861041-ecaf3226",
@@ -494,6 +494,20 @@
       "findings": [],
       "next": "Please retry the read action with a specific file path (e.g., src/audit.rs or src/commands/audit.rs) to inspect the current audit output structure and JSON handling logic.",
       "probes": []
+    },
+    {
+      "id": "1796092910692-579c37e9",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-01T02:41:50.705Z",
+      "finished": "2026-12-01T02:46:23.288Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files; cannot proceed with code inspection without risking further delays. Honesty requires admitting inability rather than fabricating evidence.",
+      "error": "",
+      "findings": [],
+      "next": "Retry the file read operation with a smaller scope or wait for system resources to stabilize before proceeding.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -517,7 +531,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 6,
+      "attempts": 7,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -525,9 +539,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Please retry the read action with a specific file path (e.g., src/audit.rs or src/commands/audit.rs) to inspect the current audit output structure and JSON handling logic.",
-    "attempts": 3
+    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+    "question": "Retry the file read operation with a smaller scope or wait for system resources to stabilize before proceeding.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -539,9 +553,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 23,
+        "attempts": 24,
         "verified": 0,
-        "lastSeen": 27
+        "lastSeen": 28
       },
       {
         "id": "critic",
@@ -549,9 +563,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 23,
+        "attempts": 24,
         "verified": 0,
-        "lastSeen": 27
+        "lastSeen": 28
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 28,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 28
       },
       {
         "id": "specialist-25100404570c52ff",
@@ -602,24 +626,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 22
-      },
-      {
-        "id": "specialist-939564a5c090769a",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, then add a regression test that fails when the explain output is missing.",
-        "parent": "crovia",
-        "born": 21,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 21
       }
     ],
     "last": {
-      "episode": "1796039816696-f6215f7d",
+      "episode": "1796092910692-579c37e9",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-25100404570c52ff",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
       "modelCalls": 4,
