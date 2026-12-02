@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generation": 29,
+  "generation": 30,
   "recent": [
     {
       "id": "1795435861041-ecaf3226",
@@ -530,6 +530,20 @@
       ],
       "next": "Where is the actual `git blame` porcelain invocation in `src/audit.rs` that handles large files? I need to see the function containing `run_git(..., &[\"blame\", ...])` and the surrounding `AuditOptions` usage to understand the current scope and propose a fix for Issue #68.",
       "probes": []
+    },
+    {
+      "id": "1796233235572-b7512a31",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-02T17:40:35.585Z",
+      "finished": "2026-12-02T17:45:59.392Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The instruction 'Correct the action or stop honestly' is followed by halting the operation.",
+      "error": "",
+      "findings": [],
+      "next": "Retry reading src/audit.rs with a smaller scope or focus on specific lines related to 'explain' output if possible, or proceed with stopping and asking for clarification on the timeout issue.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -553,7 +567,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 8,
+      "attempts": 9,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -562,8 +576,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Where is the actual `git blame` porcelain invocation in `src/audit.rs` that handles large files? I need to see the function containing `run_git(..., &[\"blame\", ...])` and the surrounding `AuditOptions` usage to understand the current scope and propose a fix for Issue #68.",
-    "attempts": 2
+    "question": "Retry reading src/audit.rs with a smaller scope or focus on specific lines related to 'explain' output if possible, or proceed with stopping and asking for clarification on the timeout issue.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -575,9 +589,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 25,
+        "attempts": 26,
         "verified": 0,
-        "lastSeen": 29
+        "lastSeen": 30
       },
       {
         "id": "critic",
@@ -585,9 +599,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 25,
+        "attempts": 26,
         "verified": 0,
-        "lastSeen": 29
+        "lastSeen": 30
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 28,
+        "attempts": 2,
+        "verified": 0,
+        "lastSeen": 30
       },
       {
         "id": "specialist-1378d2fa42a61e4e",
@@ -598,16 +622,6 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 29
-      },
-      {
-        "id": "specialist-3c0681fa3fb96627",
-        "role": "engineering",
-        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-        "parent": "crovia",
-        "born": 28,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 28
       },
       {
         "id": "specialist-25100404570c52ff",
@@ -651,14 +665,14 @@
       }
     ],
     "last": {
-      "episode": "1796161013112-dad82613",
+      "episode": "1796233235572-b7512a31",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-1378d2fa42a61e4e",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
