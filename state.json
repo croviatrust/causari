@@ -1,19 +1,7 @@
 {
   "version": 1,
-  "generation": 30,
+  "generation": 31,
   "recent": [
-    {
-      "id": "1795435861041-ecaf3226",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-23T12:11:01.041Z",
-      "finished": "2026-11-23T12:12:30.633Z",
-      "status": "stopped",
-      "reason": "The file does not exist in the repository.",
-      "error": "",
-      "findings": [],
-      "probes": []
-    },
     {
       "id": "1795436080288-f5de3dbb",
       "repo": "croviatrust/causari",
@@ -544,12 +532,34 @@
       "findings": [],
       "next": "Retry reading src/audit.rs with a smaller scope or focus on specific lines related to 'explain' output if possible, or proceed with stopping and asking for clarification on the timeout issue.",
       "probes": []
+    },
+    {
+      "id": "1796327117938-dbad1602",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-03T19:45:17.945Z",
+      "finished": "2026-12-03T19:50:49.956Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `re audit --explain` feature requires exposing per-commit evidence (SHA, agent, classification evidence) and line counts from the remote audit's JSON ledger, which currently does not store these fields for individual commits. The existing code in `src/commands/audit.rs` handles local ledger data but lacks the logic to parse or expose remote audit details beyond totals.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "The `re audit --json` output stores totals and method version but does not include per-commit fields like commit SHA, agent name, classification evidence, or introduced/surviving line counts for each classified commit.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What specific JSON structure in the remote audit's ledger (if any) contains per-commit evidence that can be exposed via `--explain`?",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 7,
+      "attempts": 8,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -575,9 +585,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Retry reading src/audit.rs with a smaller scope or focus on specific lines related to 'explain' output if possible, or proceed with stopping and asking for clarification on the timeout issue.",
-    "attempts": 3
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "What specific JSON structure in the remote audit's ledger (if any) contains per-commit evidence that can be exposed via `--explain`?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -589,9 +599,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 26,
+        "attempts": 27,
         "verified": 0,
-        "lastSeen": 30
+        "lastSeen": 31
       },
       {
         "id": "critic",
@@ -599,9 +609,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 26,
+        "attempts": 27,
         "verified": 0,
-        "lastSeen": 30
+        "lastSeen": 31
+      },
+      {
+        "id": "specialist-939564a5c090769a",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, then add a regression test that fails when the explain output is missing.",
+        "parent": "crovia",
+        "born": 31,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 31
       },
       {
         "id": "specialist-3c0681fa3fb96627",
@@ -652,27 +672,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 24
-      },
-      {
-        "id": "specialist-5814c01fcf66db9d",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence directly in CLI output, removing the obstacle where users cannot verify why a specific commit was classified as AI-authored without inspecting raw ledger data.",
-        "parent": "crovia",
-        "born": 23,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 23
       }
     ],
     "last": {
-      "episode": "1796233235572-b7512a31",
+      "episode": "1796327117938-dbad1602",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-3c0681fa3fb96627",
+        "specialist-939564a5c090769a",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
