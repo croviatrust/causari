@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generation": 31,
+  "generation": 32,
   "recent": [
-    {
-      "id": "1795436080288-f5de3dbb",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-23T12:14:40.292Z",
-      "finished": "2026-11-23T12:16:12.129Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The file does not exist in the repository.",
-      "error": "",
-      "findings": [],
-      "probes": []
-    },
     {
       "id": "1795436328789-300db118",
       "repo": "croviatrust/causari",
@@ -554,12 +541,34 @@
       ],
       "next": "What specific JSON structure in the remote audit's ledger (if any) contains per-commit evidence that can be exposed via `--explain`?",
       "probes": []
+    },
+    {
+      "id": "1796379902207-e209f2a6",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-04T10:25:02.212Z",
+      "finished": "2026-12-04T10:29:54.432Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Missing implementation details in remote ledger to construct per-commit evidence.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "The code defines `CommitRow` and `EvidenceClass` but does not expose commit SHA, agent name, or confidence scores in the JSON output. The audit logic relies on `git blame` metadata matching AI-detection rules, yet the resulting JSON lacks the specific evidence fields requested (SHA, agent, confidence, lines introduced/surviving). Without these fields in the ledger, a regression test for `re audit --explain` cannot be written because the data does not exist to test against.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact schema of the JSON output produced by `re audit --json`? I need to see if there are any existing fields that could be extended or if the entire evidence structure is missing from the current implementation.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 8,
+      "attempts": 9,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -586,8 +595,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "What specific JSON structure in the remote audit's ledger (if any) contains per-commit evidence that can be exposed via `--explain`?",
-    "attempts": 1
+    "question": "What is the exact schema of the JSON output produced by `re audit --json`? I need to see if there are any existing fields that could be extended or if the entire evidence structure is missing from the current implementation.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -599,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 27,
+        "attempts": 28,
         "verified": 0,
-        "lastSeen": 31
+        "lastSeen": 32
       },
       {
         "id": "critic",
@@ -609,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 27,
+        "attempts": 28,
         "verified": 0,
-        "lastSeen": 31
+        "lastSeen": 32
+      },
+      {
+        "id": "specialist-208112ec1f76bf38",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) in the remote ledger and add a regression test for the missing field.",
+        "parent": "crovia",
+        "born": 32,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 32
       },
       {
         "id": "specialist-939564a5c090769a",
@@ -662,24 +681,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 26
-      },
-      {
-        "id": "specialist-37c192ec44a02b8f",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines) for agents that cannot infer why a commit was classified.",
-        "parent": "crovia",
-        "born": 24,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 24
       }
     ],
     "last": {
-      "episode": "1796327117938-dbad1602",
+      "episode": "1796379902207-e209f2a6",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-939564a5c090769a",
+        "specialist-208112ec1f76bf38",
         "critic"
       ],
       "modelCalls": 7,
