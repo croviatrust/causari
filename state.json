@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generation": 32,
+  "generation": 33,
   "recent": [
-    {
-      "id": "1795436328789-300db118",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-23T12:18:48.794Z",
-      "finished": "2026-11-23T12:23:57.362Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Turn budget exhausted without a valid experiment.",
-      "error": "",
-      "findings": [],
-      "probes": []
-    },
     {
       "id": "1795439170506-5d9c884e",
       "repo": "croviatrust/causari",
@@ -563,12 +550,34 @@
       ],
       "next": "What is the exact schema of the JSON output produced by `re audit --json`? I need to see if there are any existing fields that could be extended or if the entire evidence structure is missing from the current implementation.",
       "probes": []
+    },
+    {
+      "id": "1796412105639-9e15f817",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-04T19:21:45.650Z",
+      "finished": "2026-12-04T19:28:41.538Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No concrete failure found in existing user workflow; issues describe desired features (explain output) rather than broken functionality.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "Tests verify age-matched gap formatting but do not test the `--json` or `--explain` flags mentioned in issue #68, which currently lack commit-level evidence storage.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact command and expected output for `re audit --json` that demonstrates missing commit SHA/evidence fields?",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 9,
+      "attempts": 10,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -595,8 +604,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "What is the exact schema of the JSON output produced by `re audit --json`? I need to see if there are any existing fields that could be extended or if the entire evidence structure is missing from the current implementation.",
-    "attempts": 2
+    "question": "What is the exact command and expected output for `re audit --json` that demonstrates missing commit SHA/evidence fields?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -608,9 +617,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 28,
+        "attempts": 29,
         "verified": 0,
-        "lastSeen": 32
+        "lastSeen": 33
       },
       {
         "id": "critic",
@@ -618,9 +627,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 28,
+        "attempts": 29,
         "verified": 0,
-        "lastSeen": 32
+        "lastSeen": 33
+      },
+      {
+        "id": "specialist-11c96a7bb9a40258",
+        "role": "engineering",
+        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+        "parent": "crovia",
+        "born": 33,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 33
       },
       {
         "id": "specialist-208112ec1f76bf38",
@@ -671,24 +690,14 @@
         "attempts": 2,
         "verified": 0,
         "lastSeen": 27
-      },
-      {
-        "id": "specialist-6a023a24a5e474f7",
-        "role": "engineering",
-        "mission": "Verify that the 'audit explain' feature requested in issue #68 can be implemented by extending `src/audit.rs` to output per-commit evidence (SHA, agent, confidence) alongside current aggregate totals.",
-        "parent": "crovia",
-        "born": 26,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 26
       }
     ],
     "last": {
-      "episode": "1796379902207-e209f2a6",
+      "episode": "1796412105639-9e15f817",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-208112ec1f76bf38",
+        "specialist-11c96a7bb9a40258",
         "critic"
       ],
       "modelCalls": 7,
