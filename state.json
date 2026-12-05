@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 34,
+  "generation": 35,
   "recent": [
-    {
-      "id": "1795439777156-860ac9d2",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-23T13:16:17.160Z",
-      "finished": "2026-11-23T13:22:13.856Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The audit logic relies on `git blame` without `-w -M -C`, which fails when AI lines are re-indented in human commits, and the survival calculation excludes text files by default while including large binary/doc dumps (e.g., crewAI's 3.2M line copy-paste), skewing the 'survival' metric to near-zero for repos with heavy documentation churn rather than genuine AI degradation.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "57adbe6870672273f089d28e2056bebbae0f16b9",
-          "note": "The code at offset 12000 shows `is_generated_path` excludes text files by default but includes large binary/doc dumps, and the blame logic does not strip whitespace inconsistencies before counting lines.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "How to normalize text content (strip trailing newlines, collapse multiple spaces/tabs) in `src/audit.rs` before line-counting to ensure reproducible survival metrics across environments?",
-      "probes": []
-    },
     {
       "id": "1795440471071-9dd77c7d",
       "repo": "croviatrust/causari",
@@ -572,6 +550,20 @@
       ],
       "next": "What is the exact structure of the remote audit JSON output that contains commit SHAs, agents, and confidence scores? I need to see how `re audit --json` currently formats this data to understand what needs to be exposed by `--explain`.",
       "probes": []
+    },
+    {
+      "id": "1796468344388-5dac9345",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-05T10:59:04.401Z",
+      "finished": "2026-12-05T11:04:30.634Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The previous attempt to process the file list likely exceeded the time limit for reading all files in the repository.",
+      "error": "",
+      "findings": [],
+      "next": "I need to read the actual source code of src/commands/audit.rs and related files to understand how the audit output is structured before I can implement the --explain feature. Due to the timeout, I cannot proceed with reading all files in this turn. I will attempt a focused read on the audit command implementation in the next generation.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -583,7 +575,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 8,
+      "attempts": 9,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -604,8 +596,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "What is the exact structure of the remote audit JSON output that contains commit SHAs, agents, and confidence scores? I need to see how `re audit --json` currently formats this data to understand what needs to be exposed by `--explain`.",
-    "attempts": 1
+    "question": "I need to read the actual source code of src/commands/audit.rs and related files to understand how the audit output is structured before I can implement the --explain feature. Due to the timeout, I cannot proceed with reading all files in this turn. I will attempt a focused read on the audit command implementation in the next generation.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -617,9 +609,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 30,
+        "attempts": 31,
         "verified": 0,
-        "lastSeen": 34
+        "lastSeen": 35
       },
       {
         "id": "critic",
@@ -627,9 +619,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 30,
+        "attempts": 31,
         "verified": 0,
-        "lastSeen": 34
+        "lastSeen": 35
+      },
+      {
+        "id": "specialist-a94ab1b7e41b647d",
+        "role": "engineering",
+        "mission": "Remove a measurable obstacle to an agent adopting and using the product.",
+        "parent": "crovia",
+        "born": 35,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 35
       },
       {
         "id": "specialist-d33fe5ae75ed0b8f",
@@ -680,27 +682,17 @@
         "attempts": 2,
         "verified": 0,
         "lastSeen": 30
-      },
-      {
-        "id": "specialist-1378d2fa42a61e4e",
-        "role": "engineering",
-        "mission": "Verify that the `git blame` porcelain invocation in `src/audit.rs` correctly handles large files without timeout errors, as Issue #68 suggests the current scope might be insufficient for reproducing the 'unreproduced message' scenario.",
-        "parent": "crovia",
-        "born": 29,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 29
       }
     ],
     "last": {
-      "episode": "1796435888684-295d01f8",
+      "episode": "1796468344388-5dac9345",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-d33fe5ae75ed0b8f",
+        "specialist-a94ab1b7e41b647d",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
