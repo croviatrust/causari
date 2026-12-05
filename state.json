@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 35,
+  "generation": 36,
   "recent": [
-    {
-      "id": "1795440471071-9dd77c7d",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-23T13:27:51.078Z",
-      "finished": "2026-11-23T13:36:35.668Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The specific normalization requirement (stripping trailing newlines and collapsing whitespace before line-counting) was hypothesized to ensure reproducible survival metrics, but the provided code context in `src/audit.rs` shows that `head_text_paths` already performs its own parsing logic on `numstat` strings which appear to be pre-processed or structured. The test `binary_blobs_are_in_neither_count_and_symlinks_are_in_both` demonstrates that binary files (indicated by `-` in numstat) contribute 0 to introduced/surviving counts, and symlinks are handled via git's symlink detection rather than raw line counting on the numstat string itself. Without seeing the actual implementation of `head_text_paths` or the code that parses `numstat` strings to count lines, I cannot verify if trailing newlines or whitespace collapsing is currently happening or where it should be inserted. Proposing an edit without reading the parsing logic risks introducing a regression in how binary files or symlinks are counted, which the tests explicitly guard against.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "5fb468629208ec54e908130087383537ae8a4e8d",
-          "note": "Test `binary_blobs_are_in_neither_count_and_symlinks_are_in_both` shows that binary files (numstat `-`) contribute 0 to introduced/surviving counts, and symlinks are counted via git's symlink detection. The code does not explicitly show where raw numstat strings are parsed for line counting.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Please read the implementation of `head_text_paths` or the function that parses `numstat` strings in `src/audit.rs` to determine if trailing newlines and whitespace collapsing are currently applied before line-counting logic.",
-      "probes": []
-    },
     {
       "id": "1795449683787-baefaa44",
       "repo": "croviatrust/causari",
@@ -564,6 +542,28 @@
       "findings": [],
       "next": "I need to read the actual source code of src/commands/audit.rs and related files to understand how the audit output is structured before I can implement the --explain feature. Due to the timeout, I cannot proceed with reading all files in this turn. I will attempt a focused read on the audit command implementation in the next generation.",
       "probes": []
+    },
+    {
+      "id": "1796498822387-55829734",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-05T19:27:02.392Z",
+      "finished": "2026-12-05T19:32:19.635Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Cannot implement `re audit --explain` without access to the ledger format or the specific data structures storing per-commit evidence.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "The code imports `EvidenceClass`, `CommitRow`, and `SurvivalReport` from `crate::audit`, but the actual structure of these types (specifically whether they contain per-commit SHA, classification evidence, and line counts) is not visible in the provided file content. The implementation requires understanding the internal data model to know what fields to expose.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact schema or field names for `EvidenceClass`, `CommitRow`, and `SurvivalReport` in `src/audit.rs`? I need to know if these structs contain commit SHA, evidence strings, and line counts before I can write the code to extract them.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -575,7 +575,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 9,
+      "attempts": 10,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -596,8 +596,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "I need to read the actual source code of src/commands/audit.rs and related files to understand how the audit output is structured before I can implement the --explain feature. Due to the timeout, I cannot proceed with reading all files in this turn. I will attempt a focused read on the audit command implementation in the next generation.",
-    "attempts": 2
+    "question": "What is the exact schema or field names for `EvidenceClass`, `CommitRow`, and `SurvivalReport` in `src/audit.rs`? I need to know if these structs contain commit SHA, evidence strings, and line counts before I can write the code to extract them.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -609,9 +609,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 31,
+        "attempts": 32,
         "verified": 0,
-        "lastSeen": 35
+        "lastSeen": 36
       },
       {
         "id": "critic",
@@ -619,9 +619,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 31,
+        "attempts": 32,
         "verified": 0,
-        "lastSeen": 35
+        "lastSeen": 36
+      },
+      {
+        "id": "specialist-e8dba3eebf89966e",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, removing the current gap where remote audits only return totals.",
+        "parent": "crovia",
+        "born": 36,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 36
       },
       {
         "id": "specialist-a94ab1b7e41b647d",
@@ -672,27 +682,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 31
-      },
-      {
-        "id": "specialist-3c0681fa3fb96627",
-        "role": "engineering",
-        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-        "parent": "crovia",
-        "born": 28,
-        "attempts": 2,
-        "verified": 0,
-        "lastSeen": 30
       }
     ],
     "last": {
-      "episode": "1796468344388-5dac9345",
+      "episode": "1796498822387-55829734",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a94ab1b7e41b647d",
+        "specialist-e8dba3eebf89966e",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
