@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 33,
+  "generation": 34,
   "recent": [
-    {
-      "id": "1795439170506-5d9c884e",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-23T13:06:10.510Z",
-      "finished": "2026-11-23T13:12:34.231Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The audit logic relies on `git blame` without `-w -M -C`, which fails when AI lines are re-indented in human commits, and the survival calculation excludes text files by default while including large binary/doc dumps (e.g., crewAI's 3.2M line copy-paste), skewing the 'survival' metric to near-zero for repos with heavy documentation churn rather than genuine AI degradation.",
-      "error": "",
-      "findings": [
-        {
-          "path": "docs/review-2026-09-20/03-proofs-audit.md",
-          "repository": "self",
-          "sha": "b7ae8424f92a17e8d544a12771dcffce383e01f1",
-          "note": "The audit logic relies on `git blame` without `-w -M -C`, which fails when AI lines are re-indented in human commits, and the survival calculation excludes text files by default while including large binary/doc dumps (e.g., crewAI's 3.2M line copy-paste), skewing the 'survival' metric to near-zero for repos with heavy documentation churn rather than genuine AI degradation.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "How can we make the audit output robust against re-indentation and document dump noise without changing the core blame logic?",
-      "probes": []
-    },
     {
       "id": "1795439777156-860ac9d2",
       "repo": "croviatrust/causari",
@@ -572,6 +550,28 @@
       ],
       "next": "What is the exact command and expected output for `re audit --json` that demonstrates missing commit SHA/evidence fields?",
       "probes": []
+    },
+    {
+      "id": "1796435888684-295d01f8",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-05T01:58:08.689Z",
+      "finished": "2026-12-05T02:02:46.401Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The codebase structure shows `audit.rs` contains test logic for formatting output strings (`age_matched_sentence`, `pct`, etc.), but the actual implementation of `re audit --explain` functionality (which would need to parse remote audit JSON, extract commit SHAs, agents, and confidence scores from the ledger or remote data) is not visible in the provided file range. The `why.rs` file shows how local ledger queries work, but there is no evidence of a command-line argument parser for `--explain` or logic to process remote audit results into an explainable format. Without seeing the CLI argument parsing code or the remote audit processing logic, I cannot propose a concrete edit that would compile and function correctly.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "Contains test code for formatting age-matched gap messages but no implementation of `--explain` flag handling or remote audit JSON parsing.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact structure of the remote audit JSON output that contains commit SHAs, agents, and confidence scores? I need to see how `re audit --json` currently formats this data to understand what needs to be exposed by `--explain`.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -583,7 +583,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 7,
+      "attempts": 8,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -603,9 +603,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "What is the exact command and expected output for `re audit --json` that demonstrates missing commit SHA/evidence fields?",
-    "attempts": 3
+    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+    "question": "What is the exact structure of the remote audit JSON output that contains commit SHAs, agents, and confidence scores? I need to see how `re audit --json` currently formats this data to understand what needs to be exposed by `--explain`.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -617,9 +617,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 29,
+        "attempts": 30,
         "verified": 0,
-        "lastSeen": 33
+        "lastSeen": 34
       },
       {
         "id": "critic",
@@ -627,9 +627,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 29,
+        "attempts": 30,
         "verified": 0,
-        "lastSeen": 33
+        "lastSeen": 34
+      },
+      {
+        "id": "specialist-d33fe5ae75ed0b8f",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose the granular evidence (commit SHA, agent, confidence score) for each classified commit in a remote audit, currently hidden from the JSON output.",
+        "parent": "crovia",
+        "born": 34,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 34
       },
       {
         "id": "specialist-11c96a7bb9a40258",
@@ -680,24 +690,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 29
-      },
-      {
-        "id": "specialist-25100404570c52ff",
-        "role": "engineering",
-        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
-        "parent": "crovia",
-        "born": 25,
-        "attempts": 2,
-        "verified": 0,
-        "lastSeen": 27
       }
     ],
     "last": {
-      "episode": "1796412105639-9e15f817",
+      "episode": "1796435888684-295d01f8",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-11c96a7bb9a40258",
+        "specialist-d33fe5ae75ed0b8f",
         "critic"
       ],
       "modelCalls": 7,
