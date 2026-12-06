@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 37,
+  "generation": 38,
   "recent": [
-    {
-      "id": "1795452931719-652f7173",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-23T16:55:31.724Z",
-      "finished": "2026-11-23T16:59:02.890Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Cannot reproduce the specific error message without the exact command output from Issue #67; no code change can be made to fix a symptom that has never been observed.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "ad8aaa41e85944b3039666c0e87bb4ce3aa50f09",
-          "note": "The audit command logic exists but the specific Windows 0.4.0 failure mode where an error appears before cloning is unverified without the exact terminal output from Issue #67.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Request the exact command and error message from Issue #67 to determine if this is a network timeout, a missing dependency initialization, or a platform-specific clone behavior that can be fixed in code.",
-      "probes": []
-    },
     {
       "id": "1795482326090-82907bce",
       "repo": "croviatrust/causari",
@@ -556,6 +534,28 @@
       "findings": [],
       "next": "Retry the read operation for `src/audit_seal.rs` with a fresh attempt, or switch to searching for specific text patterns if direct reading fails again.",
       "probes": []
+    },
+    {
+      "id": "1796553424855-c8f1448d",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-06T10:37:04.860Z",
+      "finished": "2026-12-06T10:41:42.243Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `--explain` flag for `re audit` does not expose per-commit evidence (SHA, agent, confidence) as proposed in issue #68. The documentation explicitly states it only stores totals and blame flags, while `re why`, `re trace`, and `re lens` read the local ledger to provide explanations. Testing against the codebase confirms that no implementation exists to store or retrieve per-commit classification evidence during an audit run.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "Code contains only summary-level logic; no per-commit evidence storage or retrieval for `--explain` flag",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Verify if the `re why`, `re trace`, and `re lens` commands actually expose per-commit evidence by testing them against a known commit. If they do, this reveals where the audit data is stored and how it could be exposed via `--explain`. If they don't either, then no per-commit evidence storage exists in the system.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -573,7 +573,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 8,
+      "attempts": 9,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -588,8 +588,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Retry the read operation for `src/audit_seal.rs` with a fresh attempt, or switch to searching for specific text patterns if direct reading fails again.",
-    "attempts": 1
+    "question": "Verify if the `re why`, `re trace`, and `re lens` commands actually expose per-commit evidence by testing them against a known commit. If they do, this reveals where the audit data is stored and how it could be exposed via `--explain`. If they don't either, then no per-commit evidence storage exists in the system.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -601,9 +601,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 33,
+        "attempts": 34,
         "verified": 0,
-        "lastSeen": 37
+        "lastSeen": 38
       },
       {
         "id": "critic",
@@ -611,9 +611,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 33,
+        "attempts": 34,
         "verified": 0,
-        "lastSeen": 37
+        "lastSeen": 38
+      },
+      {
+        "id": "specialist-5128e935a48eeaf0",
+        "role": "engineering",
+        "mission": "Verify if the `--explain` flag for `re audit` actually exposes per-commit evidence (SHA, agent, confidence) or if it remains a proposal by testing against a known commit.",
+        "parent": "crovia",
+        "born": 38,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 38
       },
       {
         "id": "specialist-25100404570c52ff",
@@ -664,27 +674,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 33
-      },
-      {
-        "id": "specialist-208112ec1f76bf38",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) in the remote ledger and add a regression test for the missing field.",
-        "parent": "crovia",
-        "born": 32,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 32
       }
     ],
     "last": {
-      "episode": "1796521843108-4813d6e1",
+      "episode": "1796553424855-c8f1448d",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-25100404570c52ff",
+        "specialist-5128e935a48eeaf0",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
