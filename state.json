@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 36,
+  "generation": 37,
   "recent": [
-    {
-      "id": "1795449683787-baefaa44",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-23T16:01:23.794Z",
-      "finished": "2026-11-23T16:08:32.046Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The 'Unreproduced message before a successful clone' failure in issue #68 cannot be fixed without the exact error message and command from the user's report. The code in `src/commands/audit.rs` handles network errors, but the specific pre-clone state that causes the unreported message is unknown without the evidence.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "7a67576d9d4c96977eaea31316b747ded28e2925",
-          "note": "The audit command logic exists and handles errors, but the specific error message causing issue #68 was not reproduced in the codebase or logs.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What was the exact error message shown before the clone succeeded on Windows 0.4.0?",
-      "probes": []
-    },
     {
       "id": "1795452931719-652f7173",
       "repo": "croviatrust/causari",
@@ -564,6 +542,20 @@
       ],
       "next": "What is the exact schema or field names for `EvidenceClass`, `CommitRow`, and `SurvivalReport` in `src/audit.rs`? I need to know if these structs contain commit SHA, evidence strings, and line counts before I can write the code to extract them.",
       "probes": []
+    },
+    {
+      "id": "1796521843108-4813d6e1",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-06T01:50:43.120Z",
+      "finished": "2026-12-06T01:56:05.966Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The previous request to read `src/audit_seal.rs` (or similar) likely triggered a resource limit or network timeout in the simulated environment, preventing further file operations within this turn.",
+      "error": "",
+      "findings": [],
+      "next": "Retry the read operation for `src/audit_seal.rs` with a fresh attempt, or switch to searching for specific text patterns if direct reading fails again.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -581,7 +573,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 7,
+      "attempts": 8,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -595,9 +587,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "What is the exact schema or field names for `EvidenceClass`, `CommitRow`, and `SurvivalReport` in `src/audit.rs`? I need to know if these structs contain commit SHA, evidence strings, and line counts before I can write the code to extract them.",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "Retry the read operation for `src/audit_seal.rs` with a fresh attempt, or switch to searching for specific text patterns if direct reading fails again.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -609,9 +601,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 32,
+        "attempts": 33,
         "verified": 0,
-        "lastSeen": 36
+        "lastSeen": 37
       },
       {
         "id": "critic",
@@ -619,9 +611,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 32,
+        "attempts": 33,
         "verified": 0,
-        "lastSeen": 36
+        "lastSeen": 37
+      },
+      {
+        "id": "specialist-25100404570c52ff",
+        "role": "engineering",
+        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
+        "parent": "crovia",
+        "born": 37,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 37
       },
       {
         "id": "specialist-e8dba3eebf89966e",
@@ -672,27 +674,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 32
-      },
-      {
-        "id": "specialist-939564a5c090769a",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, then add a regression test that fails when the explain output is missing.",
-        "parent": "crovia",
-        "born": 31,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 31
       }
     ],
     "last": {
-      "episode": "1796498822387-55829734",
+      "episode": "1796521843108-4813d6e1",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-e8dba3eebf89966e",
+        "specialist-25100404570c52ff",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
