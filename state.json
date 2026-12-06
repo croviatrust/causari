@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 38,
+  "generation": 39,
   "recent": [
-    {
-      "id": "1795482326090-82907bce",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-24T01:05:26.097Z",
-      "finished": "2026-11-24T01:12:40.065Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The specific network timeout/initialization failure in `re audit` on Windows 0.4.0 cannot be diagnosed because the provided codebase (`src/audit.rs`) contains only AI detection logic (parsing trailers, notes, commit messages) and lacks any network initialization code, remote repository access logic, or timeout handling mechanisms. The evidence confirms this module is purely local analysis.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "31843a03e91d8d782faf6ed1b40a4596a7da7e2b",
-          "note": "The file implements `detect_ai` using local parsing of git trailers and notes; there is no code for cloning repositories, fetching remotes, or managing network timeouts.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What specific error message or stack trace does the Windows 0.4.0 build produce when running `re audit`, and which module (e.g., `src/remote.rs` or `src/git.rs`) contains the initialization logic that is failing?",
-      "probes": []
-    },
     {
       "id": "1795518614302-3ff8d30c",
       "repo": "croviatrust/causari",
@@ -556,6 +534,35 @@
       ],
       "next": "Verify if the `re why`, `re trace`, and `re lens` commands actually expose per-commit evidence by testing them against a known commit. If they do, this reveals where the audit data is stored and how it could be exposed via `--explain`. If they don't either, then no per-commit evidence storage exists in the system.",
       "probes": []
+    },
+    {
+      "id": "1796585168738-05522811",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-06T19:26:08.743Z",
+      "finished": "2026-12-06T19:30:48.644Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Evidence confirms the hypothesis from Issue #68: `re why`, `re trace`, and `re lens` do not expose per-commit evidence (SHA, agent, confidence) for remote audits.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/lens.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "The code walks the local ledger chain (`chain_to`) and reads events from `store.read_event(o)`. It does not query or display commit SHAs, external agents, or confidence scores from remote audit logs. The 'evidence' field printed is a local label, not the full audit record.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/commands/why.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "Similarly, `why` walks the local ledger backwards and prints recorded agent/model/prompt/evidence class from local events. It does not expose remote audit data.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "To fix Issue #68, we must modify these commands to query the external audit ledger for commit-level evidence (SHA, agent, confidence) when a line is associated with an event that references a remote commit. This requires changes to `src/commands/lens.rs`, `src/commands/why.rs`, and likely `src/commands/trace.rs` to integrate with the external audit API.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -573,7 +580,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 9,
+      "attempts": 10,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -588,8 +595,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Verify if the `re why`, `re trace`, and `re lens` commands actually expose per-commit evidence by testing them against a known commit. If they do, this reveals where the audit data is stored and how it could be exposed via `--explain`. If they don't either, then no per-commit evidence storage exists in the system.",
-    "attempts": 2
+    "question": "To fix Issue #68, we must modify these commands to query the external audit ledger for commit-level evidence (SHA, agent, confidence) when a line is associated with an event that references a remote commit. This requires changes to `src/commands/lens.rs`, `src/commands/why.rs`, and likely `src/commands/trace.rs` to integrate with the external audit API.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -601,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 34,
+        "attempts": 35,
         "verified": 0,
-        "lastSeen": 38
+        "lastSeen": 39
       },
       {
         "id": "critic",
@@ -611,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 34,
+        "attempts": 35,
         "verified": 0,
-        "lastSeen": 38
+        "lastSeen": 39
+      },
+      {
+        "id": "specialist-a289776a157fc178",
+        "role": "engineering",
+        "mission": "Verify if the `re why`, `re trace`, and `re lens` commands expose per-commit evidence (SHA, agent, confidence) by running them against a known commit. If they do not, this confirms that audit data is stored locally but not exposed via these commands, validating the hypothesis from Issue #68.",
+        "parent": "crovia",
+        "born": 39,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 39
       },
       {
         "id": "specialist-5128e935a48eeaf0",
@@ -664,24 +681,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 34
-      },
-      {
-        "id": "specialist-11c96a7bb9a40258",
-        "role": "engineering",
-        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-        "parent": "crovia",
-        "born": 33,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 33
       }
     ],
     "last": {
-      "episode": "1796553424855-c8f1448d",
+      "episode": "1796585168738-05522811",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-5128e935a48eeaf0",
+        "specialist-a289776a157fc178",
         "critic"
       ],
       "modelCalls": 7,
