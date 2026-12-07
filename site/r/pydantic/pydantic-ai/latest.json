@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/pydantic/pydantic-ai/",
  "badge": "https://causari.dev/r/pydantic/pydantic-ai/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -16,57 +16,57 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 453,
-  "introduced": 766344,
-  "surviving": 573929,
-  "survival_rate": 0.7489182403724698,
-  "capped_survival_rate": 0.7724502380889725,
-  "median_survival": 0.7828241716146332,
-  "largest_commit_share": 0.5672922342968693
+  "commits": 492,
+  "introduced": 778542,
+  "surviving": 580075,
+  "survival_rate": 0.7450786213203655,
+  "capped_survival_rate": 0.7765354842874406,
+  "median_survival": 0.7887788778877888,
+  "largest_commit_share": 0.5584040424280258
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 5847,
-   "introduced": 3215454,
-   "surviving": 2557240,
-   "survival_rate": 0.795296713932154,
-   "median_survival": 0.7810945273631841,
-   "capped_survival_rate": 0.7633306351811697,
-   "cap_lines": 2017,
-   "largest_commit_share": 0.033665230477562424
+   "commits": 6261,
+   "introduced": 3369710,
+   "surviving": 2689442,
+   "survival_rate": 0.7981226871155085,
+   "median_survival": 0.7904761904761904,
+   "capped_survival_rate": 0.7686816432374395,
+   "cap_lines": 1995,
+   "largest_commit_share": 0.03212412937611842
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 70,
-     "introduced": 45951,
-     "surviving": 41939,
-     "survival_rate": 0.9126896041435442
+     "commits": 90,
+     "introduced": 42938,
+     "surviving": 38064,
+     "survival_rate": 0.8864874935954167
     },
     "untagged": {
-     "commits": 1141,
-     "introduced": 617458,
-     "surviving": 512025,
-     "survival_rate": 0.829246685604527
+     "commits": 1330,
+     "introduced": 670522,
+     "surviving": 561013,
+     "survival_rate": 0.8366809739277756
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 68,
-     "introduced": 46504,
-     "surviving": 40315,
-     "survival_rate": 0.8669146740065371
+     "commits": 83,
+     "introduced": 57209,
+     "surviving": 50361,
+     "survival_rate": 0.8802985544232551
     },
     "untagged": {
-     "commits": 1957,
-     "introduced": 1341950,
-     "surviving": 1124987,
-     "survival_rate": 0.8383225902604419
+     "commits": 2074,
+     "introduced": 1329817,
+     "surviving": 1105119,
+     "survival_rate": 0.8310308862046432
     }
    },
    {
@@ -74,31 +74,31 @@
     "to_days": 180,
     "tagged": {
      "commits": 105,
-     "introduced": 83096,
-     "surviving": 60505,
-     "survival_rate": 0.7281337248483681
+     "introduced": 81275,
+     "surviving": 61112,
+     "survival_rate": 0.7519163334358658
     },
     "untagged": {
-     "commits": 792,
-     "introduced": 472890,
-     "surviving": 379580,
-     "survival_rate": 0.8026813846771976
+     "commits": 886,
+     "introduced": 580345,
+     "surviving": 478553,
+     "survival_rate": 0.8246008839569566
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 197,
-     "introduced": 586836,
-     "surviving": 427580,
-     "survival_rate": 0.7286192394467961
+     "commits": 201,
+     "introduced": 593163,
+     "surviving": 426947,
+     "survival_rate": 0.7197802290432815
     },
     "untagged": {
-     "commits": 511,
-     "introduced": 387320,
-     "surviving": 301901,
-     "survival_rate": 0.7794614272436229
+     "commits": 507,
+     "introduced": 389009,
+     "surviving": 302965,
+     "survival_rate": 0.7788123153963019
     }
    },
    {
@@ -107,14 +107,14 @@
     "tagged": {
      "commits": 13,
      "introduced": 3957,
-     "surviving": 3590,
-     "survival_rate": 0.9072529694212788
+     "surviving": 3591,
+     "survival_rate": 0.9075056861258529
     },
     "untagged": {
      "commits": 1316,
-     "introduced": 372774,
-     "surviving": 229436,
-     "survival_rate": 0.6154828394684179
+     "introduced": 375674,
+     "surviving": 231875,
+     "survival_rate": 0.6172239761069438
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 130,
-     "introduced": 23062,
-     "surviving": 9311,
-     "survival_rate": 0.40373775041193305
+     "commits": 148,
+     "introduced": 24343,
+     "surviving": 9917,
+     "survival_rate": 0.4073861068890441
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.7489182403724698,
-   "untagged_rate": 0.787689565316016,
-   "gap": -0.03877132494354618,
+   "tagged_rate": 0.7450786213203655,
+   "untagged_rate": 0.7897997733993358,
+   "gap": -0.044721152078970317,
    "buckets_used": 5,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2024-06-14",
-   "age_days": 899,
+   "age_days": 906,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 6300,
+ "total_commits": 6753,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 11,
+ "reports": 12,
  "reproduce": "re audit pydantic/pydantic-ai --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/pydantic__pydantic-ai.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/pydantic__pydantic-ai.json",
  "license": "CC-BY-4.0"
 }

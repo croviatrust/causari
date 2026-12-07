@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/crewaiinc/crewai/",
  "badge": "https://causari.dev/r/crewaiinc/crewai/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -16,73 +16,73 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 353,
-  "introduced": 3425429,
-  "surviving": 222266,
-  "survival_rate": 0.0648870550228891,
-  "capped_survival_rate": 0.8259445693511194,
+  "commits": 361,
+  "introduced": 3429190,
+  "surviving": 225923,
+  "survival_rate": 0.06588232206439422,
+  "capped_survival_rate": 0.8295277843757631,
   "median_survival": 0.9090909090909091,
-  "largest_commit_share": 0.9447888133136024
+  "largest_commit_share": 0.9437526063006133
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 2859,
-   "introduced": 13039122,
-   "surviving": 8735770,
-   "survival_rate": 0.6699661219520762,
-   "median_survival": 0.6111111111111112,
-   "capped_survival_rate": 0.6379371035198391,
-   "cap_lines": 3412,
-   "largest_commit_share": 0.04626898958380787
+   "commits": 2880,
+   "introduced": 13602322,
+   "surviving": 9247472,
+   "survival_rate": 0.6798451029169873,
+   "median_survival": 0.6153846153846154,
+   "capped_survival_rate": 0.6402548807321689,
+   "cap_lines": 3451,
+   "largest_commit_share": 0.044353236160708444
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 81,
-     "introduced": 49939,
-     "surviving": 45536,
-     "survival_rate": 0.9118324355713971
+     "commits": 65,
+     "introduced": 34450,
+     "surviving": 31060,
+     "survival_rate": 0.9015965166908563
     },
     "untagged": {
-     "commits": 114,
-     "introduced": 2646343,
-     "surviving": 2304426,
-     "survival_rate": 0.8707964160352607
+     "commits": 119,
+     "introduced": 2476931,
+     "surviving": 2150974,
+     "survival_rate": 0.8684028743634764
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 105,
-     "introduced": 42299,
-     "surviving": 38198,
-     "survival_rate": 0.9030473533653278
+     "commits": 121,
+     "introduced": 59710,
+     "surviving": 54679,
+     "survival_rate": 0.9157427566571763
     },
     "untagged": {
-     "commits": 201,
-     "introduced": 2910160,
-     "surviving": 2663392,
-     "survival_rate": 0.9152046622866097
+     "commits": 195,
+     "introduced": 3292377,
+     "surviving": 3003346,
+     "survival_rate": 0.9122120583396129
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 77,
-     "introduced": 3277304,
-     "surviving": 93559,
-     "survival_rate": 0.0285475500594391
+     "commits": 85,
+     "introduced": 3279143,
+     "surviving": 95211,
+     "survival_rate": 0.029035330267694944
     },
     "untagged": {
-     "commits": 259,
-     "introduced": 4068864,
-     "surviving": 3005188,
-     "survival_rate": 0.7385815795268655
+     "commits": 253,
+     "introduced": 4405073,
+     "surviving": 3319421,
+     "survival_rate": 0.7535450604337317
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.8457997429606262
     },
     "untagged": {
-     "commits": 596,
-     "introduced": 470305,
-     "surviving": 356836,
-     "survival_rate": 0.758733162522193
+     "commits": 609,
+     "introduced": 450480,
+     "surviving": 348014,
+     "survival_rate": 0.7725404013496715
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.6820795772458813
     },
     "untagged": {
-     "commits": 769,
-     "introduced": 504273,
-     "surviving": 347448,
-     "survival_rate": 0.6890077398551975
+     "commits": 762,
+     "introduced": 535283,
+     "surviving": 364754,
+     "survival_rate": 0.6814227240543788
     }
    },
    {
@@ -127,32 +127,32 @@
      "survival_rate": 0.0
     },
     "untagged": {
-     "commits": 920,
-     "introduced": 2439177,
-     "surviving": 58480,
-     "survival_rate": 0.023975299865487416
+     "commits": 942,
+     "introduced": 2442178,
+     "surviving": 60963,
+     "survival_rate": 0.02496255391703635
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.06489129847702546,
-   "untagged_rate": 0.7427559653879855,
-   "gap": -0.67786466691096,
+   "tagged_rate": 0.06588662588080488,
+   "untagged_rate": 0.7574283574756995,
+   "gap": -0.6915417315948946,
    "buckets_used": 5,
-   "tagged_lines_covered": 0.9999346067310109
+   "tagged_lines_covered": 0.9999346784517626
   },
   "oldest_surviving": {
    "date": "2023-10-29",
-   "age_days": 1127,
+   "age_days": 1134,
    "commits_before": 1,
    "introduced_before": 1,
    "tagged_commits_before": 0,
    "tagged_introduced_before": 0,
-   "commits_before_share": 0.00031133250311332503
+   "commits_before_share": 0.000308546744831842
   }
  },
  "probable_commits": 0,
- "total_commits": 3212,
+ "total_commits": 3241,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 11,
+ "reports": 12,
  "reproduce": "re audit crewAIInc/crewAI --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/crewAIInc__crewAI.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/crewAIInc__crewAI.json",
  "license": "CC-BY-4.0"
 }

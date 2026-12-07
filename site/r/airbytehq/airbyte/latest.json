@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/airbytehq/airbyte/",
  "badge": "https://causari.dev/r/airbytehq/airbyte/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -16,105 +16,105 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 3297,
-  "introduced": 1322459,
-  "surviving": 566653,
-  "survival_rate": 0.42848436132991646,
-  "capped_survival_rate": 0.74289214355783,
-  "median_survival": 0.84,
-  "largest_commit_share": 0.3755337594587053
+  "commits": 3375,
+  "introduced": 1330599,
+  "surviving": 570213,
+  "survival_rate": 0.42853857548367313,
+  "capped_survival_rate": 0.7412883376488151,
+  "median_survival": 0.8365683712828169,
+  "largest_commit_share": 0.3732364145771942
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 53846,
-   "introduced": 7779608,
-   "surviving": 2513208,
-   "survival_rate": 0.3230507244066796,
+   "commits": 53858,
+   "introduced": 7785503,
+   "surviving": 2517904,
+   "survival_rate": 0.3234092903181721,
    "median_survival": 0.3333333333333333,
-   "capped_survival_rate": 0.27799632484427783,
-   "cap_lines": 453,
-   "largest_commit_share": 0.015781514955509328
+   "capped_survival_rate": 0.2787725448310163,
+   "cap_lines": 455,
+   "largest_commit_share": 0.015769565563072803
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 541,
-     "introduced": 115592,
-     "surviving": 91273,
-     "survival_rate": 0.7896134680600734
+     "commits": 361,
+     "introduced": 58274,
+     "surviving": 46243,
+     "survival_rate": 0.7935442907643203
     },
     "untagged": {
-     "commits": 1163,
-     "introduced": 24072,
-     "surviving": 16245,
-     "survival_rate": 0.6748504486540379
+     "commits": 762,
+     "introduced": 16232,
+     "surviving": 14090,
+     "survival_rate": 0.868038442582553
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 747,
-     "introduced": 211706,
-     "surviving": 170906,
-     "survival_rate": 0.8072799070408964
+     "commits": 951,
+     "introduced": 271067,
+     "surviving": 216008,
+     "survival_rate": 0.7968804760446679
     },
     "untagged": {
-     "commits": 3164,
-     "introduced": 181394,
-     "surviving": 33620,
-     "survival_rate": 0.18534240382813102
+     "commits": 3555,
+     "introduced": 183800,
+     "surviving": 40652,
+     "survival_rate": 0.2211751904243743
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 581,
-     "introduced": 75403,
-     "surviving": 59906,
-     "survival_rate": 0.7944776733021233
+     "commits": 582,
+     "introduced": 76307,
+     "surviving": 59678,
+     "survival_rate": 0.78207765997877
     },
     "untagged": {
-     "commits": 4285,
-     "introduced": 228042,
-     "surviving": 26944,
-     "survival_rate": 0.11815367344611957
+     "commits": 3500,
+     "introduced": 216066,
+     "surviving": 14704,
+     "survival_rate": 0.06805328001629132
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 1183,
-     "introduced": 776854,
-     "surviving": 160371,
-     "survival_rate": 0.20643647326267225
+     "commits": 1213,
+     "introduced": 768400,
+     "surviving": 156661,
+     "survival_rate": 0.20387948984903695
     },
     "untagged": {
-     "commits": 4127,
-     "introduced": 360507,
-     "surviving": 82876,
-     "survival_rate": 0.2298873530888443
+     "commits": 4907,
+     "introduced": 379382,
+     "surviving": 92890,
+     "survival_rate": 0.24484556462879103
     }
    },
    {
     "from_days": 365,
     "to_days": 730,
     "tagged": {
-     "commits": 245,
-     "introduced": 142904,
-     "surviving": 84197,
-     "survival_rate": 0.5891857470749594
+     "commits": 268,
+     "introduced": 156551,
+     "surviving": 91623,
+     "survival_rate": 0.5852597556067991
     },
     "untagged": {
-     "commits": 18004,
-     "introduced": 996534,
-     "surviving": 650841,
-     "survival_rate": 0.653104660754174
+     "commits": 17965,
+     "introduced": 993538,
+     "surviving": 648611,
+     "survival_rate": 0.6528295847768278
     }
    },
    {
@@ -127,32 +127,32 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 23103,
-     "introduced": 5989059,
-     "surviving": 1702682,
-     "survival_rate": 0.2842987521078019
+     "commits": 23169,
+     "introduced": 5996485,
+     "surviving": 1706957,
+     "survival_rate": 0.28465959641356564
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.42848436132991646,
-   "untagged_rate": 0.3010110193823847,
-   "gap": 0.12747334194753174,
+   "tagged_rate": 0.42853857548367313,
+   "untagged_rate": 0.3051789196979578,
+   "gap": 0.12335965578571534,
    "buckets_used": 5,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2020-08-04",
-   "age_days": 2304,
+   "age_days": 2315,
    "commits_before": 2,
    "introduced_before": 105,
    "tagged_commits_before": 0,
    "tagged_introduced_before": 0,
-   "commits_before_share": 3.499991250021875e-05
+   "commits_before_share": 3.49448744605385e-05
   }
  },
  "probable_commits": 0,
- "total_commits": 57143,
+ "total_commits": 57233,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit airbytehq/airbyte --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/airbytehq__airbyte.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/airbytehq__airbyte.json",
  "license": "CC-BY-4.0"
 }

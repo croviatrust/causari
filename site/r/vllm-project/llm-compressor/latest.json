@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/vllm-project/llm-compressor/",
  "badge": "https://causari.dev/r/vllm-project/llm-compressor/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -16,89 +16,89 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 180,
-  "introduced": 29261,
-  "surviving": 23827,
-  "survival_rate": 0.8142920611052253,
-  "capped_survival_rate": 0.7559770262501996,
-  "median_survival": 0.8482758620689655,
-  "largest_commit_share": 0.17914630395406855
+  "commits": 183,
+  "introduced": 30298,
+  "surviving": 24571,
+  "survival_rate": 0.8109776222852993,
+  "capped_survival_rate": 0.7561007300702941,
+  "median_survival": 0.8457065584854632,
+  "largest_commit_share": 0.17301472044359364
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 3201,
-   "introduced": 947382,
-   "surviving": 80684,
-   "survival_rate": 0.08516522374290413,
+   "commits": 3210,
+   "introduced": 949620,
+   "surviving": 82753,
+   "survival_rate": 0.08714327836397717,
    "median_survival": 0.0,
-   "capped_survival_rate": 0.18315449422247138,
+   "capped_survival_rate": 0.18700092794328682,
    "cap_lines": 869,
-   "largest_commit_share": 0.19439676920186366
+   "largest_commit_share": 0.19393862808281206
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 7,
-     "introduced": 986,
-     "surviving": 892,
-     "survival_rate": 0.9046653144016227
+     "commits": 10,
+     "introduced": 2023,
+     "surviving": 1716,
+     "survival_rate": 0.8482451804251112
     },
     "untagged": {
-     "commits": 72,
-     "introduced": 18723,
-     "surviving": 16372,
-     "survival_rate": 0.8744325161565988
+     "commits": 56,
+     "introduced": 13944,
+     "surviving": 13031,
+     "survival_rate": 0.9345238095238095
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 43,
-     "introduced": 17853,
-     "surviving": 15940,
-     "survival_rate": 0.8928471405366045
+     "commits": 37,
+     "introduced": 17502,
+     "surviving": 15585,
+     "survival_rate": 0.8904696606102159
     },
     "untagged": {
-     "commits": 115,
-     "introduced": 13814,
-     "surviving": 11709,
-     "survival_rate": 0.8476183581873462
+     "commits": 128,
+     "introduced": 19894,
+     "surviving": 16540,
+     "survival_rate": 0.8314064542072986
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 44,
-     "introduced": 3603,
-     "surviving": 2528,
-     "survival_rate": 0.7016375242853178
+     "commits": 48,
+     "introduced": 3904,
+     "surviving": 2808,
+     "survival_rate": 0.7192622950819673
     },
     "untagged": {
-     "commits": 131,
-     "introduced": 15632,
-     "surviving": 11501,
-     "survival_rate": 0.7357343909928352
+     "commits": 135,
+     "introduced": 16302,
+     "surviving": 11923,
+     "survival_rate": 0.731382652435284
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 63,
-     "introduced": 5721,
-     "surviving": 3782,
-     "survival_rate": 0.6610732389442405
+     "commits": 65,
+     "introduced": 5771,
+     "surviving": 3777,
+     "survival_rate": 0.6544792930168082
     },
     "untagged": {
      "commits": 292,
-     "introduced": 29146,
-     "surviving": 16899,
-     "survival_rate": 0.5798051190557881
+     "introduced": 28634,
+     "surviving": 16610,
+     "survival_rate": 0.5800796256198925
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.6238615664845173
     },
     "untagged": {
-     "commits": 545,
-     "introduced": 47624,
-     "surviving": 16538,
-     "survival_rate": 0.34726188476398456
+     "commits": 552,
+     "introduced": 48398,
+     "surviving": 16997,
+     "survival_rate": 0.35119219802471174
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 2046,
-     "introduced": 822443,
-     "surviving": 7665,
-     "survival_rate": 0.009319794806448593
+     "commits": 2047,
+     "introduced": 822448,
+     "surviving": 7652,
+     "survival_rate": 0.009303931677139467
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.8142920611052253,
-   "untagged_rate": 0.763607896380346,
-   "gap": 0.050684164724879355,
+   "tagged_rate": 0.8109776222852993,
+   "untagged_rate": 0.7601288486432666,
+   "gap": 0.050848773642032774,
    "buckets_used": 5,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2019-07-26",
-   "age_days": 2680,
+   "age_days": 2689,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 7,
- "total_commits": 3388,
+ "total_commits": 3400,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 11,
+ "reports": 12,
  "reproduce": "re audit vllm-project/llm-compressor --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/vllm-project__llm-compressor.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/vllm-project__llm-compressor.json",
  "license": "CC-BY-4.0"
 }

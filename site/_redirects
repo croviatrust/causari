@@ -53,8 +53,8 @@
 # survival-report: begin (managed by scripts/survival_report.py)
 /survival             /reports/survival/                 301
 /survival-data.json   /reports/survival/latest.json      301
-/report               /reports/survival/2026/12/   302
-/report/latest        /reports/survival/2026/12/   302
+/report               /reports/survival/2026/13/   302
+/report/latest        /reports/survival/2026/13/   302
 /r/Aider-AI/aider/    /r/aider-ai/aider/   301
 /r/BerriAI/litellm/   /r/berriai/litellm/   301
 /r/crewAIInc/crewAI/  /r/crewaiinc/crewai/   301
@@ -82,4 +82,5 @@
 /reports/survival/2026/08/repos/microsoft__vscode.json https://raw.githubusercontent.com/croviatrust/causari/main/site/reports/survival/2026/08/repos/microsoft__vscode.json   302
 /reports/survival/2026/10/repos/microsoft__vscode.json https://raw.githubusercontent.com/croviatrust/causari/main/site/reports/survival/2026/10/repos/microsoft__vscode.json   302
 /reports/survival/2026/12/repos/microsoft__vscode.json https://raw.githubusercontent.com/croviatrust/causari/main/site/reports/survival/2026/12/repos/microsoft__vscode.json   302
+/reports/survival/2026/13/repos/microsoft__vscode.json https://raw.githubusercontent.com/croviatrust/causari/main/site/reports/survival/2026/13/repos/microsoft__vscode.json   302
 # survival-report: end

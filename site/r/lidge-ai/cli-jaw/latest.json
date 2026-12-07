@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/lidge-ai/cli-jaw/",
  "badge": "https://causari.dev/r/lidge-ai/cli-jaw/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 10,
+ "reports": 11,
  "reproduce": "re audit lidge-ai/cli-jaw --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/lidge-ai__cli-jaw.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/lidge-ai__cli-jaw.json",
  "license": "CC-BY-4.0"
 }

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/secdev/scapy/",
  "badge": "https://causari.dev/r/secdev/scapy/badge.svg",
  "report": {
-  "number": 12,
-  "id": "2026/12",
-  "date": "2026-11-30",
-  "url": "https://causari.dev/reports/survival/2026/12/"
+  "number": 13,
+  "id": "2026/13",
+  "date": "2026-12-07",
+  "url": "https://causari.dev/reports/survival/2026/13/"
  },
  "method": "v6",
  "tool": {
@@ -27,14 +27,14 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 5727,
-   "introduced": 669571,
+   "commits": 5728,
+   "introduced": 669573,
    "surviving": 391600,
-   "survival_rate": 0.5848520918618041,
-   "median_survival": 0.47849213691026826,
-   "capped_survival_rate": 0.5885954089570067,
+   "survival_rate": 0.5848503449213155,
+   "median_survival": 0.4787234042553192,
+   "capped_survival_rate": 0.5885916542138862,
    "cap_lines": 413,
-   "largest_commit_share": 0.03549884926318494
+   "largest_commit_share": 0.03549874322889364
   },
   "by_age": [
    {
@@ -48,41 +48,41 @@
     },
     "untagged": {
      "commits": 45,
-     "introduced": 17641,
-     "surviving": 17162,
-     "survival_rate": 0.9728473442548609
+     "introduced": 17639,
+     "surviving": 17160,
+     "survival_rate": 0.9728442655479336
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 44,
-     "introduced": 2459,
-     "surviving": 2133,
-     "survival_rate": 0.8674257828385522
+     "commits": 39,
+     "introduced": 2279,
+     "surviving": 1963,
+     "survival_rate": 0.861342694164107
     },
     "untagged": {
-     "commits": 122,
-     "introduced": 12217,
-     "surviving": 10858,
-     "survival_rate": 0.8887615617582058
+     "commits": 119,
+     "introduced": 12023,
+     "surviving": 10666,
+     "survival_rate": 0.8871329950927389
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 20,
-     "introduced": 769,
-     "surviving": 713,
-     "survival_rate": 0.9271781534460338
+     "commits": 25,
+     "introduced": 949,
+     "surviving": 883,
+     "survival_rate": 0.9304531085353003
     },
     "untagged": {
-     "commits": 71,
-     "introduced": 8351,
-     "surviving": 7719,
-     "survival_rate": 0.9243204406657886
+     "commits": 75,
+     "introduced": 8549,
+     "surviving": 7915,
+     "survival_rate": 0.9258392794478887
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.9977896481856695
     },
     "untagged": {
-     "commits": 86,
-     "introduced": 28184,
-     "surviving": 23376,
-     "survival_rate": 0.8294067556060176
+     "commits": 84,
+     "introduced": 28160,
+     "surviving": 23353,
+     "survival_rate": 0.829296875
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.8260869565217391
     },
     "untagged": {
-     "commits": 175,
-     "introduced": 26777,
-     "surviving": 21804,
-     "survival_rate": 0.814280912723606
+     "commits": 177,
+     "introduced": 26801,
+     "surviving": 21827,
+     "survival_rate": 0.8144099100779821
     }
    },
    {
@@ -129,21 +129,21 @@
     "untagged": {
      "commits": 5228,
      "introduced": 576401,
-     "surviving": 310681,
-     "survival_rate": 0.5390014937517458
+     "surviving": 310679,
+     "survival_rate": 0.5389980239451354
     }
    }
   ],
   "age_matched": {
    "tagged_rate": 0.9163391353172375,
-   "untagged_rate": 0.9385851140444074,
-   "gap": -0.022245978727169824,
+   "untagged_rate": 0.9391632272020141,
+   "gap": -0.02282409188477652,
    "buckets_used": 3,
    "tagged_lines_covered": 0.5593153803878465
   },
   "oldest_surviving": {
    "date": "2003-03-26",
-   "age_days": 8649,
+   "age_days": 8651,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 5823,
+ "total_commits": 5824,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 11,
+ "reports": 12,
  "reproduce": "re audit secdev/scapy --json",
- "bytes": "https://causari.dev/reports/survival/2026/12/repos/secdev__scapy.json",
+ "bytes": "https://causari.dev/reports/survival/2026/13/repos/secdev__scapy.json",
  "license": "CC-BY-4.0"
 }
