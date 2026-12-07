@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 40,
+  "generation": 41,
   "recent": [
-    {
-      "id": "1795555639514-92a7e389",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-24T21:27:19.526Z",
-      "finished": "2026-11-24T21:32:29.496Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The instruction requires honest correction of the action when timeouts happen.",
-      "error": "",
-      "findings": [],
-      "next": "I need to read the actual source code of src/commands/audit.rs to understand how the JSON output is structured before I can propose an edit that adds the missing per-commit explanation fields.",
-      "probes": []
-    },
     {
       "id": "1795580795271-77d99911",
       "repo": "croviatrust/causari",
@@ -555,6 +541,28 @@
       "findings": [],
       "next": "Read src/commands/audit.rs and src/audit.rs to understand the current implementation of the audit command and the ledger structure before proposing an improvement for the `--explain` flag.",
       "probes": []
+    },
+    {
+      "id": "1796637754903-6b7ded51",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-07T10:02:34.908Z",
+      "finished": "2026-12-07T10:07:14.043Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Cannot implement `--explain` without reading the ledger schema or audit output format to know what data fields exist for per-commit evidence.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
+          "note": "The file shows the command structure but is truncated; I cannot see how commit-level evidence (SHA, line counts) is currently stored in the JSON output or if it exists at all.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read the ledger schema or a sample `--json` audit output to verify if per-commit evidence fields exist before implementing the `--explain` flag.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -578,7 +586,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 10,
+      "attempts": 11,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -587,8 +595,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Read src/commands/audit.rs and src/audit.rs to understand the current implementation of the audit command and the ledger structure before proposing an improvement for the `--explain` flag.",
-    "attempts": 1
+    "question": "Read the ledger schema or a sample `--json` audit output to verify if per-commit evidence fields exist before implementing the `--explain` flag.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -600,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 36,
+        "attempts": 37,
         "verified": 0,
-        "lastSeen": 40
+        "lastSeen": 41
       },
       {
         "id": "critic",
@@ -610,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 36,
+        "attempts": 37,
         "verified": 0,
-        "lastSeen": 40
+        "lastSeen": 41
+      },
+      {
+        "id": "specialist-fda6b84d07718a83",
+        "role": "engineering",
+        "mission": "Implement `--explain` flag in audit command to output per-commit evidence and line counts, addressing Issue #68.",
+        "parent": "crovia",
+        "born": 41,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 41
       },
       {
         "id": "specialist-3c0681fa3fb96627",
@@ -663,27 +681,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 36
-      },
-      {
-        "id": "specialist-a94ab1b7e41b647d",
-        "role": "engineering",
-        "mission": "Remove a measurable obstacle to an agent adopting and using the product.",
-        "parent": "crovia",
-        "born": 35,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 35
       }
     ],
     "last": {
-      "episode": "1796606754897-c5d966f1",
+      "episode": "1796637754903-6b7ded51",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-3c0681fa3fb96627",
+        "specialist-fda6b84d07718a83",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
