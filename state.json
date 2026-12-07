@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 39,
+  "generation": 40,
   "recent": [
-    {
-      "id": "1795518614302-3ff8d30c",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-24T11:10:14.308Z",
-      "finished": "2026-11-24T11:16:31.771Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `audit.rs` code defines the pipeline for detecting AI agents but lacks the logic to expose per-commit evidence in the output format requested (`re audit --explain`). The current implementation aggregates data into `SurvivalReport`, but does not structure the output to show SHA, agent, confidence, and line counts per commit. To implement this feature, I need to understand how the report is currently generated and formatted.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "31843a03e91d8d782faf6ed1b40a4596a7da7e2b",
-          "note": "The code defines `Detection` with fields for `agent`, `confidence`, and `evidence`, but the output aggregation logic (likely in a function not fully read yet) does not appear to expose these per-commit details in a way that satisfies the `--explain` requirement.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the current structure of the `SurvivalReport` struct and how is it generated? I need to see the code that aggregates commit data to understand how to modify it to include per-commit evidence.",
-      "probes": []
-    },
     {
       "id": "1795555639514-92a7e389",
       "repo": "croviatrust/causari",
@@ -563,6 +541,20 @@
       ],
       "next": "To fix Issue #68, we must modify these commands to query the external audit ledger for commit-level evidence (SHA, agent, confidence) when a line is associated with an event that references a remote commit. This requires changes to `src/commands/lens.rs`, `src/commands/why.rs`, and likely `src/commands/trace.rs` to integrate with the external audit API.",
       "probes": []
+    },
+    {
+      "id": "1796606754897-c5d966f1",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-07T01:25:54.908Z",
+      "finished": "2026-12-07T01:31:39.221Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The previous attempt to process the file list likely exceeded time limits due to the sheer volume of files listed without a specific target. I must be more precise and focus on reading only the necessary files related to the audit explain feature mentioned in Issue #68.",
+      "error": "",
+      "findings": [],
+      "next": "Read src/commands/audit.rs and src/audit.rs to understand the current implementation of the audit command and the ledger structure before proposing an improvement for the `--explain` flag.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -586,7 +578,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 9,
+      "attempts": 10,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -594,9 +586,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "To fix Issue #68, we must modify these commands to query the external audit ledger for commit-level evidence (SHA, agent, confidence) when a line is associated with an event that references a remote commit. This requires changes to `src/commands/lens.rs`, `src/commands/why.rs`, and likely `src/commands/trace.rs` to integrate with the external audit API.",
-    "attempts": 3
+    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+    "question": "Read src/commands/audit.rs and src/audit.rs to understand the current implementation of the audit command and the ledger structure before proposing an improvement for the `--explain` flag.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -608,9 +600,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 35,
+        "attempts": 36,
         "verified": 0,
-        "lastSeen": 39
+        "lastSeen": 40
       },
       {
         "id": "critic",
@@ -618,9 +610,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 35,
+        "attempts": 36,
         "verified": 0,
-        "lastSeen": 39
+        "lastSeen": 40
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 40,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 40
       },
       {
         "id": "specialist-a289776a157fc178",
@@ -671,27 +673,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 35
-      },
-      {
-        "id": "specialist-d33fe5ae75ed0b8f",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose the granular evidence (commit SHA, agent, confidence score) for each classified commit in a remote audit, currently hidden from the JSON output.",
-        "parent": "crovia",
-        "born": 34,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 34
       }
     ],
     "last": {
-      "episode": "1796585168738-05522811",
+      "episode": "1796606754897-c5d966f1",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a289776a157fc178",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
