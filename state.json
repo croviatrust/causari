@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 41,
+  "generation": 42,
   "recent": [
-    {
-      "id": "1795580795271-77d99911",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-25T04:26:35.275Z",
-      "finished": "2026-11-25T04:29:59.120Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "JSON syntax error in user input: Unterminated string at position 51. The instruction 'Correct the action or stop honestly.' was not properly quoted within the JSON structure.",
-      "error": "",
-      "findings": [],
-      "next": "Please provide a valid JSON object for the next turn.",
-      "probes": []
-    },
     {
       "id": "1795617979594-4727b9d5",
       "repo": "croviatrust/causari",
@@ -563,6 +549,20 @@
       ],
       "next": "Read the ledger schema or a sample `--json` audit output to verify if per-commit evidence fields exist before implementing the `--explain` flag.",
       "probes": []
+    },
+    {
+      "id": "1796687789823-9f6a9f58",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-07T23:56:29.828Z",
+      "finished": "2026-12-08T00:04:26.968Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Evidence gap prevents proposal; per-commit fields missing from --json output",
+      "error": "",
+      "findings": [],
+      "next": "Run a probe with `re audit --json` on a local repo to inspect the actual JSON structure for per-commit evidence fields before implementing `--explain`. The falsifier is: if the JSON output lacks SHA/agent/confidence per commit, then `--explain` cannot be implemented without adding those fields first.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -586,7 +586,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 11,
+      "attempts": 12,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -595,8 +595,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Read the ledger schema or a sample `--json` audit output to verify if per-commit evidence fields exist before implementing the `--explain` flag.",
-    "attempts": 2
+    "question": "Run a probe with `re audit --json` on a local repo to inspect the actual JSON structure for per-commit evidence fields before implementing `--explain`. The falsifier is: if the JSON output lacks SHA/agent/confidence per commit, then `--explain` cannot be implemented without adding those fields first.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -608,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 37,
+        "attempts": 38,
         "verified": 0,
-        "lastSeen": 41
+        "lastSeen": 42
       },
       {
         "id": "critic",
@@ -618,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 37,
+        "attempts": 38,
         "verified": 0,
-        "lastSeen": 41
+        "lastSeen": 42
+      },
+      {
+        "id": "specialist-8827b619f13dc9c5",
+        "role": "engineering",
+        "mission": "Verify if per-commit evidence fields (SHA, agent, confidence) exist in the `--json` audit output before implementing the `--explain` flag.",
+        "parent": "crovia",
+        "born": 42,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 42
       },
       {
         "id": "specialist-fda6b84d07718a83",
@@ -671,27 +681,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 37
-      },
-      {
-        "id": "specialist-e8dba3eebf89966e",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, removing the current gap where remote audits only return totals.",
-        "parent": "crovia",
-        "born": 36,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 36
       }
     ],
     "last": {
-      "episode": "1796637754903-6b7ded51",
+      "episode": "1796687789823-9f6a9f58",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-fda6b84d07718a83",
+        "specialist-8827b619f13dc9c5",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
