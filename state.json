@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 42,
+  "generation": 43,
   "recent": [
-    {
-      "id": "1795617979594-4727b9d5",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-25T14:46:19.599Z",
-      "finished": "2026-11-25T14:50:56.325Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Insufficient evidence to confirm the race condition hypothesis without reproducing the failure.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/pnx_reach.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "The file contains logic for building reach records from connection attempts, but the specific code path where a clone process might finish before an audit output stream flushes to stdout on Windows 0.4.0 builds was not examined in detail. The provided excerpt only showed module documentation and imports.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read the specific section of src/pnx_reach.rs that handles connection attempts and output flushing, or search for 'flush' and 'stdout' in the file to locate the relevant code logic.",
-      "probes": []
-    },
     {
       "id": "1795650293758-4d359004",
       "repo": "croviatrust/causari",
@@ -563,12 +541,26 @@
       "findings": [],
       "next": "Run a probe with `re audit --json` on a local repo to inspect the actual JSON structure for per-commit evidence fields before implementing `--explain`. The falsifier is: if the JSON output lacks SHA/agent/confidence per commit, then `--explain` cannot be implemented without adding those fields first.",
       "probes": []
+    },
+    {
+      "id": "1796727963003-cbaef141",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-08T11:06:03.016Z",
+      "finished": "2026-12-08T11:11:22.948Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The previous attempt to process the file list likely exceeded time limits for reading all paths. I must be more selective and focus on a specific failure mode related to Issue #68 (audit explain output) without trying to read every file.",
+      "error": "",
+      "findings": [],
+      "next": "I need to find where the audit JSON output is constructed in src/commands/audit.rs to understand what data is currently being stored vs. what is missing (e.g., commit SHA, evidence). I will read only this specific file first to identify the concrete failure.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 10,
+      "attempts": 11,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -594,9 +586,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Run a probe with `re audit --json` on a local repo to inspect the actual JSON structure for per-commit evidence fields before implementing `--explain`. The falsifier is: if the JSON output lacks SHA/agent/confidence per commit, then `--explain` cannot be implemented without adding those fields first.",
-    "attempts": 3
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "I need to find where the audit JSON output is constructed in src/commands/audit.rs to understand what data is currently being stored vs. what is missing (e.g., commit SHA, evidence). I will read only this specific file first to identify the concrete failure.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -608,9 +600,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 38,
+        "attempts": 39,
         "verified": 0,
-        "lastSeen": 42
+        "lastSeen": 43
       },
       {
         "id": "critic",
@@ -618,9 +610,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 38,
+        "attempts": 39,
         "verified": 0,
-        "lastSeen": 42
+        "lastSeen": 43
+      },
+      {
+        "id": "specialist-11c96a7bb9a40258",
+        "role": "engineering",
+        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+        "parent": "crovia",
+        "born": 43,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 43
       },
       {
         "id": "specialist-8827b619f13dc9c5",
@@ -671,27 +673,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 38
-      },
-      {
-        "id": "specialist-25100404570c52ff",
-        "role": "engineering",
-        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
-        "parent": "crovia",
-        "born": 37,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 37
       }
     ],
     "last": {
-      "episode": "1796687789823-9f6a9f58",
+      "episode": "1796727963003-cbaef141",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-8827b619f13dc9c5",
+        "specialist-11c96a7bb9a40258",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
