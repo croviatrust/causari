@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 43,
+  "generation": 44,
   "recent": [
-    {
-      "id": "1795650293758-4d359004",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-25T23:44:53.763Z",
-      "finished": "2026-11-25T23:51:13.199Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The hypothesis that the 'UNKNOWN' classification rate for commits lacking machine-readable authorship signals is stable across different repository clones cannot be falsified with the current codebase structure and available evidence.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "The codebase contains extensive tests for binary blobs, symlinks, non-UTF8 filenames, and commit message parsing, but there is no test case or logic path that specifically measures an 'UNKNOWN' classification rate based on the absence of machine-readable authorship signals across different clone types (bare vs. working). The `audit_repo` function appears to handle various edge cases, but the specific metric requested does not exist in the current implementation.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact definition of 'machine-readable authorship signals' in this codebase, and where is the logic for classifying commits as 'UNKNOWN' located?",
-      "probes": []
-    },
     {
       "id": "1795682416128-062300e3",
       "repo": "croviatrust/causari",
@@ -555,12 +533,34 @@
       "findings": [],
       "next": "I need to find where the audit JSON output is constructed in src/commands/audit.rs to understand what data is currently being stored vs. what is missing (e.g., commit SHA, evidence). I will read only this specific file first to identify the concrete failure.",
       "probes": []
+    },
+    {
+      "id": "1796769107192-97bf724d",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-08T22:31:47.197Z",
+      "finished": "2026-12-08T22:39:20.100Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Missing implementation details in `src/audit.rs` prevent constructing the exact JSON schema for per-commit audit evidence.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The file defines `CommitMeta`, `Detection`, and parsing logic, but the section containing `detect_ai` is truncated at offset 1400. The code that constructs the `AuditResult` or the JSON serialization for per-commit details (SHA, agent, confidence) is not visible in this excerpt.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact structure of the `AuditResult` struct and where is the JSON serialization logic located?",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 11,
+      "attempts": 12,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -587,8 +587,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "I need to find where the audit JSON output is constructed in src/commands/audit.rs to understand what data is currently being stored vs. what is missing (e.g., commit SHA, evidence). I will read only this specific file first to identify the concrete failure.",
-    "attempts": 1
+    "question": "What is the exact structure of the `AuditResult` struct and where is the JSON serialization logic located?",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -600,9 +600,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 39,
+        "attempts": 40,
         "verified": 0,
-        "lastSeen": 43
+        "lastSeen": 44
       },
       {
         "id": "critic",
@@ -610,9 +610,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 39,
+        "attempts": 40,
         "verified": 0,
-        "lastSeen": 43
+        "lastSeen": 44
+      },
+      {
+        "id": "specialist-4af895851fa5dd9e",
+        "role": "engineering",
+        "mission": "Implement missing per-commit audit evidence (SHA, agent, confidence) in `re audit --json` output and add a regression test to ensure the JSON now includes these fields instead of only totals.",
+        "parent": "crovia",
+        "born": 44,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 44
       },
       {
         "id": "specialist-11c96a7bb9a40258",
@@ -663,27 +673,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 39
-      },
-      {
-        "id": "specialist-5128e935a48eeaf0",
-        "role": "engineering",
-        "mission": "Verify if the `--explain` flag for `re audit` actually exposes per-commit evidence (SHA, agent, confidence) or if it remains a proposal by testing against a known commit.",
-        "parent": "crovia",
-        "born": 38,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 38
       }
     ],
     "last": {
-      "episode": "1796727963003-cbaef141",
+      "episode": "1796769107192-97bf724d",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-11c96a7bb9a40258",
+        "specialist-4af895851fa5dd9e",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
