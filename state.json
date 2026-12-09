@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 44,
+  "generation": 45,
   "recent": [
-    {
-      "id": "1795682416128-062300e3",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-26T08:40:16.133Z",
-      "finished": "2026-11-26T08:47:08.485Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Cannot construct a falsifiable experiment without reading the Group-0 audit engine source code to locate the byte-level logic for classifying commits as 'UNKNOWN'. The evidence policy forbids inventing files, measurements, or definitions. Without seeing how the classification is computed in `src/audit.rs` or similar, I cannot define what observation would disprove the hypothesis.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "Source file exists but was not read. The audit engine's logic for determining 'UNKNOWN' classification is unknown.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read src/audit.rs (or similar audit engine files) to find where the 'UNKNOWN' classification logic is implemented and what specific byte patterns or metadata it checks. Then construct a falsifiable experiment based on that evidence.",
-      "probes": []
-    },
     {
       "id": "1795720315467-a836196a",
       "repo": "croviatrust/causari",
@@ -555,12 +533,34 @@
       ],
       "next": "What is the exact structure of the `AuditResult` struct and where is the JSON serialization logic located?",
       "probes": []
+    },
+    {
+      "id": "1796802535609-2d94ef5c",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-09T07:48:55.620Z",
+      "finished": "2026-12-09T07:56:55.314Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Cannot implement `--explain` without reading the full source of `src/commands/audit.rs` to understand how JSON output is structured and where per-commit evidence should be stored. The provided excerpt was truncated at line 310, cutting off critical implementation details.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "Excerpt truncated at line 310; missing the actual JSON serialization logic and how commit-level evidence is currently handled.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read src/commands/audit.rs from offset 300 to understand the current JSON output structure before proposing `--explain` implementation.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 12,
+      "attempts": 13,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -587,8 +587,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "What is the exact structure of the `AuditResult` struct and where is the JSON serialization logic located?",
-    "attempts": 2
+    "question": "Read src/commands/audit.rs from offset 300 to understand the current JSON output structure before proposing `--explain` implementation.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -600,9 +600,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 40,
+        "attempts": 41,
         "verified": 0,
-        "lastSeen": 44
+        "lastSeen": 45
       },
       {
         "id": "critic",
@@ -610,9 +610,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 40,
+        "attempts": 41,
         "verified": 0,
-        "lastSeen": 44
+        "lastSeen": 45
+      },
+      {
+        "id": "specialist-a553443ea619a45f",
+        "role": "engineering",
+        "mission": "Implement `--explain` flag for `re audit` to expose per-commit evidence and line counts, then add a regression test that fails without the fix.",
+        "parent": "crovia",
+        "born": 45,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 45
       },
       {
         "id": "specialist-4af895851fa5dd9e",
@@ -663,27 +673,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 40
-      },
-      {
-        "id": "specialist-a289776a157fc178",
-        "role": "engineering",
-        "mission": "Verify if the `re why`, `re trace`, and `re lens` commands expose per-commit evidence (SHA, agent, confidence) by running them against a known commit. If they do not, this confirms that audit data is stored locally but not exposed via these commands, validating the hypothesis from Issue #68.",
-        "parent": "crovia",
-        "born": 39,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 39
       }
     ],
     "last": {
-      "episode": "1796769107192-97bf724d",
+      "episode": "1796802535609-2d94ef5c",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-4af895851fa5dd9e",
+        "specialist-a553443ea619a45f",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
