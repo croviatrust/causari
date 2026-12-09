@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 45,
+  "generation": 46,
   "recent": [
-    {
-      "id": "1795720315467-a836196a",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-26T19:11:55.480Z",
-      "finished": "2026-11-26T19:14:48.923Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The previous turn's input contained a malformed JSON object with an unterminated string, which violates the protocol. I cannot correct it as I am the agent; the error indicates the user's input was truncated or incomplete.",
-      "error": "",
-      "findings": [],
-      "next": "Please provide a complete, valid JSON object for the next action.",
-      "probes": []
-    },
     {
       "id": "1795746065245-cede0ee3",
       "repo": "croviatrust/causari",
@@ -555,6 +541,28 @@
       ],
       "next": "Read src/commands/audit.rs from offset 300 to understand the current JSON output structure before proposing `--explain` implementation.",
       "probes": []
+    },
+    {
+      "id": "1796859330418-d9c49e86",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-09T23:35:30.423Z",
+      "finished": "2026-12-09T23:40:11.694Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Evidence gap prevents safe implementation without local ledger access",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The code currently uses `git blame` to attribute lines to commits, but lacks the ability to store or retrieve per-commit evidence (SHA, agent, classification evidence) for remote audits because it depends on a local ledger that may not exist.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "How can we expose per-commit evidence from remote audits without requiring local ledger access?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -566,7 +574,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 10,
+      "attempts": 11,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -586,9 +594,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Read src/commands/audit.rs from offset 300 to understand the current JSON output structure before proposing `--explain` implementation.",
-    "attempts": 3
+    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+    "question": "How can we expose per-commit evidence from remote audits without requiring local ledger access?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -600,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 41,
+        "attempts": 42,
         "verified": 0,
-        "lastSeen": 45
+        "lastSeen": 46
       },
       {
         "id": "critic",
@@ -610,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 41,
+        "attempts": 42,
         "verified": 0,
-        "lastSeen": 45
+        "lastSeen": 46
+      },
+      {
+        "id": "specialist-fc1e2f3d7a4839c6",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, removing the current gap where remote audits cannot be explained without local ledger access.",
+        "parent": "crovia",
+        "born": 46,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 46
       },
       {
         "id": "specialist-a553443ea619a45f",
@@ -663,27 +681,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 41
-      },
-      {
-        "id": "specialist-3c0681fa3fb96627",
-        "role": "engineering",
-        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-        "parent": "crovia",
-        "born": 40,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 40
       }
     ],
     "last": {
-      "episode": "1796802535609-2d94ef5c",
+      "episode": "1796859330418-d9c49e86",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a553443ea619a45f",
+        "specialist-fc1e2f3d7a4839c6",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
