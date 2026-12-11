@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 46,
+  "generation": 47,
   "recent": [
-    {
-      "id": "1795746065245-cede0ee3",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-27T02:21:05.253Z",
-      "finished": "2026-11-27T02:26:41.580Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `detect_ai` function logic was cut off at the end of the previous read (offset 1250), preventing verification of how it handles the specific case where multiple signals exist or how it aggregates evidence for a single commit. Without seeing the full implementation, I cannot confirm if it correctly returns per-commit evidence for VERIFIED commits or only aggregates totals.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "The `detect_ai` function definition was truncated at offset 1250: 'pub fn detect_ai(commit: &CommitMeta) -> Option<Detection> { ... let msg_lower = com'... The implementation logic for combining signals and determining the final confidence level is missing.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read the complete `detect_ai` function to verify how it processes multiple evidence sources and determines if a commit is classified as VERIFIED before returning per-commit data.",
-      "probes": []
-    },
     {
       "id": "1795777414329-77b0feed",
       "repo": "croviatrust/causari",
@@ -563,6 +541,28 @@
       ],
       "next": "How can we expose per-commit evidence from remote audits without requiring local ledger access?",
       "probes": []
+    },
+    {
+      "id": "1796975143865-d279698d",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-11T07:45:43.871Z",
+      "finished": "2026-12-11T07:55:07.428Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `re audit --explain` feature requires reading remote audit logs (refs/notes/ai) which are not present in the local repository snapshot, and the code to parse these logs and extract per-commit evidence is not visible in the provided file range. The current implementation focuses on counting lines via `git blame` but does not yet include logic to read and parse the detailed classification data from remote audit notes.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The code handles cloning remote repos and fetching refs/notes/ai, but the parsing of these notes to extract per-commit evidence (SHA, agent, confidence, lines) is not implemented in the visible scope.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact structure of the `refs/notes/ai` file format that contains the per-commit classification data?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -574,7 +574,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 11,
+      "attempts": 12,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -595,8 +595,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "How can we expose per-commit evidence from remote audits without requiring local ledger access?",
-    "attempts": 1
+    "question": "What is the exact structure of the `refs/notes/ai` file format that contains the per-commit classification data?",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -608,9 +608,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 42,
+        "attempts": 43,
         "verified": 0,
-        "lastSeen": 46
+        "lastSeen": 47
       },
       {
         "id": "critic",
@@ -618,9 +618,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 42,
+        "attempts": 43,
         "verified": 0,
-        "lastSeen": 46
+        "lastSeen": 47
+      },
+      {
+        "id": "specialist-f596f585c870a527",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) from remote audits without requiring local ledger access.",
+        "parent": "crovia",
+        "born": 47,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 47
       },
       {
         "id": "specialist-fc1e2f3d7a4839c6",
@@ -671,24 +681,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 42
-      },
-      {
-        "id": "specialist-fda6b84d07718a83",
-        "role": "engineering",
-        "mission": "Implement `--explain` flag in audit command to output per-commit evidence and line counts, addressing Issue #68.",
-        "parent": "crovia",
-        "born": 41,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 41
       }
     ],
     "last": {
-      "episode": "1796859330418-d9c49e86",
+      "episode": "1796975143865-d279698d",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-fc1e2f3d7a4839c6",
+        "specialist-f596f585c870a527",
         "critic"
       ],
       "modelCalls": 7,
