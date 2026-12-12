@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 47,
+  "generation": 48,
   "recent": [
-    {
-      "id": "1795777414329-77b0feed",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-11-27T11:03:34.335Z",
-      "finished": "2026-11-27T11:07:12.681Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Evidence exhausted without finding the specific `detect_ai` aggregation logic to verify against.",
-      "error": "",
-      "findings": [],
-      "next": "Can you provide the full text of src/detect_ai.rs or a specific line number where the evidence aggregation logic resides? Without reading the actual code, I cannot verify if it correctly aggregates author metadata, commit message patterns, and file extension heuristics before classifying as VERIFIED.",
-      "probes": []
-    },
     {
       "id": "1795810025887-7bea34f6",
       "repo": "croviatrust/causari",
@@ -563,6 +549,28 @@
       ],
       "next": "What is the exact structure of the `refs/notes/ai` file format that contains the per-commit classification data?",
       "probes": []
+    },
+    {
+      "id": "1797039813290-2d840bec",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-12T01:43:33.296Z",
+      "finished": "2026-12-12T01:48:08.302Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The codebase structure (audit.rs, audit_seal.rs) does not expose per-commit evidence or line counts in the JSON output without requiring local ledger access. The `AuditArgs` struct and command logic do not currently parse `--explain` flags or construct explanations from commit metadata alone.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The `AuditArgs` struct does not define an `explain` flag, and the `audit_repo` function does not generate per-commit evidence strings without ledger data.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact structure of `AuditArgs` in src/cli.rs and how does `audit_repo` currently construct its JSON output?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -574,7 +582,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 12,
+      "attempts": 13,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -595,8 +603,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "What is the exact structure of the `refs/notes/ai` file format that contains the per-commit classification data?",
-    "attempts": 2
+    "question": "What is the exact structure of `AuditArgs` in src/cli.rs and how does `audit_repo` currently construct its JSON output?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -608,9 +616,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 43,
+        "attempts": 44,
         "verified": 0,
-        "lastSeen": 47
+        "lastSeen": 48
       },
       {
         "id": "critic",
@@ -618,9 +626,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 43,
+        "attempts": 44,
         "verified": 0,
-        "lastSeen": 47
+        "lastSeen": 48
+      },
+      {
+        "id": "specialist-0c8d90038c1a8dbb",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts without requiring local ledger access, addressing Issue #68.",
+        "parent": "crovia",
+        "born": 48,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 48
       },
       {
         "id": "specialist-f596f585c870a527",
@@ -671,24 +689,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 43
-      },
-      {
-        "id": "specialist-8827b619f13dc9c5",
-        "role": "engineering",
-        "mission": "Verify if per-commit evidence fields (SHA, agent, confidence) exist in the `--json` audit output before implementing the `--explain` flag.",
-        "parent": "crovia",
-        "born": 42,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 42
       }
     ],
     "last": {
-      "episode": "1796975143865-d279698d",
+      "episode": "1797039813290-2d840bec",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-f596f585c870a527",
+        "specialist-0c8d90038c1a8dbb",
         "critic"
       ],
       "modelCalls": 7,
