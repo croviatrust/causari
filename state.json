@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 50,
+  "generation": 51,
   "recent": [
-    {
-      "id": "1795867407784-1cecde59",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-28T12:03:27.792Z",
-      "finished": "2026-11-28T12:08:53.883Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Cannot implement `re audit --explain` without the underlying data structures for per-commit evidence and line counts.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "The CLI argument parsing for `--explain` is missing; there is no flag defined to trigger an explain output mode.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What specific data structures in src/audit.rs need to be extended to store per-commit evidence and line counts before the --explain flag can be implemented?",
-      "probes": []
-    },
     {
       "id": "1795897383950-347d2ff8",
       "repo": "croviatrust/causari",
@@ -579,6 +557,34 @@
       "findings": [],
       "next": "Retry reading src/audit.rs with a shorter timeout or inspect the CLI argument parsing for 'explain' in src/cli.rs first to understand how the feature is currently exposed.",
       "probes": []
+    },
+    {
+      "id": "1797202825558-ccec593b",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-13T23:00:25.563Z",
+      "finished": "2026-12-13T23:06:49.936Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `Detection` struct's `evidence` field contains raw commit-level data (paths, hashes, types) but lacks the semantic context required to explain *why* a classification was made (e.g., distinguishing between 'introduced' and 'surviving' based on specific file state changes). Without remote agent hooks or additional metadata extraction from the ledger, `re audit --explain` cannot currently provide a human-readable explanation for these classifications.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The `Detection` struct holds `paths`, `hashes`, and `types` but no field describing the change type (e.g., 'added', 'modified', 'deleted') or the specific reason for classification.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "The code logic determines 'introduced' vs 'surviving' by comparing file states, but this reasoning is not exposed in the `Detection` struct's evidence.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -596,7 +602,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 12,
+      "attempts": 13,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -609,11 +615,7 @@
     }
   },
   "hypotheses": [],
-  "pendingResearch": {
-    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Retry reading src/audit.rs with a shorter timeout or inspect the CLI argument parsing for 'explain' in src/cli.rs first to understand how the feature is currently exposed.",
-    "attempts": 2
-  },
+  "pendingResearch": null,
   "fleet": {
     "version": 1,
     "parent": "crovia",
@@ -624,9 +626,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 46,
+        "attempts": 47,
         "verified": 0,
-        "lastSeen": 50
+        "lastSeen": 51
       },
       {
         "id": "critic",
@@ -634,9 +636,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 46,
+        "attempts": 47,
         "verified": 0,
-        "lastSeen": 50
+        "lastSeen": 51
+      },
+      {
+        "id": "specialist-804bd1c4193c1d31",
+        "role": "engineering",
+        "mission": "Validate that `re audit --explain` can be implemented by extracting commit-level evidence from the local ledger without requiring remote agent hooks, specifically testing if the `Detection` struct's `evidence` field contains sufficient data to explain a classification.",
+        "parent": "crovia",
+        "born": 51,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 51
       },
       {
         "id": "specialist-25100404570c52ff",
@@ -687,27 +699,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 46
-      },
-      {
-        "id": "specialist-a553443ea619a45f",
-        "role": "engineering",
-        "mission": "Implement `--explain` flag for `re audit` to expose per-commit evidence and line counts, then add a regression test that fails without the fix.",
-        "parent": "crovia",
-        "born": 45,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 45
       }
     ],
     "last": {
-      "episode": "1797145185203-c795f491",
+      "episode": "1797202825558-ccec593b",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-25100404570c52ff",
+        "specialist-804bd1c4193c1d31",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
