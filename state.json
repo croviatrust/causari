@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 49,
+  "generation": 50,
   "recent": [
-    {
-      "id": "1795834297265-faf39802",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-11-28T02:51:37.270Z",
-      "finished": "2026-11-28T02:55:09.080Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The user's previous input contained malformed JSON (an unterminated string), which I cannot process. I will acknowledge this error and wait for a corrected input.",
-      "error": "",
-      "findings": [],
-      "next": "Please provide a valid JSON object for the next action.",
-      "probes": []
-    },
     {
       "id": "1795867407784-1cecde59",
       "repo": "croviatrust/causari",
@@ -579,6 +565,20 @@
       ],
       "next": "How can we verify if the current audit classification logic relies on remote hooks instead of local git history?",
       "probes": []
+    },
+    {
+      "id": "1797145185203-c795f491",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-13T06:59:45.222Z",
+      "finished": "2026-12-13T07:04:50.371Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. The instruction 'Correct the action or stop honestly' requires me to acknowledge the failure and halt further operations on this turn.",
+      "error": "",
+      "findings": [],
+      "next": "Retry reading src/audit.rs with a shorter timeout or inspect the CLI argument parsing for 'explain' in src/cli.rs first to understand how the feature is currently exposed.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -596,7 +596,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 11,
+      "attempts": 12,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -611,8 +611,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "How can we verify if the current audit classification logic relies on remote hooks instead of local git history?",
-    "attempts": 1
+    "question": "Retry reading src/audit.rs with a shorter timeout or inspect the CLI argument parsing for 'explain' in src/cli.rs first to understand how the feature is currently exposed.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -624,9 +624,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 45,
+        "attempts": 46,
         "verified": 0,
-        "lastSeen": 49
+        "lastSeen": 50
       },
       {
         "id": "critic",
@@ -634,9 +634,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 45,
+        "attempts": 46,
         "verified": 0,
-        "lastSeen": 49
+        "lastSeen": 50
+      },
+      {
+        "id": "specialist-25100404570c52ff",
+        "role": "engineering",
+        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
+        "parent": "crovia",
+        "born": 50,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 50
       },
       {
         "id": "specialist-574778443f2542b2",
@@ -687,27 +697,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 45
-      },
-      {
-        "id": "specialist-4af895851fa5dd9e",
-        "role": "engineering",
-        "mission": "Implement missing per-commit audit evidence (SHA, agent, confidence) in `re audit --json` output and add a regression test to ensure the JSON now includes these fields instead of only totals.",
-        "parent": "crovia",
-        "born": 44,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 44
       }
     ],
     "last": {
-      "episode": "1797095079570-0e12d466",
+      "episode": "1797145185203-c795f491",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-574778443f2542b2",
+        "specialist-25100404570c52ff",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
