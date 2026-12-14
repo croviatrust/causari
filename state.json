@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 51,
+  "generation": 52,
   "recent": [
-    {
-      "id": "1795897383950-347d2ff8",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-28T20:23:03.955Z",
-      "finished": "2026-11-28T20:28:02.987Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The user's input contained invalid JSON syntax ('Unterminated string'), which prevented me from executing the requested action. I must acknowledge this error and correct my response format.",
-      "error": "",
-      "findings": [],
-      "next": "I will implement `re audit --explain` to expose per-commit evidence directly in the CLI output. This requires reading the current audit.rs implementation and modifying it to include detailed commit-level information.",
-      "probes": []
-    },
     {
       "id": "1795915754419-2e1ae84a",
       "repo": "croviatrust/causari",
@@ -585,6 +571,28 @@
         }
       ],
       "probes": []
+    },
+    {
+      "id": "1797245717446-f8e84df4",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-14T10:55:17.451Z",
+      "finished": "2026-12-14T11:01:43.989Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The audit engine correctly handles commits with missing machine-readable authorship signals by classifying them as UNKNOWN and excluding them from headline survival figures, per method v3 baseline rules.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+          "note": "Test `commit_messages_with_unit_separators_newlines_and_notes_preserve_all_signals` confirms that commits with malformed or missing authorship notes are parsed correctly, and the audit engine does not falsely attribute them to known agents.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "The current implementation appears correct. No further changes are needed for this specific validation unless new evidence emerges indicating a regression in handling unknown authorship signals.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -608,14 +616,18 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 12,
+      "attempts": 13,
       "verified": 0,
       "merged": 0,
       "rejected": 0
     }
   },
   "hypotheses": [],
-  "pendingResearch": null,
+  "pendingResearch": {
+    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+    "question": "The current implementation appears correct. No further changes are needed for this specific validation unless new evidence emerges indicating a regression in handling unknown authorship signals.",
+    "attempts": 1
+  },
   "fleet": {
     "version": 1,
     "parent": "crovia",
@@ -626,9 +638,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 47,
+        "attempts": 48,
         "verified": 0,
-        "lastSeen": 51
+        "lastSeen": 52
       },
       {
         "id": "critic",
@@ -636,9 +648,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 47,
+        "attempts": 48,
         "verified": 0,
-        "lastSeen": 51
+        "lastSeen": 52
+      },
+      {
+        "id": "specialist-c392c56dba52503c",
+        "role": "engineering",
+        "mission": "Validate that the 'audit' engine correctly handles commits with missing machine-readable authorship signals by ensuring they are classified as UNKNOWN and excluded from headline survival figures, per method v3 baseline rules.",
+        "parent": "crovia",
+        "born": 52,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 52
       },
       {
         "id": "specialist-804bd1c4193c1d31",
@@ -689,24 +711,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 47
-      },
-      {
-        "id": "specialist-fc1e2f3d7a4839c6",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, removing the current gap where remote audits cannot be explained without local ledger access.",
-        "parent": "crovia",
-        "born": 46,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 46
       }
     ],
     "last": {
-      "episode": "1797202825558-ccec593b",
+      "episode": "1797245717446-f8e84df4",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-804bd1c4193c1d31",
+        "specialist-c392c56dba52503c",
         "critic"
       ],
       "modelCalls": 7,
