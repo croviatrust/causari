@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/openai/openai-python/",
  "badge": "https://causari.dev/r/openai/openai-python/badge.svg",
  "report": {
-  "number": 13,
-  "id": "2026/13",
-  "date": "2026-12-07",
-  "url": "https://causari.dev/reports/survival/2026/13/"
+  "number": 14,
+  "id": "2026/14",
+  "date": "2026-12-14",
+  "url": "https://causari.dev/reports/survival/2026/14/"
  },
  "method": "v6",
  "tool": {
@@ -27,14 +27,14 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 1963,
-   "introduced": 787013,
-   "surviving": 532928,
-   "survival_rate": 0.67715272809979,
+   "commits": 1981,
+   "introduced": 811756,
+   "surviving": 552319,
+   "survival_rate": 0.6804002680608459,
    "median_survival": 0.7272727272727273,
-   "capped_survival_rate": 0.670450876922006,
-   "cap_lines": 1424,
-   "largest_commit_share": 0.09861336470935042
+   "capped_survival_rate": 0.6758757094179945,
+   "cap_lines": 1458,
+   "largest_commit_share": 0.09560754709543262
   },
   "by_age": [
    {
@@ -47,42 +47,42 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 96,
-     "introduced": 25170,
-     "surviving": 18715,
-     "survival_rate": 0.7435439014700039
+     "commits": 100,
+     "introduced": 47991,
+     "surviving": 33548,
+     "survival_rate": 0.6990477381175637
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 3,
-     "introduced": 63,
-     "surviving": 62,
-     "survival_rate": 0.9841269841269841
+     "commits": 1,
+     "introduced": 10,
+     "surviving": 10,
+     "survival_rate": 1.0
     },
     "untagged": {
-     "commits": 345,
-     "introduced": 294621,
-     "surviving": 210485,
-     "survival_rate": 0.7144263307775074
+     "commits": 313,
+     "introduced": 209145,
+     "surviving": 150457,
+     "survival_rate": 0.7193908532357933
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 0,
-     "introduced": 0,
-     "surviving": 0,
-     "survival_rate": null
+     "commits": 2,
+     "introduced": 53,
+     "surviving": 52,
+     "survival_rate": 0.9811320754716981
     },
     "untagged": {
-     "commits": 142,
-     "introduced": 171076,
-     "surviving": 120685,
-     "survival_rate": 0.7054467020505506
+     "commits": 177,
+     "introduced": 257745,
+     "surviving": 182913,
+     "survival_rate": 0.7096665308735378
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 204,
-     "introduced": 65828,
-     "surviving": 53621,
-     "survival_rate": 0.8145621923801422
+     "commits": 212,
+     "introduced": 63091,
+     "surviving": 51433,
+     "survival_rate": 0.8152192864275412
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 457,
-     "introduced": 92163,
-     "surviving": 68858,
-     "survival_rate": 0.747132797326476
+     "commits": 449,
+     "introduced": 95365,
+     "surviving": 73048,
+     "survival_rate": 0.765983327216484
     }
    },
    {
@@ -127,17 +127,17 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 719,
-     "introduced": 138155,
-     "surviving": 60564,
-     "survival_rate": 0.43837718504578194
+     "commits": 730,
+     "introduced": 138419,
+     "surviving": 60920,
+     "survival_rate": 0.440112990268677
     }
    }
   ],
   "age_matched": null,
   "oldest_surviving": {
    "date": "2020-10-25",
-   "age_days": 2233,
+   "age_days": 2240,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -146,7 +146,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 1966,
+ "total_commits": 1984,
  "aggregated": false,
  "coverage": {
   "method": "v6",
@@ -160,8 +160,8 @@
   "sample_floor": 5,
   "small_sample": true
  },
- "reports": 12,
+ "reports": 13,
  "reproduce": "re audit openai/openai-python --json",
- "bytes": "https://causari.dev/reports/survival/2026/13/repos/openai__openai-python.json",
+ "bytes": "https://causari.dev/reports/survival/2026/14/repos/openai__openai-python.json",
  "license": "CC-BY-4.0"
 }

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/nvidia-nemo/switchyard/",
  "badge": "https://causari.dev/r/nvidia-nemo/switchyard/badge.svg",
  "report": {
-  "number": 13,
-  "id": "2026/13",
-  "date": "2026-12-07",
-  "url": "https://causari.dev/reports/survival/2026/13/"
+  "number": 14,
+  "id": "2026/14",
+  "date": "2026-12-14",
+  "url": "https://causari.dev/reports/survival/2026/14/"
  },
  "method": "v6",
  "tool": {
@@ -16,73 +16,73 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 28,
-  "introduced": 15791,
-  "surviving": 10450,
-  "survival_rate": 0.6617693622949782,
-  "capped_survival_rate": 0.667820898593684,
-  "median_survival": 0.7602777777777778,
-  "largest_commit_share": 0.19992400734595656
+  "commits": 31,
+  "introduced": 16720,
+  "surviving": 11247,
+  "survival_rate": 0.6726674641148326,
+  "capped_survival_rate": 0.6784709936107913,
+  "median_survival": 0.7733333333333333,
+  "largest_commit_share": 0.18881578947368421
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 806,
-   "introduced": 440993,
-   "surviving": 246467,
-   "survival_rate": 0.5588909574528393,
-   "median_survival": 0.8219707531678905,
-   "capped_survival_rate": 0.6859901072968775,
-   "cap_lines": 1099,
-   "largest_commit_share": 0.3148893519851789
+   "commits": 833,
+   "introduced": 460102,
+   "surviving": 263165,
+   "survival_rate": 0.5719709977352848,
+   "median_survival": 0.8143712574850299,
+   "capped_survival_rate": 0.6935709179696369,
+   "cap_lines": 1146,
+   "largest_commit_share": 0.3018113374860357
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 0,
-     "introduced": 0,
-     "surviving": 0,
-     "survival_rate": null
+     "commits": 3,
+     "introduced": 929,
+     "surviving": 753,
+     "survival_rate": 0.8105489773950484
     },
     "untagged": {
-     "commits": 131,
-     "introduced": 27551,
-     "surviving": 24642,
-     "survival_rate": 0.8944139958622191
+     "commits": 103,
+     "introduced": 35422,
+     "surviving": 31554,
+     "survival_rate": 0.8908023262379312
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 13,
-     "introduced": 6671,
-     "surviving": 5733,
-     "survival_rate": 0.8593913955928646
+     "commits": 7,
+     "introduced": 1621,
+     "surviving": 1424,
+     "survival_rate": 0.878470080197409
     },
     "untagged": {
-     "commits": 349,
-     "introduced": 99054,
-     "surviving": 80747,
-     "survival_rate": 0.8151816181072951
+     "commits": 350,
+     "introduced": 102635,
+     "surviving": 84480,
+     "survival_rate": 0.8231110245043114
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 15,
-     "introduced": 9120,
-     "surviving": 4717,
-     "survival_rate": 0.5172149122807017
+     "commits": 21,
+     "introduced": 14170,
+     "surviving": 9070,
+     "survival_rate": 0.6400846859562456
     },
     "untagged": {
-     "commits": 326,
-     "introduced": 314388,
-     "surviving": 141078,
-     "survival_rate": 0.4487385014695217
+     "commits": 380,
+     "introduced": 322045,
+     "surviving": 147131,
+     "survival_rate": 0.45686472387399274
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.6617693622949782,
-   "untagged_rate": 0.603544532188956,
-   "gap": 0.058224830106022196,
+   "tagged_rate": 0.6645557596099044,
+   "untagged_rate": 0.4944611555959702,
+   "gap": 0.17009460401393423,
    "buckets_used": 2,
-   "tagged_lines_covered": 1.0
+   "tagged_lines_covered": 0.9444377990430622
   },
   "oldest_surviving": {
    "date": "2026-06-30",
-   "age_days": 157,
+   "age_days": 167,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 834,
+ "total_commits": 864,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 11,
+ "reports": 12,
  "reproduce": "re audit NVIDIA-NeMo/Switchyard --json",
- "bytes": "https://causari.dev/reports/survival/2026/13/repos/NVIDIA-NeMo__Switchyard.json",
+ "bytes": "https://causari.dev/reports/survival/2026/14/repos/NVIDIA-NeMo__Switchyard.json",
  "license": "CC-BY-4.0"
 }
