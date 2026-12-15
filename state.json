@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 52,
+  "generation": 53,
   "recent": [
-    {
-      "id": "1795915754419-2e1ae84a",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-11-29T01:29:14.424Z",
-      "finished": "2026-11-29T01:33:41.592Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The codebase structure does not support the requested feature without significant architectural changes that violate the 'one small coherent change' principle and the constraint of editing only existing files.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "18d7e046f97aafd07fcc5092f77bef4c19b4f5fe",
-          "note": "The `audit` command currently outputs a summary report. The ledger data containing per-commit evidence (SHA, agent, classification evidence) is stored internally but not exposed in the CLI output format requested by issue #68.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "To implement `re audit --explain`, we would need to modify the CLI argument parsing and output formatting logic in `src/commands/audit.rs` to accept an `--explain` flag and iterate through the ledger to print per-commit details. This requires understanding how the ledger is structured and accessed, which likely involves reading multiple files (e.g., `src/audit.rs`, `src/commit.rs`, `src/ledger.rs`) and potentially refactoring the data flow. A single-file edit cannot achieve this without knowing the exact location of the ledger data structure and its accessors.",
-      "probes": []
-    },
     {
       "id": "1795948946975-0ba6ec69",
       "repo": "croviatrust/causari",
@@ -593,6 +571,28 @@
       ],
       "next": "The current implementation appears correct. No further changes are needed for this specific validation unless new evidence emerges indicating a regression in handling unknown authorship signals.",
       "probes": []
+    },
+    {
+      "id": "1797324850027-a538bc3b",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-15T08:54:10.032Z",
+      "finished": "2026-12-15T09:01:45.959Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Investigation complete; no further evidence available to propose a concrete change without violating the 'read every existing file' principle or inventing test cases.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The audit engine logic for parsing `git blame` output and classifying commits as 'UNKNOWN' when authorship signals are missing appears to be implemented, but the specific interaction with the `Detection` confidence threshold requires reading the actual implementation in `src/audit.rs` or `src/object.rs` to verify correctness.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read src/audit.rs or src/object.rs to inspect the actual implementation of the `git blame` porcelain output parsing and the `Detection` confidence threshold logic. If these files are not small text, read a relevant portion (e.g., around 'UNKNOWN' classification or 'git blame' parsing) to find the specific code that needs verification.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -616,7 +616,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 13,
+      "attempts": 14,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -625,8 +625,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "The current implementation appears correct. No further changes are needed for this specific validation unless new evidence emerges indicating a regression in handling unknown authorship signals.",
-    "attempts": 1
+    "question": "Read src/audit.rs or src/object.rs to inspect the actual implementation of the `git blame` porcelain output parsing and the `Detection` confidence threshold logic. If these files are not small text, read a relevant portion (e.g., around 'UNKNOWN' classification or 'git blame' parsing) to find the specific code that needs verification.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -638,9 +638,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 48,
+        "attempts": 49,
         "verified": 0,
-        "lastSeen": 52
+        "lastSeen": 53
       },
       {
         "id": "critic",
@@ -648,9 +648,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 48,
+        "attempts": 49,
         "verified": 0,
-        "lastSeen": 52
+        "lastSeen": 53
+      },
+      {
+        "id": "specialist-d0b10fdaa7816ab5",
+        "role": "engineering",
+        "mission": "Validate that the `audit` engine correctly classifies commits lacking machine-readable authorship signals as 'UNKNOWN' and excludes them from survival metrics, specifically testing the interaction between `git blame` porcelain output parsing and the `Detection` confidence threshold.",
+        "parent": "crovia",
+        "born": 53,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 53
       },
       {
         "id": "specialist-c392c56dba52503c",
@@ -701,27 +711,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 48
-      },
-      {
-        "id": "specialist-f596f585c870a527",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) from remote audits without requiring local ledger access.",
-        "parent": "crovia",
-        "born": 47,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 47
       }
     ],
     "last": {
-      "episode": "1797245717446-f8e84df4",
+      "episode": "1797324850027-a538bc3b",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-c392c56dba52503c",
+        "specialist-d0b10fdaa7816ab5",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
