@@ -17,7 +17,7 @@
     <id>https://causari.dev/reports/survival/2026/14/</id>
     <published>2026-12-14T00:00:00Z</published>
     <updated>2026-12-14T22:42:17Z</updated>
-    <summary>22,141,005 of 44,530,206 lines introduced by 85,091 AI-tagged commits in 58 open-source repositories are still at HEAD (49.7 %). 95 % interval over the sampled repositories: 38.2 % to 65.8 %. Counts, not grades. CC-BY-4.0.</summary>
+    <summary>22,141,005 of 44,530,206 lines introduced by 85,091 AI-tagged commits in 58 open-source repositories are still at HEAD (49.7 %). 95 % interval over the sampled repositories: 38.2 % to 65.8 %. Counts, not grades. CC-BY-4.0. DOI 10.5281/zenodo.25221048.</summary>
   </entry>
   <entry>
     <title>Survival Report #13 · 2026-12-07</title>
