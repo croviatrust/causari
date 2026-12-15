@@ -1,0 +1,64 @@
+name: survival-dataset-sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the existing reports to Hugging Face (default: preview only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: survival-dataset-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'croviatrust/causari' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Build and preview the already-published archive
+        run: |
+          set -euo pipefail
+          python3 scripts/survival_dataset.py build "$RUNNER_TEMP/hf-dataset"
+          python3 scripts/survival_dataset.py push --dry-run "$RUNNER_TEMP/hf-dataset"
+
+      - name: Refuse to drop any existing public report
+        if: inputs.publish
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          with urllib.request.urlopen(
+              "https://huggingface.co/datasets/CroviaResearch/causari-survival/resolve/main/manifest.json",
+              timeout=20,
+          ) as response:
+              remote = json.load(response)
+          local = json.loads((Path(os.environ["RUNNER_TEMP"]) / "hf-dataset/manifest.json").read_text())
+          if not remote["reports"] or not set(remote["reports"]).issubset(local["reports"]):
+              raise SystemExit("Refusing to publish: local archive omits an already published report.")
+          PY
+
+      - name: Install Hugging Face client
+        if: inputs.publish
+        run: python3 -m pip install --quiet "huggingface_hub==0.34.4"
+
+      - name: Publish the archive to Hugging Face
+        if: inputs.publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "::error title=Hugging Face publish refused::Configure the HF_TOKEN Actions secret before publishing."
+            exit 1
+          fi
+          python3 scripts/survival_dataset.py push "$RUNNER_TEMP/hf-dataset"
