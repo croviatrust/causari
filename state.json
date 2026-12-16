@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 54,
+  "generation": 55,
   "recent": [
-    {
-      "id": "1795980569135-10807880",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-29T19:29:29.146Z",
-      "finished": "2026-11-29T19:34:03.970Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files; cannot proceed without evidence.",
-      "error": "",
-      "findings": [],
-      "next": "Retry reading src/audit.rs with a smaller scope or check file permissions; if still failing, stop and request manual intervention.",
-      "probes": []
-    },
     {
       "id": "1796004340325-76d3136d",
       "repo": "croviatrust/causari",
@@ -601,12 +587,34 @@
       ],
       "next": "Where is the actual git blame porcelain parser implemented? Is it in src/auditor.rs, a separate module, or perhaps in the 'sibling' repository (AgentCrash/Causari)?",
       "probes": []
+    },
+    {
+      "id": "1797437415961-dac4a912",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-16T16:10:15.965Z",
+      "finished": "2026-12-16T16:14:16.180Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Cannot implement Issue #68 without understanding the data model for per-commit evidence reconstruction.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The test module `wording_tests` only tests string formatting of summary sentences, not the core logic of reconstructing commit-level evidence (SHA, agent, confidence) from the local ledger when remote JSON is unavailable.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the data structure in `src/audit.rs` that stores per-commit evidence, and how does `re audit --explain` currently attempt to access it?",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 13,
+      "attempts": 14,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -632,9 +640,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Where is the actual git blame porcelain parser implemented? Is it in src/auditor.rs, a separate module, or perhaps in the 'sibling' repository (AgentCrash/Causari)?",
-    "attempts": 3
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "What is the data structure in `src/audit.rs` that stores per-commit evidence, and how does `re audit --explain` currently attempt to access it?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -646,9 +654,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 50,
+        "attempts": 51,
         "verified": 0,
-        "lastSeen": 54
+        "lastSeen": 55
       },
       {
         "id": "critic",
@@ -656,9 +664,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 50,
+        "attempts": 51,
         "verified": 0,
-        "lastSeen": 54
+        "lastSeen": 55
+      },
+      {
+        "id": "specialist-5344e3d20f414933",
+        "role": "engineering",
+        "mission": "Implement a regression test for Issue #68 to verify that `re audit --explain` correctly reconstructs per-commit evidence (SHA, agent, confidence) from the local ledger when the remote audit JSON is unavailable.",
+        "parent": "crovia",
+        "born": 55,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 55
       },
       {
         "id": "specialist-bdcadbe7b3c48b37",
@@ -709,24 +727,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 50
-      },
-      {
-        "id": "specialist-574778443f2542b2",
-        "role": "engineering",
-        "mission": "Verify that `re audit --explain` can be implemented by extracting commit-level evidence (SHA, agent, confidence) from the local ledger without requiring remote hooks, specifically testing if the current implementation relies on external state or only local git history.",
-        "parent": "crovia",
-        "born": 49,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 49
       }
     ],
     "last": {
-      "episode": "1797395350317-b11adade",
+      "episode": "1797437415961-dac4a912",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-bdcadbe7b3c48b37",
+        "specialist-5344e3d20f414933",
         "critic"
       ],
       "modelCalls": 7,
