@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 56,
+  "generation": 57,
   "recent": [
-    {
-      "id": "1796039816696-f6215f7d",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-11-30T11:56:56.709Z",
-      "finished": "2026-11-30T12:01:51.045Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The instruction requires reading actual code before proposing edits, but the system timed out. I cannot proceed with a falsifiable experiment without first inspecting the relevant source files (e.g., `src/audit.rs` or `src/commands/audit.rs`) to understand the current implementation of `re audit --json`. Without this evidence, any proposal would violate the principle of reading actual code before proposing edits.",
-      "error": "",
-      "findings": [],
-      "next": "Please retry the read action with a specific file path (e.g., src/audit.rs or src/commands/audit.rs) to inspect the current audit output structure and JSON handling logic.",
-      "probes": []
-    },
     {
       "id": "1796092910692-579c37e9",
       "repo": "croviatrust/causari",
@@ -602,12 +588,26 @@
       ],
       "next": "Read `src/audit_seal.rs` to find the `SurvivalReport` struct definition and read `src/cli.rs` to inspect current argument parsing before proposing edits.",
       "probes": []
+    },
+    {
+      "id": "1797477819766-2fb6d805",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-17T03:23:39.771Z",
+      "finished": "2026-12-17T03:26:55.790Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The user's input contained invalid JSON syntax ('Unterminated string'), which I cannot parse. I must correct this before proceeding.",
+      "error": "",
+      "findings": [],
+      "next": "Please provide a valid JSON object for the next action.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 15,
+      "attempts": 16,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -634,8 +634,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Read `src/audit_seal.rs` to find the `SurvivalReport` struct definition and read `src/cli.rs` to inspect current argument parsing before proposing edits.",
-    "attempts": 2
+    "question": "Please provide a valid JSON object for the next action.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -647,9 +647,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 52,
+        "attempts": 53,
         "verified": 0,
-        "lastSeen": 56
+        "lastSeen": 57
       },
       {
         "id": "critic",
@@ -657,9 +657,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 52,
+        "attempts": 53,
         "verified": 0,
-        "lastSeen": 56
+        "lastSeen": 57
+      },
+      {
+        "id": "specialist-fac5b5d3f109c290",
+        "role": "engineering",
+        "mission": "Fix the missing commit SHA and evidence details in `re audit --explain` output by adding a new command-line flag to expose internal audit metadata.",
+        "parent": "crovia",
+        "born": 57,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 57
       },
       {
         "id": "specialist-ac71bbb98b63c2ff",
@@ -710,27 +720,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 52
-      },
-      {
-        "id": "specialist-804bd1c4193c1d31",
-        "role": "engineering",
-        "mission": "Validate that `re audit --explain` can be implemented by extracting commit-level evidence from the local ledger without requiring remote agent hooks, specifically testing if the `Detection` struct's `evidence` field contains sufficient data to explain a classification.",
-        "parent": "crovia",
-        "born": 51,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 51
       }
     ],
     "last": {
-      "episode": "1797462662142-ee5b1ec0",
+      "episode": "1797477819766-2fb6d805",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-ac71bbb98b63c2ff",
+        "specialist-fac5b5d3f109c290",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 5,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
