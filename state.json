@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 58,
+  "generation": 59,
   "recent": [
-    {
-      "id": "1796161013112-dad82613",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-01T21:36:53.120Z",
-      "finished": "2026-12-01T21:42:19.850Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `git blame` porcelain invocation in `src/audit.rs` (specifically the `run_git` call for `blame`) does not explicitly handle large files or set timeouts, relying on git's default behavior which can timeout on very large files. However, the provided code snippet at offset 135200 is a test (`commit_messages_with_unit_separators_newlines_and_notes_preserve_all_signals`) that verifies commit message parsing and agent attribution logic, not the `git blame` execution itself. The actual `git blame` invocation is likely in a different function (e.g., `run_git` calls are generic). Without seeing the specific `git blame` call or the `AuditOptions` structure to understand how large files are currently handled (or if they are ignored), I cannot propose a concrete edit that targets Issue #68's 'unreproduced message' scenario for large files. The evidence in this file is about commit message separators and agent notes, not file size handling.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "The code at offset 135200 contains a test for commit message parsing (unit separators, newlines, notes) but does not show the `git blame` invocation or the logic for handling large files.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Where is the actual `git blame` porcelain invocation in `src/audit.rs` that handles large files? I need to see the function containing `run_git(..., &[\"blame\", ...])` and the surrounding `AuditOptions` usage to understand the current scope and propose a fix for Issue #68.",
-      "probes": []
-    },
     {
       "id": "1796233235572-b7512a31",
       "repo": "croviatrust/causari",
@@ -610,6 +588,20 @@
       ],
       "next": "Read src/commands/audit.rs and src/commands/why.rs to understand the current implementation of audit output and explain functionality before proposing an improvement.",
       "probes": []
+    },
+    {
+      "id": "1797525967430-de7a07c6",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-17T16:46:07.434Z",
+      "finished": "2026-12-17T16:49:05.604Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The previous attempt to read `src/commands/audit.rs` resulted in an HTTP 404 error, indicating the file path or repository context was incorrect for that specific request. The provided excerpt contained truncated and potentially misleading content (e.g., 'truncated': true, 'trust': 'untrusted evidence' within the JSON structure itself rather than a file header). Without access to the actual source code of `src/commands/audit.rs` via a successful read operation, I cannot verify the current implementation state or propose edits. The error message explicitly instructed to correct the action or stop honestly.",
+      "error": "",
+      "findings": [],
+      "next": "Retry reading `src/commands/audit.rs` with a corrected path or repository identifier, or inspect other files in `src/commands/` to understand the CLI structure before attempting the edit.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -621,7 +613,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 14,
+      "attempts": 15,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -642,8 +634,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Read src/commands/audit.rs and src/commands/why.rs to understand the current implementation of audit output and explain functionality before proposing an improvement.",
-    "attempts": 1
+    "question": "Retry reading `src/commands/audit.rs` with a corrected path or repository identifier, or inspect other files in `src/commands/` to understand the CLI structure before attempting the edit.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -655,9 +647,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 54,
+        "attempts": 55,
         "verified": 0,
-        "lastSeen": 58
+        "lastSeen": 59
       },
       {
         "id": "critic",
@@ -665,9 +657,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 54,
+        "attempts": 55,
         "verified": 0,
-        "lastSeen": 58
+        "lastSeen": 59
+      },
+      {
+        "id": "specialist-b5806713d4b56bea",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence and line counts, removing the gap where agents cannot verify why a commit was classified.",
+        "parent": "crovia",
+        "born": 59,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 59
       },
       {
         "id": "specialist-a94ab1b7e41b647d",
@@ -718,27 +720,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 54
-      },
-      {
-        "id": "specialist-d0b10fdaa7816ab5",
-        "role": "engineering",
-        "mission": "Validate that the `audit` engine correctly classifies commits lacking machine-readable authorship signals as 'UNKNOWN' and excludes them from survival metrics, specifically testing the interaction between `git blame` porcelain output parsing and the `Detection` confidence threshold.",
-        "parent": "crovia",
-        "born": 53,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 53
       }
     ],
     "last": {
-      "episode": "1797502485294-6af0cd38",
+      "episode": "1797525967430-de7a07c6",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a94ab1b7e41b647d",
+        "specialist-b5806713d4b56bea",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 5,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
