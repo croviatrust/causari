@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 62,
+  "generation": 63,
   "recent": [
-    {
-      "id": "1796412105639-9e15f817",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-04T19:21:45.650Z",
-      "finished": "2026-12-04T19:28:41.538Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "No concrete failure found in existing user workflow; issues describe desired features (explain output) rather than broken functionality.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "Tests verify age-matched gap formatting but do not test the `--json` or `--explain` flags mentioned in issue #68, which currently lack commit-level evidence storage.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact command and expected output for `re audit --json` that demonstrates missing commit SHA/evidence fields?",
-      "probes": []
-    },
     {
       "id": "1796435888684-295d01f8",
       "repo": "croviatrust/causari",
@@ -615,6 +593,28 @@
         }
       ],
       "probes": []
+    },
+    {
+      "id": "1797602763649-853ca8b9",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-18T14:06:03.657Z",
+      "finished": "2026-12-18T14:16:05.971Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Insufficient evidence to validate the specific hypothesis about 'UNKNOWN' classification exclusion from headline figures without seeing the audit command's aggregation logic.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The `detect_ai` function correctly returns `None` (representing UNKNOWN) for commits lacking machine-readable authorship signals, as seen in the final `None` return statement after all detection checks. However, the code does not show how this `None` result is handled by the 'audit' command's line-counting logic or headline figures.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact path and offset of the file containing the 'audit' command implementation that aggregates commit counts?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -632,7 +632,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 15,
+      "attempts": 16,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -645,7 +645,11 @@
     }
   },
   "hypotheses": [],
-  "pendingResearch": null,
+  "pendingResearch": {
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "What is the exact path and offset of the file containing the 'audit' command implementation that aggregates commit counts?",
+    "attempts": 1
+  },
   "fleet": {
     "version": 1,
     "parent": "crovia",
@@ -656,9 +660,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 58,
+        "attempts": 59,
         "verified": 0,
-        "lastSeen": 62
+        "lastSeen": 63
       },
       {
         "id": "critic",
@@ -666,9 +670,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 58,
+        "attempts": 59,
         "verified": 0,
-        "lastSeen": 62
+        "lastSeen": 63
+      },
+      {
+        "id": "specialist-c43512f9f37fe830",
+        "role": "engineering",
+        "mission": "Validate that the 'audit' command's line-counting logic (introduced vs surviving) remains consistent when applied to a repository with mixed AI-generated and human-written code, specifically testing if the 'UNKNOWN' classification for commits lacking machine-readable authorship signals correctly excludes them from headline figures.",
+        "parent": "crovia",
+        "born": 63,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 63
       },
       {
         "id": "specialist-279bd5ba97787d2c",
@@ -719,27 +733,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 57
-      },
-      {
-        "id": "specialist-ac71bbb98b63c2ff",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) by extending `SurvivalReport` and the CLI parser.",
-        "parent": "crovia",
-        "born": 56,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 56
       }
     ],
     "last": {
-      "episode": "1797576559086-33cb6e96",
+      "episode": "1797602763649-853ca8b9",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-279bd5ba97787d2c",
+        "specialist-c43512f9f37fe830",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
