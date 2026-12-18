@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 60,
+  "generation": 61,
   "recent": [
-    {
-      "id": "1796327117938-dbad1602",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-03T19:45:17.945Z",
-      "finished": "2026-12-03T19:50:49.956Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `re audit --explain` feature requires exposing per-commit evidence (SHA, agent, classification evidence) and line counts from the remote audit's JSON ledger, which currently does not store these fields for individual commits. The existing code in `src/commands/audit.rs` handles local ledger data but lacks the logic to parse or expose remote audit details beyond totals.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "The `re audit --json` output stores totals and method version but does not include per-commit fields like commit SHA, agent name, classification evidence, or introduced/surviving line counts for each classified commit.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What specific JSON structure in the remote audit's ledger (if any) contains per-commit evidence that can be exposed via `--explain`?",
-      "probes": []
-    },
     {
       "id": "1796379902207-e209f2a6",
       "repo": "croviatrust/causari",
@@ -602,6 +580,42 @@
       "findings": [],
       "next": "I need to retry reading `src/audit_seal.rs` with a smaller scope or a different approach, or read a simpler file first to establish connectivity before attempting complex reads. Alternatively, I can search for specific text patterns in smaller files to understand the codebase structure without reading entire large files.",
       "probes": []
+    },
+    {
+      "id": "1797555167024-3996bfe2",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-18T00:52:47.029Z",
+      "finished": "2026-12-18T01:00:12.762Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `detect_ai` function in `src/audit.rs` (lines 1200-1449) relies on parsing commit messages and git notes to identify AI agents, but the implementation of `parse_trailers` and `git_ai_agent` does not explicitly isolate the 'Group-0' audit survival metric from external dependencies or porcelain steps. The code assumes `serde_json` is available for parsing git notes, which may introduce an external dependency affecting reproducibility if the environment lacks it or behaves differently. Additionally, the logic for determining AI authorship from commit messages and trailers does not account for potential variations in how different Git clients (porcelain) handle trailing whitespace or line endings, which could affect the detection of `Assisted-by` or similar markers. The current implementation also does not explicitly validate that the detected agent is consistent across multiple runs with the same input, which is critical for reproducibility.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The `parse_trailers` function assumes a specific format for commit messages and does not handle cases where the message might have trailing whitespace or different line endings, which could affect the detection of AI authorship markers.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The `git_ai_agent` function uses `serde_json` to parse git notes, which may introduce an external dependency that affects reproducibility if the environment lacks it or behaves differently.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The logic for determining AI authorship from commit messages and trailers does not account for potential variations in how different Git clients (porcelain) handle trailing whitespace or line endings, which could affect the detection of `Assisted-by` or similar markers.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "How can we ensure that the detection logic is robust against variations in commit message formatting and external dependencies?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -619,7 +633,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 13,
+      "attempts": 14,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -633,9 +647,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "I need to retry reading `src/audit_seal.rs` with a smaller scope or a different approach, or read a simpler file first to establish connectivity before attempting complex reads. Alternatively, I can search for specific text patterns in smaller files to understand the codebase structure without reading entire large files.",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "How can we ensure that the detection logic is robust against variations in commit message formatting and external dependencies?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -647,9 +661,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 56,
+        "attempts": 57,
         "verified": 0,
-        "lastSeen": 60
+        "lastSeen": 61
       },
       {
         "id": "critic",
@@ -657,9 +671,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 56,
+        "attempts": 57,
         "verified": 0,
-        "lastSeen": 60
+        "lastSeen": 61
+      },
+      {
+        "id": "specialist-8726b8df23d7e007",
+        "role": "engineering",
+        "mission": "Validate the reproducibility of 'Group-0' audit survival metrics by isolating the git blame porcelain step from agent hooks, ensuring no external dependencies affect line-counting evidence.",
+        "parent": "crovia",
+        "born": 61,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 61
       },
       {
         "id": "specialist-a94ab1b7e41b647d",
@@ -710,27 +734,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 55
-      },
-      {
-        "id": "specialist-bdcadbe7b3c48b37",
-        "role": "engineering",
-        "mission": "Verify the exact byte sequence and parsing logic for 'git blame' porcelain output in `src/audit.rs` to confirm if the current regex handles multi-line hunks correctly, as this directly impacts the accuracy of line-counting evidence for AI-detection confidence.",
-        "parent": "crovia",
-        "born": 54,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 54
       }
     ],
     "last": {
-      "episode": "1797542724969-dd129585",
+      "episode": "1797555167024-3996bfe2",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a94ab1b7e41b647d",
+        "specialist-8726b8df23d7e007",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
