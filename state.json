@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 63,
+  "generation": 64,
   "recent": [
-    {
-      "id": "1796435888684-295d01f8",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-05T01:58:08.689Z",
-      "finished": "2026-12-05T02:02:46.401Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The codebase structure shows `audit.rs` contains test logic for formatting output strings (`age_matched_sentence`, `pct`, etc.), but the actual implementation of `re audit --explain` functionality (which would need to parse remote audit JSON, extract commit SHAs, agents, and confidence scores from the ledger or remote data) is not visible in the provided file range. The `why.rs` file shows how local ledger queries work, but there is no evidence of a command-line argument parser for `--explain` or logic to process remote audit results into an explainable format. Without seeing the CLI argument parsing code or the remote audit processing logic, I cannot propose a concrete edit that would compile and function correctly.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "Contains test code for formatting age-matched gap messages but no implementation of `--explain` flag handling or remote audit JSON parsing.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact structure of the remote audit JSON output that contains commit SHAs, agents, and confidence scores? I need to see how `re audit --json` currently formats this data to understand what needs to be exposed by `--explain`.",
-      "probes": []
-    },
     {
       "id": "1796468344388-5dac9345",
       "repo": "croviatrust/causari",
@@ -615,6 +593,28 @@
       ],
       "next": "What is the exact path and offset of the file containing the 'audit' command implementation that aggregates commit counts?",
       "probes": []
+    },
+    {
+      "id": "1797620762231-8b7f2d00",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-18T19:06:02.239Z",
+      "finished": "2026-12-18T19:12:43.136Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The 'explain' capability gap for `re audit` exists because the codebase lacks any implementation to parse or expose commit-level evidence (like authorship metadata) in the output, and there is no handling for a non-existent `--explain` flag. The current implementation focuses on counting lines attributed to HEAD via `git blame` but does not provide a mechanism to explain *why* a line was counted or what specific commit evidence supports it.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The code defines `AuditArgs` but does not include an `explain` flag. The `run` function checks for `diff`, `json`, and `seal` flags, but there is no logic to handle an `--explain` request or to parse such a flag.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact definition of `AuditArgs` in `src/cli/mod.rs` to confirm if `--explain` is missing from the argument parsing?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -632,7 +632,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 16,
+      "attempts": 17,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -647,8 +647,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "What is the exact path and offset of the file containing the 'audit' command implementation that aggregates commit counts?",
-    "attempts": 1
+    "question": "What is the exact definition of `AuditArgs` in `src/cli/mod.rs` to confirm if `--explain` is missing from the argument parsing?",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -660,9 +660,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 59,
+        "attempts": 60,
         "verified": 0,
-        "lastSeen": 63
+        "lastSeen": 64
       },
       {
         "id": "critic",
@@ -670,9 +670,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 59,
+        "attempts": 60,
         "verified": 0,
-        "lastSeen": 63
+        "lastSeen": 64
+      },
+      {
+        "id": "specialist-3f83b181261002ce",
+        "role": "engineering",
+        "mission": "Validate the 'explain' capability gap for `re audit` by attempting to parse a non-existent `--explain` flag and verifying it fails with an explicit error, confirming that commit-level evidence is not currently exposed in the audit output.",
+        "parent": "crovia",
+        "born": 64,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 64
       },
       {
         "id": "specialist-c43512f9f37fe830",
@@ -723,24 +733,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 59
-      },
-      {
-        "id": "specialist-fac5b5d3f109c290",
-        "role": "engineering",
-        "mission": "Fix the missing commit SHA and evidence details in `re audit --explain` output by adding a new command-line flag to expose internal audit metadata.",
-        "parent": "crovia",
-        "born": 57,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 57
       }
     ],
     "last": {
-      "episode": "1797602763649-853ca8b9",
+      "episode": "1797620762231-8b7f2d00",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-c43512f9f37fe830",
+        "specialist-3f83b181261002ce",
         "critic"
       ],
       "modelCalls": 7,
