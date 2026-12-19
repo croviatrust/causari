@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 66,
+  "generation": 67,
   "recent": [
-    {
-      "id": "1796521843108-4813d6e1",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-06T01:50:43.120Z",
-      "finished": "2026-12-06T01:56:05.966Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The previous request to read `src/audit_seal.rs` (or similar) likely triggered a resource limit or network timeout in the simulated environment, preventing further file operations within this turn.",
-      "error": "",
-      "findings": [],
-      "next": "Retry the read operation for `src/audit_seal.rs` with a fresh attempt, or switch to searching for specific text patterns if direct reading fails again.",
-      "probes": []
-    },
     {
       "id": "1796553424855-c8f1448d",
       "repo": "croviatrust/causari",
@@ -622,6 +608,20 @@
       ],
       "next": "How can we validate if 'Group-0' audit survival metrics are reproducible by comparing native git analysis against synthetic fixtures, specifically testing if `git blame porcelain` correctly identifies surviving lines when authorship signals are missing?",
       "probes": []
+    },
+    {
+      "id": "1797667946610-45d07dea",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-19T08:12:26.618Z",
+      "finished": "2026-12-19T08:18:48.893Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Insufficient evidence to validate reproducibility of Group-0 audit survival metrics without synthetic fixtures.",
+      "error": "",
+      "findings": [],
+      "next": "What is the exact structure of a synthetic fixture file that represents missing authorship signals, and how does it differ from native git output?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -645,7 +645,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 16,
+      "attempts": 17,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -654,8 +654,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "How can we validate if 'Group-0' audit survival metrics are reproducible by comparing native git analysis against synthetic fixtures, specifically testing if `git blame porcelain` correctly identifies surviving lines when authorship signals are missing?",
-    "attempts": 1
+    "question": "What is the exact structure of a synthetic fixture file that represents missing authorship signals, and how does it differ from native git output?",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -667,9 +667,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 62,
+        "attempts": 63,
         "verified": 0,
-        "lastSeen": 66
+        "lastSeen": 67
       },
       {
         "id": "critic",
@@ -677,9 +677,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 62,
+        "attempts": 63,
         "verified": 0,
-        "lastSeen": 66
+        "lastSeen": 67
+      },
+      {
+        "id": "specialist-68cc8ee6e01f4761",
+        "role": "engineering",
+        "mission": "Validate the reproducibility of Group-0 audit survival metrics by comparing native `git blame porcelain` line counting against synthetic fixtures where authorship signals are missing.",
+        "parent": "crovia",
+        "born": 67,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 67
       },
       {
         "id": "specialist-78588a3fceffe9b2",
@@ -730,27 +740,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 62
-      },
-      {
-        "id": "specialist-8726b8df23d7e007",
-        "role": "engineering",
-        "mission": "Validate the reproducibility of 'Group-0' audit survival metrics by isolating the git blame porcelain step from agent hooks, ensuring no external dependencies affect line-counting evidence.",
-        "parent": "crovia",
-        "born": 61,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 61
       }
     ],
     "last": {
-      "episode": "1797647042048-57f93276",
+      "episode": "1797667946610-45d07dea",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-78588a3fceffe9b2",
+        "specialist-68cc8ee6e01f4761",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
