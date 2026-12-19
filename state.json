@@ -1,36 +1,7 @@
 {
   "version": 1,
-  "generation": 68,
+  "generation": 69,
   "recent": [
-    {
-      "id": "1796585168738-05522811",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-06T19:26:08.743Z",
-      "finished": "2026-12-06T19:30:48.644Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Evidence confirms the hypothesis from Issue #68: `re why`, `re trace`, and `re lens` do not expose per-commit evidence (SHA, agent, confidence) for remote audits.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/lens.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "The code walks the local ledger chain (`chain_to`) and reads events from `store.read_event(o)`. It does not query or display commit SHAs, external agents, or confidence scores from remote audit logs. The 'evidence' field printed is a local label, not the full audit record.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/commands/why.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "Similarly, `why` walks the local ledger backwards and prints recorded agent/model/prompt/evidence class from local events. It does not expose remote audit data.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "To fix Issue #68, we must modify these commands to query the external audit ledger for commit-level evidence (SHA, agent, confidence) when a line is associated with an event that references a remote commit. This requires changes to `src/commands/lens.rs`, `src/commands/why.rs`, and likely `src/commands/trace.rs` to integrate with the external audit API.",
-      "probes": []
-    },
     {
       "id": "1796606754897-c5d966f1",
       "repo": "croviatrust/causari",
@@ -614,12 +585,34 @@
       "findings": [],
       "next": "Please provide the content of `src/audit.rs` and `src/commands/audit.rs`, or allow me to read these files directly. Alternatively, specify a specific line number or function name to start from if full file reading is not possible immediately.",
       "probes": []
+    },
+    {
+      "id": "1797705695471-d0f8566b",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-19T18:41:35.475Z",
+      "finished": "2026-12-19T18:47:19.887Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Evidence gap prevents verification of `--explain` behavior on empty ledger without reading source code first.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "File exists but content not read; cannot verify if `--explain` flag is implemented or if it currently outputs nothing for empty ledgers.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read src/commands/audit.rs to confirm current output format and whether per-commit evidence (SHA, agent, confidence) is already being generated or if the feature is missing entirely.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 16,
+      "attempts": 17,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -645,9 +638,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Please provide the content of `src/audit.rs` and `src/commands/audit.rs`, or allow me to read these files directly. Alternatively, specify a specific line number or function name to start from if full file reading is not possible immediately.",
-    "attempts": 3
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "Read src/commands/audit.rs to confirm current output format and whether per-commit evidence (SHA, agent, confidence) is already being generated or if the feature is missing entirely.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -659,9 +652,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 64,
+        "attempts": 65,
         "verified": 0,
-        "lastSeen": 68
+        "lastSeen": 69
       },
       {
         "id": "critic",
@@ -669,9 +662,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 64,
+        "attempts": 65,
         "verified": 0,
-        "lastSeen": 68
+        "lastSeen": 69
+      },
+      {
+        "id": "specialist-3757dee057c8d4cb",
+        "role": "engineering",
+        "mission": "Implement a regression test for Issue #68 to verify that `re audit --explain` correctly exposes per-commit classification evidence (SHA, agent, confidence) when the local ledger is empty, ensuring the proposal moves from 'unimplemented' to 'verified'.",
+        "parent": "crovia",
+        "born": 69,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 69
       },
       {
         "id": "specialist-3c0681fa3fb96627",
@@ -722,27 +725,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 64
-      },
-      {
-        "id": "specialist-c43512f9f37fe830",
-        "role": "engineering",
-        "mission": "Validate that the 'audit' command's line-counting logic (introduced vs surviving) remains consistent when applied to a repository with mixed AI-generated and human-written code, specifically testing if the 'UNKNOWN' classification for commits lacking machine-readable authorship signals correctly excludes them from headline figures.",
-        "parent": "crovia",
-        "born": 63,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 63
       }
     ],
     "last": {
-      "episode": "1797690349880-c91f3644",
+      "episode": "1797705695471-d0f8566b",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-3c0681fa3fb96627",
+        "specialist-3757dee057c8d4cb",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
