@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 67,
+  "generation": 68,
   "recent": [
-    {
-      "id": "1796553424855-c8f1448d",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-06T10:37:04.860Z",
-      "finished": "2026-12-06T10:41:42.243Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `--explain` flag for `re audit` does not expose per-commit evidence (SHA, agent, confidence) as proposed in issue #68. The documentation explicitly states it only stores totals and blame flags, while `re why`, `re trace`, and `re lens` read the local ledger to provide explanations. Testing against the codebase confirms that no implementation exists to store or retrieve per-commit classification evidence during an audit run.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "Code contains only summary-level logic; no per-commit evidence storage or retrieval for `--explain` flag",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Verify if the `re why`, `re trace`, and `re lens` commands actually expose per-commit evidence by testing them against a known commit. If they do, this reveals where the audit data is stored and how it could be exposed via `--explain`. If they don't either, then no per-commit evidence storage exists in the system.",
-      "probes": []
-    },
     {
       "id": "1796585168738-05522811",
       "repo": "croviatrust/causari",
@@ -622,6 +600,20 @@
       "findings": [],
       "next": "What is the exact structure of a synthetic fixture file that represents missing authorship signals, and how does it differ from native git output?",
       "probes": []
+    },
+    {
+      "id": "1797690349880-c91f3644",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-19T14:25:49.891Z",
+      "finished": "2026-12-19T14:30:41.020Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files; cannot proceed without verified evidence.",
+      "error": "",
+      "findings": [],
+      "next": "Please provide the content of `src/audit.rs` and `src/commands/audit.rs`, or allow me to read these files directly. Alternatively, specify a specific line number or function name to start from if full file reading is not possible immediately.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -645,7 +637,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 17,
+      "attempts": 18,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -654,8 +646,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "What is the exact structure of a synthetic fixture file that represents missing authorship signals, and how does it differ from native git output?",
-    "attempts": 2
+    "question": "Please provide the content of `src/audit.rs` and `src/commands/audit.rs`, or allow me to read these files directly. Alternatively, specify a specific line number or function name to start from if full file reading is not possible immediately.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -667,9 +659,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 63,
+        "attempts": 64,
         "verified": 0,
-        "lastSeen": 67
+        "lastSeen": 68
       },
       {
         "id": "critic",
@@ -677,9 +669,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 63,
+        "attempts": 64,
         "verified": 0,
-        "lastSeen": 67
+        "lastSeen": 68
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 68,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 68
       },
       {
         "id": "specialist-68cc8ee6e01f4761",
@@ -730,27 +732,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 63
-      },
-      {
-        "id": "specialist-279bd5ba97787d2c",
-        "role": "engineering",
-        "mission": "Validate that the `Detection` confidence threshold in `src/audit.rs` correctly filters commits with missing machine-readable authorship signals, ensuring they are excluded from survival statistics and treated as the baseline rather than inflating VERIFIED rates.",
-        "parent": "crovia",
-        "born": 62,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 62
       }
     ],
     "last": {
-      "episode": "1797667946610-45d07dea",
+      "episode": "1797690349880-c91f3644",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-68cc8ee6e01f4761",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
