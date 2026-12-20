@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 72,
+  "generation": 73,
   "recent": [
-    {
-      "id": "1796727963003-cbaef141",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-08T11:06:03.016Z",
-      "finished": "2026-12-08T11:11:22.948Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The previous attempt to process the file list likely exceeded time limits for reading all paths. I must be more selective and focus on a specific failure mode related to Issue #68 (audit explain output) without trying to read every file.",
-      "error": "",
-      "findings": [],
-      "next": "I need to find where the audit JSON output is constructed in src/commands/audit.rs to understand what data is currently being stored vs. what is missing (e.g., commit SHA, evidence). I will read only this specific file first to identify the concrete failure.",
-      "probes": []
-    },
     {
       "id": "1796769107192-97bf724d",
       "repo": "croviatrust/causari",
@@ -622,6 +608,28 @@
       ],
       "next": "What is the exact output format expected by Issue #68 for per-commit evidence? Does it need to be a new struct, a list of objects, or an extension of the existing `Verified`/`Coverage` structs?",
       "probes": []
+    },
+    {
+      "id": "1797773771336-9170ed60",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-20T13:36:11.342Z",
+      "finished": "2026-12-20T13:42:36.724Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `re audit --explain` command currently aggregates detection results into totals (e.g., total lines, agent counts) but lacks per-commit granularity in its output. The code in `src/audit.rs` shows how individual detections are built with specific evidence (SHA, line numbers), but the aggregation logic (likely in a separate module or function not yet read) only produces summary statistics. Without seeing the aggregation logic, I cannot determine exactly where to inject the per-commit JSON structure while maintaining backward compatibility.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "Individual detections are constructed with `agent`, `confidence`, and `evidence` fields (e.g., `trailer: <line>`, `author: <name> <email>`), but the current output format appears to be an aggregate summary rather than a per-commit breakdown.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact command-line argument or function name responsible for generating the aggregate totals in `re audit --explain`? I need to locate where these totals are calculated to understand how to extend them with per-commit evidence.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -633,7 +641,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 17,
+      "attempts": 18,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -654,8 +662,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "What is the exact output format expected by Issue #68 for per-commit evidence? Does it need to be a new struct, a list of objects, or an extension of the existing `Verified`/`Coverage` structs?",
-    "attempts": 1
+    "question": "What is the exact command-line argument or function name responsible for generating the aggregate totals in `re audit --explain`? I need to locate where these totals are calculated to understand how to extend them with per-commit evidence.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -667,9 +675,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 68,
+        "attempts": 69,
         "verified": 0,
-        "lastSeen": 72
+        "lastSeen": 73
       },
       {
         "id": "critic",
@@ -677,9 +685,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 68,
+        "attempts": 69,
         "verified": 0,
-        "lastSeen": 72
+        "lastSeen": 73
+      },
+      {
+        "id": "specialist-c9703f62a0d5c760",
+        "role": "engineering",
+        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) in JSON, removing the current gap where only aggregate totals are visible.",
+        "parent": "crovia",
+        "born": 73,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 73
       },
       {
         "id": "specialist-73d4a2cf616c1d9e",
@@ -730,24 +748,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 67
-      },
-      {
-        "id": "specialist-78588a3fceffe9b2",
-        "role": "engineering",
-        "mission": "Validate the reproducibility of 'Group-0' audit survival metrics by comparing native git analysis against synthetic fixtures, specifically testing if the `git blame porcelain` step correctly identifies surviving lines when authorship signals are missing.",
-        "parent": "crovia",
-        "born": 66,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 66
       }
     ],
     "last": {
-      "episode": "1797748850810-46b13900",
+      "episode": "1797773771336-9170ed60",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-73d4a2cf616c1d9e",
+        "specialist-c9703f62a0d5c760",
         "critic"
       ],
       "modelCalls": 7,
