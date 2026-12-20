@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 74,
+  "generation": 75,
   "recent": [
-    {
-      "id": "1796802535609-2d94ef5c",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-09T07:48:55.620Z",
-      "finished": "2026-12-09T07:56:55.314Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Cannot implement `--explain` without reading the full source of `src/commands/audit.rs` to understand how JSON output is structured and where per-commit evidence should be stored. The provided excerpt was truncated at line 310, cutting off critical implementation details.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "Excerpt truncated at line 310; missing the actual JSON serialization logic and how commit-level evidence is currently handled.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read src/commands/audit.rs from offset 300 to understand the current JSON output structure before proposing `--explain` implementation.",
-      "probes": []
-    },
     {
       "id": "1796859330418-d9c49e86",
       "repo": "croviatrust/causari",
@@ -622,6 +600,42 @@
       "findings": [],
       "next": "Please provide a valid JSON object with your next action and instructions.",
       "probes": []
+    },
+    {
+      "id": "1797806237500-7c97d01d",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-20T22:37:17.505Z",
+      "finished": "2026-12-20T22:44:32.958Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The 'explain' gap hypothesis (that `re audit --json` output can be deterministically reconstructed from a local git clone without the ledger) cannot be proven true or false with current evidence.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The code detects AI agents by parsing commit trailers (e.g., 'AI-Model', 'executed-by') and author fields. These are local git metadata, not ledger-dependent.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The `is_generated_path` function filters out lockfiles and build outputs based on hardcoded paths, which is also local logic.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "No explicit dependency on a 'ledger' state is visible in the provided code snippet for agent detection.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "The hypothesis that `re audit --json` requires external ledger state appears unsupported by the visible code, which relies solely on local git metadata. To validate this, I need to find where the 'ledger' is actually used in the audit flow or search for any non-local data sources.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -639,7 +653,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 18,
+      "attempts": 19,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -653,9 +667,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Please provide a valid JSON object with your next action and instructions.",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "The hypothesis that `re audit --json` requires external ledger state appears unsupported by the visible code, which relies solely on local git metadata. To validate this, I need to find where the 'ledger' is actually used in the audit flow or search for any non-local data sources.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -667,9 +681,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 70,
+        "attempts": 71,
         "verified": 0,
-        "lastSeen": 74
+        "lastSeen": 75
       },
       {
         "id": "critic",
@@ -677,9 +691,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 70,
+        "attempts": 71,
         "verified": 0,
-        "lastSeen": 74
+        "lastSeen": 75
+      },
+      {
+        "id": "specialist-78f965f85d0514e7",
+        "role": "engineering",
+        "mission": "Validate the 'explain' gap hypothesis: determine if `re audit --json` output can be deterministically reconstructed from a local git clone without the ledger, proving that the 'explain' feature requires external state.",
+        "parent": "crovia",
+        "born": 75,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 75
       },
       {
         "id": "specialist-1d3953ef439ccdf6",
@@ -730,27 +754,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 69
-      },
-      {
-        "id": "specialist-3c0681fa3fb96627",
-        "role": "engineering",
-        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-        "parent": "crovia",
-        "born": 68,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 68
       }
     ],
     "last": {
-      "episode": "1797791979968-6d97eeb0",
+      "episode": "1797806237500-7c97d01d",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-1d3953ef439ccdf6",
+        "specialist-78f965f85d0514e7",
         "critic"
       ],
-      "modelCalls": 5,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
