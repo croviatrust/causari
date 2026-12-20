@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 73,
+  "generation": 74,
   "recent": [
-    {
-      "id": "1796769107192-97bf724d",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-08T22:31:47.197Z",
-      "finished": "2026-12-08T22:39:20.100Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Missing implementation details in `src/audit.rs` prevent constructing the exact JSON schema for per-commit audit evidence.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "The file defines `CommitMeta`, `Detection`, and parsing logic, but the section containing `detect_ai` is truncated at offset 1400. The code that constructs the `AuditResult` or the JSON serialization for per-commit details (SHA, agent, confidence) is not visible in this excerpt.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact structure of the `AuditResult` struct and where is the JSON serialization logic located?",
-      "probes": []
-    },
     {
       "id": "1796802535609-2d94ef5c",
       "repo": "croviatrust/causari",
@@ -630,6 +608,20 @@
       ],
       "next": "What is the exact command-line argument or function name responsible for generating the aggregate totals in `re audit --explain`? I need to locate where these totals are calculated to understand how to extend them with per-commit evidence.",
       "probes": []
+    },
+    {
+      "id": "1797791979968-6d97eeb0",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-20T18:39:39.975Z",
+      "finished": "2026-12-20T18:42:27.120Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "JSON syntax error in user input: Unterminated string at position 28. The instruction text was not properly quoted.",
+      "error": "",
+      "findings": [],
+      "next": "Please provide a valid JSON object with your next action and instructions.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -641,7 +633,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 18,
+      "attempts": 19,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -662,8 +654,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "What is the exact command-line argument or function name responsible for generating the aggregate totals in `re audit --explain`? I need to locate where these totals are calculated to understand how to extend them with per-commit evidence.",
-    "attempts": 2
+    "question": "Please provide a valid JSON object with your next action and instructions.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -675,9 +667,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 69,
+        "attempts": 70,
         "verified": 0,
-        "lastSeen": 73
+        "lastSeen": 74
       },
       {
         "id": "critic",
@@ -685,9 +677,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 69,
+        "attempts": 70,
         "verified": 0,
-        "lastSeen": 73
+        "lastSeen": 74
+      },
+      {
+        "id": "specialist-1d3953ef439ccdf6",
+        "role": "engineering",
+        "mission": "Implement per-commit evidence fields in `re audit --explain` output to resolve Issue #68's proposal for explaining remote audit classifications.",
+        "parent": "crovia",
+        "born": 74,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 74
       },
       {
         "id": "specialist-c9703f62a0d5c760",
@@ -738,27 +740,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 68
-      },
-      {
-        "id": "specialist-68cc8ee6e01f4761",
-        "role": "engineering",
-        "mission": "Validate the reproducibility of Group-0 audit survival metrics by comparing native `git blame porcelain` line counting against synthetic fixtures where authorship signals are missing.",
-        "parent": "crovia",
-        "born": 67,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 67
       }
     ],
     "last": {
-      "episode": "1797773771336-9170ed60",
+      "episode": "1797791979968-6d97eeb0",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-c9703f62a0d5c760",
+        "specialist-1d3953ef439ccdf6",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 5,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
