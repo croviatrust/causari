@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 71,
+  "generation": 72,
   "recent": [
-    {
-      "id": "1796687789823-9f6a9f58",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-07T23:56:29.828Z",
-      "finished": "2026-12-08T00:04:26.968Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Evidence gap prevents proposal; per-commit fields missing from --json output",
-      "error": "",
-      "findings": [],
-      "next": "Run a probe with `re audit --json` on a local repo to inspect the actual JSON structure for per-commit evidence fields before implementing `--explain`. The falsifier is: if the JSON output lacks SHA/agent/confidence per commit, then `--explain` cannot be implemented without adding those fields first.",
-      "probes": []
-    },
     {
       "id": "1796727963003-cbaef141",
       "repo": "croviatrust/causari",
@@ -614,6 +600,28 @@
       ],
       "next": "What concrete user workflow failure (e.g., non-UTF-8 path refusal on Windows, malformed note handling) do you want to investigate next?",
       "probes": []
+    },
+    {
+      "id": "1797748850810-46b13900",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-20T06:40:50.817Z",
+      "finished": "2026-12-20T06:49:41.969Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `re audit --explain` proposal (Issue #68) requires extending `src/audit.rs` to output per-commit evidence without breaking the group-0 dependency on git-only data. The codebase shows that `audit_repo` currently aggregates evidence into a single report structure (`Verified`, `Coverage`) and does not natively support per-commit breakdowns in its public API or test assertions. Implementing this would require significant refactoring of how evidence is collected, stored, and exposed, which goes beyond a simple edit. Without seeing the specific implementation details of Issue #68's proposed output format (e.g., whether it expects a new field in the existing report structure or a completely new data structure), I cannot safely propose an edit that guarantees compatibility with group-0's expectations.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "The `audit_repo` function returns a `Verified` struct containing aggregated counts (`commits`, `introduced`, `surviving`) and a `Coverage` struct. There is no existing field for per-commit evidence, suggesting that implementing `--explain` would require adding new data structures or modifying the return type, which could break group-0's current usage.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact output format expected by Issue #68 for per-commit evidence? Does it need to be a new struct, a list of objects, or an extension of the existing `Verified`/`Coverage` structs?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -625,7 +633,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 16,
+      "attempts": 17,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -645,9 +653,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "What concrete user workflow failure (e.g., non-UTF-8 path refusal on Windows, malformed note handling) do you want to investigate next?",
-    "attempts": 3
+    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+    "question": "What is the exact output format expected by Issue #68 for per-commit evidence? Does it need to be a new struct, a list of objects, or an extension of the existing `Verified`/`Coverage` structs?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -659,9 +667,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 67,
+        "attempts": 68,
         "verified": 0,
-        "lastSeen": 71
+        "lastSeen": 72
       },
       {
         "id": "critic",
@@ -669,9 +677,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 67,
+        "attempts": 68,
         "verified": 0,
-        "lastSeen": 71
+        "lastSeen": 72
+      },
+      {
+        "id": "specialist-73d4a2cf616c1d9e",
+        "role": "engineering",
+        "mission": "Validate that the `re audit --explain` proposal (Issue #68) can be implemented by extending `src/audit.rs` to output per-commit evidence without breaking the existing group-0 dependency on git-only data.",
+        "parent": "crovia",
+        "born": 72,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 72
       },
       {
         "id": "specialist-11c96a7bb9a40258",
@@ -722,24 +740,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 66
-      },
-      {
-        "id": "specialist-88fe2ab9071b83ba",
-        "role": "engineering",
-        "mission": "Verify if `re audit --explain` is missing from CLI argument parsing by checking `src/cli/mod.rs` for an explicit `--explain` flag definition, as Issue #68 proposes it but no implementation evidence exists in openWork or recent commits.",
-        "parent": "crovia",
-        "born": 65,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 65
       }
     ],
     "last": {
-      "episode": "1797729237010-bcc8b350",
+      "episode": "1797748850810-46b13900",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-11c96a7bb9a40258",
+        "specialist-73d4a2cf616c1d9e",
         "critic"
       ],
       "modelCalls": 7,
