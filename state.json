@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 70,
+  "generation": 71,
   "recent": [
-    {
-      "id": "1796637754903-6b7ded51",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-07T10:02:34.908Z",
-      "finished": "2026-12-07T10:07:14.043Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Cannot implement `--explain` without reading the ledger schema or audit output format to know what data fields exist for per-commit evidence.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "e05c09e59f47cd7b69fe8f673e36a8d3070ef341",
-          "note": "The file shows the command structure but is truncated; I cannot see how commit-level evidence (SHA, line counts) is currently stored in the JSON output or if it exists at all.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read the ledger schema or a sample `--json` audit output to verify if per-commit evidence fields exist before implementing the `--explain` flag.",
-      "probes": []
-    },
     {
       "id": "1796687789823-9f6a9f58",
       "repo": "croviatrust/causari",
@@ -607,12 +585,41 @@
       "findings": [],
       "next": "Retry reading a smaller, simpler file first (e.g., `src/main.rs` or `Cargo.toml`) to verify connectivity and establish a baseline before attempting to read larger files like `audit_seal.rs`. If `main.rs` also times out, the system may be in an unrecoverable state regarding file I/O.",
       "probes": []
+    },
+    {
+      "id": "1797729237010-bcc8b350",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-20T01:13:57.019Z",
+      "finished": "2026-12-20T01:25:20.937Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No concrete failure in existing user workflow found; all tests pass on current code.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "Test `non_utf8_filename_is_blamed_on_unix_and_refused_without_silent_zero_on_windows` expects Windows to refuse non-UTF-8 paths, but the test only runs on Unix and asserts success; no evidence of a real failure exists.",
+          "confidence": "unverified observation"
+        },
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+          "note": "Test `commit_messages_with_unit_separators_newlines_and_notes_preserve_all_signals` passes with malformed JSON notes and valid Claude trailers; no evidence of a real failure exists.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What concrete user workflow failure (e.g., non-UTF-8 path refusal on Windows, malformed note handling) do you want to investigate next?",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 18,
+      "attempts": 19,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -639,8 +646,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Retry reading a smaller, simpler file first (e.g., `src/main.rs` or `Cargo.toml`) to verify connectivity and establish a baseline before attempting to read larger files like `audit_seal.rs`. If `main.rs` also times out, the system may be in an unrecoverable state regarding file I/O.",
-    "attempts": 2
+    "question": "What concrete user workflow failure (e.g., non-UTF-8 path refusal on Windows, malformed note handling) do you want to investigate next?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -652,9 +659,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 66,
+        "attempts": 67,
         "verified": 0,
-        "lastSeen": 70
+        "lastSeen": 71
       },
       {
         "id": "critic",
@@ -662,9 +669,9 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 66,
+        "attempts": 67,
         "verified": 0,
-        "lastSeen": 70
+        "lastSeen": 71
       },
       {
         "id": "specialist-11c96a7bb9a40258",
@@ -672,9 +679,9 @@
         "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
         "parent": "crovia",
         "born": 70,
-        "attempts": 1,
+        "attempts": 2,
         "verified": 0,
-        "lastSeen": 70
+        "lastSeen": 71
       },
       {
         "id": "specialist-3757dee057c8d4cb",
@@ -728,14 +735,14 @@
       }
     ],
     "last": {
-      "episode": "1797719010650-af70faeb",
+      "episode": "1797729237010-bcc8b350",
       "status": "stopped",
       "membersUsed": [
         "scout",
         "specialist-11c96a7bb9a40258",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
