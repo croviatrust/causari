@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/aider-ai/aider/",
  "badge": "https://causari.dev/r/aider-ai/aider/badge.svg",
  "report": {
-  "number": 14,
-  "id": "2026/14",
-  "date": "2026-12-14",
-  "url": "https://causari.dev/reports/survival/2026/14/"
+  "number": 15,
+  "id": "2026/15",
+  "date": "2026-12-21",
+  "url": "https://causari.dev/reports/survival/2026/15/"
  },
  "method": "v6",
  "tool": {
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 14,
+ "reports": 15,
  "reproduce": "re audit Aider-AI/aider --json",
- "bytes": "https://causari.dev/reports/survival/2026/14/repos/Aider-AI__aider.json",
+ "bytes": "https://causari.dev/reports/survival/2026/15/repos/Aider-AI__aider.json",
  "license": "CC-BY-4.0"
 }

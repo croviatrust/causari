@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/apache/spark/",
  "badge": "https://causari.dev/r/apache/spark/badge.svg",
  "report": {
-  "number": 14,
-  "id": "2026/14",
-  "date": "2026-12-14",
-  "url": "https://causari.dev/reports/survival/2026/14/"
+  "number": 15,
+  "id": "2026/15",
+  "date": "2026-12-21",
+  "url": "https://causari.dev/reports/survival/2026/15/"
  },
  "method": "v6",
  "tool": {
@@ -27,14 +27,14 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 50008,
-   "introduced": 15425626,
-   "surviving": 4429112,
-   "survival_rate": 0.28712688872399733,
+   "commits": 50124,
+   "introduced": 15487344,
+   "surviving": 4483050,
+   "survival_rate": 0.28946538541405165,
    "median_survival": 0.5333333333333333,
-   "capped_survival_rate": 0.5637298537912564,
-   "cap_lines": 545,
-   "largest_commit_share": 0.4862043200062027
+   "capped_survival_rate": 0.5654999378019457,
+   "cap_lines": 549,
+   "largest_commit_share": 0.4842667664642821
   },
   "by_age": [
    {
@@ -47,10 +47,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 536,
-     "introduced": 261889,
-     "surviving": 231368,
-     "survival_rate": 0.8834582590334072
+     "commits": 505,
+     "introduced": 260258,
+     "surviving": 233767,
+     "survival_rate": 0.8982125429381613
     }
    },
    {
@@ -63,10 +63,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 978,
-     "introduced": 306255,
-     "surviving": 239110,
-     "survival_rate": 0.7807545999248992
+     "commits": 1040,
+     "introduced": 352303,
+     "surviving": 277200,
+     "survival_rate": 0.7868227065906336
     }
    },
    {
@@ -79,10 +79,10 @@
      "survival_rate": 0.8940338379341051
     },
     "untagged": {
-     "commits": 1526,
-     "introduced": 386567,
-     "surviving": 304387,
-     "survival_rate": 0.7874107205219276
+     "commits": 1495,
+     "introduced": 380818,
+     "surviving": 299617,
+     "survival_rate": 0.7867721588790446
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.5625
     },
     "untagged": {
-     "commits": 2184,
-     "introduced": 465099,
-     "surviving": 335488,
-     "survival_rate": 0.7213259972607983
+     "commits": 2228,
+     "introduced": 480422,
+     "surviving": 348789,
+     "survival_rate": 0.7260054701907906
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 3389,
-     "introduced": 622427,
-     "surviving": 435462,
-     "survival_rate": 0.6996193931175865
+     "commits": 3416,
+     "introduced": 617878,
+     "surviving": 433899,
+     "survival_rate": 0.7022405717633579
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 41395,
-     "introduced": 13383389,
-     "surviving": 2883297,
-     "survival_rate": 0.21543848123969198
+     "commits": 41440,
+     "introduced": 13395665,
+     "surviving": 2889778,
+     "survival_rate": 0.2157248632300076
     }
    }
   ],
   "age_matched": {
    "tagged_rate": 0.8940338379341051,
-   "untagged_rate": 0.7874107205219276,
-   "gap": 0.10662311741217745,
+   "untagged_rate": 0.7867721588790446,
+   "gap": 0.10726167905506045,
    "buckets_used": 1,
    "tagged_lines_covered": 0.8143582306018854
   },
   "oldest_surviving": {
    "date": "2010-03-29",
-   "age_days": 6103,
+   "age_days": 6110,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -151,8 +151,8 @@
    "commits_before_share": 0.0
   }
  },
- "probable_commits": 37,
- "total_commits": 50064,
+ "probable_commits": 38,
+ "total_commits": 50181,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 12,
+ "reports": 13,
  "reproduce": "re audit apache/spark --json",
- "bytes": "https://causari.dev/reports/survival/2026/14/repos/apache__spark.json",
+ "bytes": "https://causari.dev/reports/survival/2026/15/repos/apache__spark.json",
  "license": "CC-BY-4.0"
 }

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/danny-avila/librechat/",
  "badge": "https://causari.dev/r/danny-avila/librechat/badge.svg",
  "report": {
-  "number": 14,
-  "id": "2026/14",
-  "date": "2026-12-14",
-  "url": "https://causari.dev/reports/survival/2026/14/"
+  "number": 15,
+  "id": "2026/15",
+  "date": "2026-12-21",
+  "url": "https://causari.dev/reports/survival/2026/15/"
  },
  "method": "v6",
  "tool": {
@@ -16,73 +16,73 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 97,
-  "introduced": 85791,
-  "surviving": 77592,
-  "survival_rate": 0.904430534671469,
-  "capped_survival_rate": 0.8772186588043026,
-  "median_survival": 0.8318356867779204,
-  "largest_commit_share": 0.24015339604387406
+  "commits": 103,
+  "introduced": 88335,
+  "surviving": 79761,
+  "survival_rate": 0.9029376804211241,
+  "capped_survival_rate": 0.8745325180964951,
+  "median_survival": 0.8354735152487961,
+  "largest_commit_share": 0.23323710873379747
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 8019,
-   "introduced": 3958384,
-   "surviving": 2862780,
-   "survival_rate": 0.7232193743709554,
-   "median_survival": 0.6781609195402298,
-   "capped_survival_rate": 0.7472175963005772,
-   "cap_lines": 1928,
-   "largest_commit_share": 0.040059276714942256
+   "commits": 8425,
+   "introduced": 4270667,
+   "surviving": 3121466,
+   "survival_rate": 0.7309083101070629,
+   "median_survival": 0.6946902654867256,
+   "capped_survival_rate": 0.7503502834705742,
+   "cap_lines": 1953,
+   "largest_commit_share": 0.03713003144473685
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 4,
-     "introduced": 1048,
-     "surviving": 906,
-     "survival_rate": 0.8645038167938931
+     "commits": 10,
+     "introduced": 3592,
+     "surviving": 3234,
+     "survival_rate": 0.9003340757238307
     },
     "untagged": {
-     "commits": 1363,
-     "introduced": 795794,
-     "surviving": 672248,
-     "survival_rate": 0.8447512798538315
+     "commits": 1641,
+     "introduced": 1011434,
+     "surviving": 868756,
+     "survival_rate": 0.8589349379198247
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 7,
-     "introduced": 537,
-     "surviving": 465,
-     "survival_rate": 0.8659217877094972
+     "commits": 5,
+     "introduced": 255,
+     "surviving": 215,
+     "survival_rate": 0.8431372549019608
     },
     "untagged": {
-     "commits": 1242,
-     "introduced": 1028525,
-     "surviving": 862780,
-     "survival_rate": 0.8388517537249945
+     "commits": 1312,
+     "introduced": 1088773,
+     "surviving": 906718,
+     "survival_rate": 0.8327888366078144
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 47,
-     "introduced": 70490,
-     "surviving": 64921,
-     "survival_rate": 0.9209958859412682
+     "commits": 49,
+     "introduced": 70772,
+     "surviving": 65018,
+     "survival_rate": 0.918696659695925
     },
     "untagged": {
-     "commits": 1032,
-     "introduced": 840546,
-     "surviving": 718810,
-     "survival_rate": 0.8551703297618453
+     "commits": 1053,
+     "introduced": 861905,
+     "surviving": 731558,
+     "survival_rate": 0.848768715809747
     }
    },
    {
@@ -91,14 +91,14 @@
     "tagged": {
      "commits": 26,
      "introduced": 11260,
-     "surviving": 10136,
-     "survival_rate": 0.900177619893428
+     "surviving": 10122,
+     "survival_rate": 0.8989342806394316
     },
     "untagged": {
-     "commits": 1043,
-     "introduced": 421423,
-     "surviving": 335658,
-     "survival_rate": 0.796487139999478
+     "commits": 1056,
+     "introduced": 433689,
+     "surviving": 343346,
+     "survival_rate": 0.791687130639698
     }
    },
    {
@@ -107,14 +107,14 @@
     "tagged": {
      "commits": 13,
      "introduced": 2456,
-     "surviving": 1164,
-     "survival_rate": 0.4739413680781759
+     "surviving": 1172,
+     "survival_rate": 0.4771986970684039
     },
     "untagged": {
-     "commits": 1173,
-     "introduced": 324422,
-     "surviving": 200866,
-     "survival_rate": 0.6191503658814753
+     "commits": 1184,
+     "introduced": 321862,
+     "surviving": 197269,
+     "survival_rate": 0.6128993170986323
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 2166,
-     "introduced": 547674,
-     "surviving": 72418,
-     "survival_rate": 0.13222829639530084
+     "commits": 2179,
+     "introduced": 553004,
+     "surviving": 73819,
+     "survival_rate": 0.1334872803813354
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.9049243005321973,
-   "untagged_rate": 0.8404292794881209,
-   "gap": 0.06449502104407645,
-   "buckets_used": 4,
-   "tagged_lines_covered": 0.987784266414892
+   "tagged_rate": 0.9029376804211241,
+   "untagged_rate": 0.8353018941464613,
+   "gap": 0.06763578627466282,
+   "buckets_used": 5,
+   "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2022-10-20",
-   "age_days": 1515,
+   "age_days": 1521,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 2,
- "total_commits": 8118,
+ "total_commits": 8530,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit danny-avila/LibreChat --json",
- "bytes": "https://causari.dev/reports/survival/2026/14/repos/danny-avila__LibreChat.json",
+ "bytes": "https://causari.dev/reports/survival/2026/15/repos/danny-avila__LibreChat.json",
  "license": "CC-BY-4.0"
 }

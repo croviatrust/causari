@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/berriai/litellm/",
  "badge": "https://causari.dev/r/berriai/litellm/badge.svg",
  "report": {
-  "number": 14,
-  "id": "2026/14",
-  "date": "2026-12-14",
-  "url": "https://causari.dev/reports/survival/2026/14/"
+  "number": 15,
+  "id": "2026/15",
+  "date": "2026-12-21",
+  "url": "https://causari.dev/reports/survival/2026/15/"
  },
  "method": "v6",
  "tool": {
@@ -16,105 +16,105 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 8211,
-  "introduced": 3438035,
-  "surviving": 2288426,
-  "survival_rate": 0.6656203325446076,
-  "capped_survival_rate": 0.7043606887007261,
-  "median_survival": 0.7040816326530612,
-  "largest_commit_share": 0.0227356615043186
+  "commits": 8579,
+  "introduced": 3541200,
+  "surviving": 2365204,
+  "survival_rate": 0.6679103128882865,
+  "capped_survival_rate": 0.7062024072602991,
+  "median_survival": 0.7115831842576028,
+  "largest_commit_share": 0.022073308483000112
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 41401,
-   "introduced": 8207897,
-   "surviving": 4289083,
-   "survival_rate": 0.5225556558519192,
+   "commits": 41574,
+   "introduced": 8257332,
+   "surviving": 4322622,
+   "survival_rate": 0.5234889429176397,
    "median_survival": 0.09302325581395349,
-   "capped_survival_rate": 0.5459747820287422,
-   "cap_lines": 689,
-   "largest_commit_share": 0.05119118819351656
+   "capped_survival_rate": 0.5470941863572448,
+   "cap_lines": 691,
+   "largest_commit_share": 0.05088471675839121
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 1502,
-     "introduced": 526946,
-     "surviving": 419092,
-     "survival_rate": 0.7953224808614165
+     "commits": 1507,
+     "introduced": 471597,
+     "surviving": 379584,
+     "survival_rate": 0.8048906163525213
     },
     "untagged": {
-     "commits": 1211,
-     "introduced": 816300,
-     "surviving": 702314,
-     "survival_rate": 0.860362611784883
+     "commits": 1056,
+     "introduced": 516980,
+     "surviving": 448356,
+     "survival_rate": 0.8672598553135518
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 3349,
-     "introduced": 1868331,
-     "surviving": 1320185,
-     "survival_rate": 0.7066119440291897
+     "commits": 2502,
+     "introduced": 1814118,
+     "surviving": 1337454,
+     "survival_rate": 0.7372475219362797
     },
     "untagged": {
-     "commits": 2491,
-     "introduced": 1492619,
-     "surviving": 1057996,
-     "survival_rate": 0.7088185263620522
+     "commits": 2034,
+     "introduced": 1643261,
+     "surviving": 1263606,
+     "survival_rate": 0.7689624472314501
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 1709,
-     "introduced": 484935,
-     "surviving": 251527,
-     "survival_rate": 0.5186818852011095
+     "commits": 2906,
+     "introduced": 674438,
+     "surviving": 339911,
+     "survival_rate": 0.5039914714176841
     },
     "untagged": {
-     "commits": 5636,
-     "introduced": 1487813,
-     "surviving": 863681,
-     "survival_rate": 0.5805037326599513
+     "commits": 6328,
+     "introduced": 1641896,
+     "surviving": 933099,
+     "survival_rate": 0.5683057879427199
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 1501,
-     "introduced": 512350,
-     "surviving": 275091,
-     "survival_rate": 0.5369200741680492
+     "commits": 1508,
+     "introduced": 534188,
+     "surviving": 284929,
+     "survival_rate": 0.5333871221367759
     },
     "untagged": {
-     "commits": 6718,
-     "introduced": 1795102,
-     "surviving": 637241,
-     "survival_rate": 0.354988741586829
+     "commits": 6478,
+     "introduced": 1790694,
+     "surviving": 631437,
+     "survival_rate": 0.35262138589842823
     }
    },
    {
     "from_days": 365,
     "to_days": 730,
     "tagged": {
-     "commits": 148,
-     "introduced": 44776,
-     "surviving": 22397,
-     "survival_rate": 0.5002010005360015
+     "commits": 154,
+     "introduced": 46162,
+     "surviving": 23192,
+     "survival_rate": 0.5024045751917161
     },
     "untagged": {
-     "commits": 9028,
-     "introduced": 1154772,
-     "surviving": 486006,
-     "survival_rate": 0.42086749592127276
+     "commits": 9294,
+     "introduced": 1186839,
+     "surviving": 504116,
+     "survival_rate": 0.42475516898248206
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": 0.19225251076040173
     },
     "untagged": {
-     "commits": 16317,
-     "introduced": 1461291,
-     "surviving": 541845,
-     "survival_rate": 0.37079883472901704
+     "commits": 16384,
+     "introduced": 1477662,
+     "surviving": 542008,
+     "survival_rate": 0.36680106817391256
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.6657163188490629,
-   "untagged_rate": 0.6574570453510746,
-   "gap": 0.008259273497988273,
+   "tagged_rate": 0.6680039531106173,
+   "untagged_rate": 0.6765271609266593,
+   "gap": -0.008523207816041989,
    "buckets_used": 5,
-   "tagged_lines_covered": 0.9997972679161207
+   "tagged_lines_covered": 0.9998031740652886
   },
   "oldest_surviving": {
    "date": "2023-07-27",
-   "age_days": 1236,
+   "age_days": 1243,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 49612,
+ "total_commits": 50153,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit BerriAI/litellm --json",
- "bytes": "https://causari.dev/reports/survival/2026/14/repos/BerriAI__litellm.json",
+ "bytes": "https://causari.dev/reports/survival/2026/15/repos/BerriAI__litellm.json",
  "license": "CC-BY-4.0"
 }
