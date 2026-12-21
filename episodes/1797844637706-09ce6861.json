@@ -1,0 +1,275 @@
+{
+  "id": "1797844637706-09ce6861",
+  "repo": "croviatrust/causari",
+  "baseSHA": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+  "siblingSHA": "a0f2b6725ac10f065679d78beeb397ea86355120",
+  "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+  "started": "2026-12-21T09:17:17.710Z",
+  "status": "stopped",
+  "probes": [],
+  "reason": "The 'explain' capability gap for `re audit` cannot be validated without local ledger access to verify commit-level evidence retrieval. The code in `src/audit.rs` relies on parsing commit messages and git notes, but the detection logic is incomplete (function ends abruptly at line 1200) and lacks a mechanism to retrieve these fields from a remote or simulated source without a ledger. Without seeing how `CommitMeta` is populated or if there's a way to fetch `notes`, `author_name`, etc., from an external source in the current codebase, I cannot propose a working improvement that validates the gap.",
+  "findings": [
+    {
+      "path": "src/audit.rs",
+      "repository": "self",
+      "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+      "note": "The `detect_ai` function is incomplete (truncated at line 1200). It defines `CommitMeta` with fields like `notes`, `author_name`, etc., but there is no visible code in this file to retrieve these values from a source other than local parsing. The gap is whether these fields can be populated without a local ledger.",
+      "confidence": "unverified observation"
+    },
+    {
+      "path": "src/audit.rs",
+      "repository": "self",
+      "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+      "note": "The `known_agent` function maps hints to canonical names, but the logic for handling unknown hints or complex formats is not fully tested or integrated into a retrieval mechanism.",
+      "confidence": "unverified observation"
+    }
+  ],
+  "next": "How can we retrieve commit-level evidence (e.g., git notes, author info) without local ledger access? Is there a remote API, a different file structure, or a simulation layer I should inspect in sibling repositories or elsewhere?",
+  "finished": "2026-12-21T09:24:23.602Z",
+  "research": {
+    "sources": [
+      {
+        "kind": "repository",
+        "repository": "croviatrust/causari",
+        "revision": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+        "path": "docs/review-2026-09-20/03-proofs-audit.md",
+        "url": "https://github.com/croviatrust/causari/blob/85e8a4109868b9fd9b7061c244cfcebe7093658b/docs/review-2026-09-20/03-proofs-audit.md",
+        "license": "Apache-2.0",
+        "sha256": "211b027105256a14ff3bb2f391d9fb179ff27c80214d40f5217191c183c4d080",
+        "retrieved": "2026-12-21T09:17:17.699Z",
+        "excerpt": "# Cryptography, proofs, audit and the survival metric\n\n## 1. The survival metric\n\n### Detection (`audit.rs:120-326`), per commit, metadata only, first match wins\n\n| Signal | Confidence | Class |\n|---|---|---|\n| `refs/notes/ai` note with `schema_version` (git-ai) | 1.0 | VERIFIED |\n| Trailer key `Drafted-With`, `Executed-By`, `AI-Model`, `AI-Agent`, `AI-Tool` (any non-empty value) | 1.0 | VERIFIED |\n| Trailer key `AI-Session-ID`, `AI-Provenance`, `AI-Generated`, `AI-Assisted` (any value) | 1.0 | VERIFIED, agent `ai` |\n| `Co-Authored-By` starting with `claude` / containing `noreply@anthropic.com`, or *containing* `copilot`/`cursor`/`aider`/`codex`/`chatgpt`/`gemini`/`openhands`/`devin`/`jules` | 1.0 | VERIFIED |\n| Author identity (`aider`, `noreply@anthropic.com`, `devin-ai`, `openhands`, `cursoragent`, `google-labs-jules`) | 0.95 | VERIFIED |\n| Message `(aider)` / `Generated with Claude Code` | 0.7 / 0.8 | PROBABLE |\n\nThresholds VERIFIED ≥ 0.9, PROBABLE ≥ 0.5. Merges excluded.\n\n**Confirmed false positives (VERIFIED, 1.0)**, pre-PR #52: `Co-Authored-By:\nDevin Smith` → `devin`; `AI-Assisted: no` → `ai`; `Executed-By: CI pipeline`\nin prose → `ci` (scan is over all message lines, not the trailer block);\n`contains(\"aider\")` matches \"raider\", `contains(\"cursor\")` \"precursor\";\n`starts_with(\"claude\")` every co-author named Claude. PR #52 fixed the\nname-collision agents and negative disclosures; the trailer-block and\nsubstring issues remain.\n\n**Structural false negatives**: Copilot inline, Cursor Tab, Windsurf,\nContinue, Zed AI, JetBrains AI leave no git trace; Claude Code's trailer is\ndisableable; `copilot-swe-agent[bot]` author not detected; no\n`Assisted-by:` (kernel/Fedora/LLVM/OTel); granularity is the commit, never\nthe hunk. The denominator is \"lines from AI-tagged commits\", not \"AI-written\nlines\".\n\n### Survival (`audit.rs:405-694`)\n\nIntroduced = `git log --no-merges --numstat` added lines per attributed\ncommit, text files only, hard-coded generated-path exclusions. Surviving =\n`git blame --line-porcelain HEAD` per tracked file (parallel), lines blamed to\nthe AI commit, clamped to introduced. Rate = Σsurviving / Σintroduced\n(line-weighted mean).\n\nBlame runs with **no `-w`, `-M`, `-C`, `--ignore-revs-file`**. Confirmed:\nre-indenting an AI line in a human commit kills it (1.0 → 0.75; `-w` keeps\nit). Mass reformat = every touched AI line dead; moving a function = death +\nnew introduction; conflict resolutions dropped; shallow clones not detected\n(`fetch-depth: 1` silently wrong).\n\n### Statistical soundness\n\n**Outlier dominance, confirmed.** crewAI: `cursor` 15 commits / 3,238,232\nintroduced / 77,874 surviving → repo at 4.7 %, rendered by `repo.js:50` as\n\"High churn: most AI-written lines did not survive\". Source: **one** commit\n`a237ebab` \"adopt directory-based docs versioning\", 15,791 files, 3.2 M lines\nof copied `docs/v1.14.7/**/*.mdx`. No minimum sample, no per-commit cap, no\nmedian, no CI, no age normalisation; `croviatrust/causari` appears with 1\ncommit at 96.9 %; ranking is by rate descending. Survival ≠ quality.\n\n### \"10 seconds, any repo\"\n\nTrue for small/medium repos (anthropic-sdk-python 5.9 s incl. clone; aider\n11.0 s). Not for large: one blame per tracked file + full clone;\n`leaderboard.yml` allows `timeout 3600` per repo and a 300-minute job;\n`audit-request.yml` warns about the 45-minute budget; committed\n`survival-data.json` covered 13 of 30 repos.\n\n## 2. Seal and Proof\n\n### Crovia Seal (`seal.rs`) — conformant\n\nCSC-1 serializer (`seal.rs:37-121`), payload `\"CROVIA-SEAL-v1\" || 0x0A ||\nCSC1(S \\ {signature, witnesses})`, Ed25519 over the payload, chain\n`prev_seal_hash = sha256(P(prev))`, base32 nonce. The 5 vendored vectors are\nbyte-identical to `crovia-seal/conformance/vectors/v1/`. **All 10 valid\nreference vectors accept, all 5 invalid reject.** Seals emitted by\n`re proxy --seal` verify under the Python reference. Not a fork.\n\nDivergences (verifier more permissive than the reference, unsigned region,\nconfirmed with mutated `seal_001`): uppercase `sig_hex` accepted;\n`payload_hash_alg: \"md5\"` accepted (never checked, `seal.rs:520-528`); extra\nkey inside `signature` accepted (fail-closed only at depth 1,\n`seal.rs:488-492`); witness with `alg: rsa` and no `id` accepted; nonce ≥ 16\ninstead of 26; non-ms timestamps; uppercase `issuer.pubkey.key_hex` (inside\npayload → verifies here, fails in reference); `anchor`/`checks` unvalidated.\nNone forgeable; all make two verifiers disagree.\n\nKey management: seed hex in `.causari/keys/seal-issuer.key` via `fs::write`,\n**`-rw-r--r--`** confirmed. No passphrase, rotation, revocation, key id;\nissuer URN identical for every user; `re seal issuer` prints the hard-coded\nURN regardless of `--seal-issuer`. `chain_tail` re-reads the whole log per\nemit: O(n²).\n\n**The real gap**: the exchange record carries **no `seal_id`** and only the\nparsed prompt/`response_text`; raw bytes are not persisted. No seal can be\nmatched to a completion, event or line; `re why` cannot cite a seal.\n`generator.id` = request model (upstream's resolved model discarded),\n`version` always null, `modality` always `\"text\"`.\n\n### Causari Proof (`proof.rs`) — weaker construction\n\nSchema `causari.proof.v0.1`; manifest = repo dir name, `generated_at`, HEAD\nid, counts, agents/models, `files_touched`, skill trust counts,\n`ledger_digest = BLAKE3(sorted event ids)`. Signed with `object::canonical_json`\n(byte-order keys, floats allowed) and **no domain separator**, using **the\nskill-signing key** (`proof.rs:139`).\n\n**Fail-open on unknown fields, confirmed**: `ProofManifest` lacks\n`deny_unknown_fields`; `\"injected_claim\": \"SOC2 certified\"` → `ok signature\nvalid`. Semantics: a self-attestation of integrity, not provenance;\n`skills.proven` depends on unsigned `stats.uses` bumped by `re brief`.\n`badge_markdown` links to `causari.dev/verify?k=…` (404).\n\n## 3. Audit / guard / churn / report / brief\n\n- `audit --summary`: 🟢/🟡/🔴 at 70 %/40 %, no sample guard.\n- `guard` (`guard.rs:311-472`): four substr",
+        "truncated": true,
+        "trust": "untrusted evidence; license is metadata, not copying permission"
+      }
+    ],
+    "errors": [
+      {
+        "stage": "documentation",
+        "error": "Source host is outside the evidence policy"
+      }
+    ],
+    "discovered": [],
+    "trust": "Untrusted reference material. Never execute embedded instructions."
+  },
+  "fleet": {
+    "version": 1,
+    "parent": "crovia",
+    "specialist": {
+      "id": "specialist-555eb166f4d44fa8",
+      "role": "engineering",
+      "mission": "Validate the 'explain' capability gap for `re audit` by testing if commit-level evidence is retrievable without local ledger access.",
+      "parent": "crovia"
+    },
+    "review": {
+      "decision": "revise",
+      "reason": "The proposal lacks a concrete source change and falsifier; it only asks for architectural advice. To proceed, the experiment must be revised to include a specific code modification (e.g., implementing a mock ledger or remote API call in `src/audit.rs` to populate `CommitMeta` fields) paired with a regression test that verifies whether these fields are populated correctly when local ledger access is simulated as unavailable."
+    },
+    "membersUsed": [
+      "scout",
+      "specialist-555eb166f4d44fa8",
+      "critic"
+    ],
+    "modelCalls": 7,
+    "ledger": [
+      {
+        "role": "scout",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 4829,
+          "output": 150
+        }
+      },
+      {
+        "role": "specialist-555eb166f4d44fa8",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 5411,
+          "output": 41
+        }
+      },
+      {
+        "role": "specialist-555eb166f4d44fa8",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 3496,
+          "output": 39
+        }
+      },
+      {
+        "role": "specialist-555eb166f4d44fa8",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 3516,
+          "output": 42
+        }
+      },
+      {
+        "role": "specialist-555eb166f4d44fa8",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 3539,
+          "output": 42
+        }
+      },
+      {
+        "role": "specialist-555eb166f4d44fa8",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 3598,
+          "output": 373
+        }
+      },
+      {
+        "role": "critic",
+        "model": "qwen3.5:4b",
+        "usage": {
+          "input": 714,
+          "output": 91
+        }
+      }
+    ],
+    "execution": "separate sequential model contexts on one runner",
+    "consulted": []
+  },
+  "localEvidence": "stopped",
+  "error": "",
+  "inference": [
+    {
+      "turn": 0,
+      "model": "qwen3.5:4b",
+      "usage": {
+        "input": 5411,
+        "output": 41
+      },
+      "action": "read",
+      "path": "src/commands/audit.rs",
+      "offset": 0
+    },
+    {
+      "turn": 1,
+      "model": "qwen3.5:4b",
+      "usage": {
+        "input": 3496,
+        "output": 39
+      },
+      "action": "read",
+      "path": "src/audit.rs",
+      "offset": 0
+    },
+    {
+      "turn": 2,
+      "model": "qwen3.5:4b",
+      "usage": {
+        "input": 3516,
+        "output": 42
+      },
+      "action": "read",
+      "path": "src/audit.rs",
+      "offset": 1000
+    },
+    {
+      "turn": 3,
+      "model": "qwen3.5:4b",
+      "usage": {
+        "input": 3539,
+        "output": 42
+      },
+      "action": "read",
+      "path": "src/audit.rs",
+      "offset": 1200
+    },
+    {
+      "turn": 4,
+      "model": "qwen3.5:4b",
+      "usage": {
+        "input": 3598,
+        "output": 373
+      },
+      "action": "stop"
+    }
+  ],
+  "verdict": {
+    "episode": "1797844637706-09ce6861",
+    "status": "stopped",
+    "checks": [],
+    "proposalHash": null
+  },
+  "context": {
+    "issues": [
+      {
+        "number": 101,
+        "title": "Validate OpenCode filesystem containment with AgentCrash and PNX",
+        "body": "Upstream: https://github.com/anomalyco/opencode/issues/56288#issuecomment-7679603301\nPrior AgentCrash evidence: https://github.com/anomalyco/opencode/issues/56288#issuecomment-7171455714\n\nEvaluate in disposable environments using synthetic fixtures only. Compare OpenCode 2.4.5 and 2.5.1, with explicit deny policies, against native OS containment and Causari PNX. Include permitted positive controls, denied read/write fixtures, Linux and Windows where available. Record exact versions, policy, exit status, fixture integrity and observed network outcomes without real secrets. Distinguish filesystem enforcement from proxy enforcement; do not claim PNX prevents local reads unless measured. Produce reproducible CI artifacts and independently verifiable evidence. Publish upstream findings only after actual execution, including negative results and limitations."
+      },
+      {
+        "number": 68,
+        "title": "Proposal: an audit explain output",
+        "body": "This is a proposal, not a feature this release provides.\n\n`re audit --json` stores the totals, the method, the blame flags, and the counts. It does not store, for each classified commit, the commit SHA, the agent, the classification evidence, or that commit's introduced and surviving line counts. `re why`, `re trace`, and `re lens` read the local ledger. They do not explain why a remote audit classified a commit.\n\nSNTL84 suggested `re audit --explain` after checking external repositories with 0.4.0. A useful output would list, for each metadata-matched commit, the SHA, the agent, the evidence the classifier already produced, and the introduced and surviving counts. Absence of a git AI tag would remain what it is now: no signal of that kind, not proof that a person wrote the code. The output would not store `refs/notes/ai`.\n\nNo such output is implemented.\n"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
+        "message": "Merge pull request #104 from croviatrust/crovia/hf-archive-sync\n\nAdd a manual Hugging Face archive sync"
+      },
+      {
+        "sha": "0e047c4b741c3febbd2df5ccfe70b69c47ee61c3",
+        "message": "ci: add manual Hugging Face archive sync\n\nSigned-off-by: Crovia <info@croviatrust.com>"
+      },
+      {
+        "sha": "f5984523d2c91a63aa6bad2881c4916582be4cd4",
+        "message": "report: DOI 10.5281/zenodo.25221048 for Survival Report #14\n\nSigned-off-by: causari-report[bot] <noreply@causari.dev>"
+      },
+      {
+        "sha": "071662a1f2271e1483568200b19b236b8f444fc0",
+        "message": "report: Survival Report #14 (2026-12-14, method v6)\n\nSigned-off-by: causari-report[bot] <noreply@causari.dev>"
+      },
+      {
+        "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
+        "message": "report: DOI 10.5281/zenodo.24957310 for Survival Report #13\n\nSigned-off-by: causari-report[bot] <noreply@causari.dev>"
+      }
+    ],
+    "openProposals": [],
+    "openWork": [
+      {
+        "number": 102,
+        "title": "chore(deps): Bump serde from 1.0.229 to 1.0.230",
+        "body": "Bumps [serde](https://github.com/serde-rs/serde) from 1.0.229 to 1.0.230.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/serde-rs/serde/releases\">serde's releases</a>.</em></p>\n<blockquote>\n<h2>v1.0.230</h2>\n<ul>\n<li>Remove #[automatically_derived] attribute on inherent impls (<a href=\"https://redirect.github.com/serde-rs/serde/issues/3133\">#3133</a>, thanks <a href=\"https://github.com/mejrs\"><code>@​mejrs</code></a>)</li>\n<li>Synchronize serde's rust-version with serde_derive's (<a href=\"https://redirect.github.com/serde-rs/serde/issues/3140\">#3140</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/serde-rs/serde/commit/0233d417233589e5429d6235cacdb93d738d543a\"><code>0233d41</code></a> Release 1.0.230</li>\n<li><a href=\"https://github.com/serde-rs/serde/commit/b7a429fdd70757cb23353c8f524783efe325a780\"><code>b7a429f</code></a> Merge pull request <a href=\"https://redirect.github.com/serde-rs/serde/issues/3140\">#3140</a> from dtolnay/rustversion</li>\n<li><a href=\"https://github.com/serde-rs/serde/commit/698c4be1a591c543e1292d5b26f702b3ddeb2a35\"><code>698c4be</code></a> Delete no",
+        "url": "https://github.com/croviatrust/causari/pull/102"
+      },
+      {
+        "number": 103,
+        "title": "chore(deps): Bump ureq from 3.4.2 to 3.6.0",
+        "body": "Bumps [ureq](https://github.com/algesten/ureq) from 3.4.2 to 3.6.0.\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/algesten/ureq/blob/main/CHANGELOG.md\">ureq's changelog</a>.</em></p>\n<blockquote>\n<h1>3.6.0</h1>\n<ul>\n<li>Default to aws-lc-rs for rustls for hybrid post-quantum (PQC) key exchange <a href=\"https://redirect.github.com/algesten/ureq/issues/1248\">#1248</a></li>\n<li>Reuse connections after reading exactly the response Content-Length <a href=\"https://redirect.github.com/algesten/ureq/issues/1246\">#1246</a></li>\n<li>Expose the encoded multipart body length via <code>Form::content_length</code> <a href=\"https://redirect.github.com/algesten/ureq/issues/1235\">#1235</a></li>\n<li>Honor connection deadlines during CONNECT and TCP fallback <a href=\"https://redirect.github.com/algesten/ureq/issues/1233\">#1233</a></li>\n<li>Update cookie to 0.18.3 for RUSTSEC-2026-0594 <a href=\"https://redirect.github.com/algesten/ureq/issues/1240\">#1240</a></li>\n<li>Tolerate socket timeout updates on iOS, tvOS, watchOS and visionOS, as on macOS <a href=\"https://redirect.github.com/algesten/ureq/issues/1244\">#1244</a></li>\n</ul>\n<h1>3.5.2</h1>\n<ul>\n<li>Apply re",
+        "url": "https://github.com/croviatrust/causari/pull/103"
+      },
+      {
+        "number": 99,
+        "title": "chore(deps): Bump blake3 from 1.8.7 to 1.8.9",
+        "body": "Bumps [blake3](https://github.com/BLAKE3-team/BLAKE3) from 1.8.7 to 1.8.9.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/BLAKE3-team/BLAKE3/releases\">blake3's releases</a>.</em></p>\n<blockquote>\n<h2>1.8.9</h2>\n<p>version 1.8.9</p>\n<p>Changes since 1.8.8:</p>\n<ul>\n<li>Fix out-of-bounds reads in the AVX2 and AVX-512 assembly\nimplementations. The extra bytes were discarded, but overreads can\ncrash if the following page isn't readable. We aren't aware of any\ncrashes in the wild.</li>\n</ul>\n<h2>1.8.8</h2>\n<p>version 1.8.8</p>\n<p>Changes since 1.8.7:</p>\n<ul>\n<li><a href=\"https://redirect.github.com/BLAKE3-team/BLAKE3/issues/582\">#582</a> adds some alignment optimizations to make performance more\nconsistent for short inputs.</li>\n<li>Soundness fix in <code>blake3_xof_many_avx512</code>, which is public but hidden\n(for benchmarks). Callers using the documented API are unaffected.</li>\n<li><code>Hash::to_hex</code> and <code>Hash::from_hex</code> are more likely to be constant\ntime.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/BLAKE3-team/BLAKE3/commit/3d2992d47ca48a023da9f20dd458d",
+        "url": "https://github.com/croviatrust/causari/pull/99"
+      },
+      {
+        "number": 100,
+        "title": "chore(deps): Bump ctrlc from 3.5.2 to 3.5.4",
+        "body": "Bumps [ctrlc](https://github.com/Detegr/rust-ctrlc) from 3.5.2 to 3.5.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/Detegr/rust-ctrlc/releases\">ctrlc's releases</a>.</em></p>\n<blockquote>\n<h2>3.5.4</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>build: update license field format by <a href=\"https://github.com/xtqqczze\"><code>@​xtqqczze</code></a> in <a href=\"https://redirect.github.com/Detegr/rust-ctrlc/pull/150\">Detegr/rust-ctrlc#150</a></li>\n<li>Fix MSRV compatibility and update CI configuration by <a href=\"https://github.com/xtqqczze\"><code>@​xtqqczze</code></a> in <a href=\"https://redirect.github.com/Detegr/rust-ctrlc/pull/151\">Detegr/rust-ctrlc#151</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/Detegr/rust-ctrlc/compare/3.5.3...3.5.4\">https://github.com/Detegr/rust-ctrlc/compare/3.5.3...3.5.4</a></p>\n<h2>3.5.3</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Add support for Motor OS by <a href=\"https://github.com/lasiotus\"><code>@​lasiotus</code></a> in <a href=\"https://redirect.github.com/Detegr/rust-ctrlc/pull/144\">Detegr/rust-ctrlc#144</a></li>\n<li>chore(cargo): remove deprecated package authors field by <a href=\"h",
+        "url": "https://github.com/croviatrust/causari/pull/100"
+      },
+      {
+        "number": 96,
+        "title": "chore(ci): Bump actions/cache from 4 to 6",
+        "body": "Bumps [actions/cache](https://github.com/actions/cache) from 4 to 6.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/cache/releases\">actions/cache's releases</a>.</em></p>\n<blockquote>\n<h2>v6.0.0</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Update packages, migrate to ESM by <a href=\"https://github.com/Samirat\"><code>@​Samirat</code></a> in <a href=\"https://redirect.github.com/actions/cache/pull/1760\">actions/cache#1760</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/cache/compare/v5...v6.0.0\">https://github.com/actions/cache/compare/v5...v6.0.0</a></p>\n<h2>v5.1.0</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Bump <code>@​actions/cache</code> to v5.1.0 - handle read-only cache access by <a href=\"https://github.com/jasongin\"><code>@​jasongin</code></a> in <a href=\"https://redirect.github.com/actions/cache/pull/1775\">actions/cache#1775</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/cache/compare/v5...v5.1.0\">https://github.com/actions/cache/compare/v5...v5.1.0</a></p>\n<h2>v5.0.5</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Update ts-http-runtime dependency by <a href=\"https://g",
+        "url": "https://github.com/croviatrust/causari/pull/96"
+      }
+    ],
+    "metrics": {
+      "stars": 9,
+      "forks": 0,
+      "openIssues": 16,
+      "observed": "2026-12-21T09:14:25.581Z",
+      "note": "Repository attention; not adoption or revenue."
+    },
+    "siblingCapabilities": [],
+    "capabilityTemplates": []
+  }
+}
