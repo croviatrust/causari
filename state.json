@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 77,
+  "generation": 78,
   "recent": [
-    {
-      "id": "1797039813290-2d840bec",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-12T01:43:33.296Z",
-      "finished": "2026-12-12T01:48:08.302Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The codebase structure (audit.rs, audit_seal.rs) does not expose per-commit evidence or line counts in the JSON output without requiring local ledger access. The `AuditArgs` struct and command logic do not currently parse `--explain` flags or construct explanations from commit metadata alone.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "The `AuditArgs` struct does not define an `explain` flag, and the `audit_repo` function does not generate per-commit evidence strings without ledger data.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact structure of `AuditArgs` in src/cli.rs and how does `audit_repo` currently construct its JSON output?",
-      "probes": []
-    },
     {
       "id": "1797095079570-0e12d466",
       "repo": "croviatrust/causari",
@@ -635,6 +613,28 @@
       ],
       "next": "How can we retrieve commit-level evidence (e.g., git notes, author info) without local ledger access? Is there a remote API, a different file structure, or a simulation layer I should inspect in sibling repositories or elsewhere?",
       "probes": []
+    },
+    {
+      "id": "1797880679373-1f8bff5a",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-21T19:17:59.380Z",
+      "finished": "2026-12-21T19:22:29.674Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No local usage of `TextDiffConfig` found in Causari's codebase; the `similar` crate is imported but its configuration struct is never instantiated, making it impossible to validate or apply `indent_heuristic` without external agent hooks.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/diff.rs",
+          "repository": "self",
+          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
+          "note": "Uses `TextDiff::from_lines(&a_text, &b_text)` with no config argument, ignoring the new `indent_heuristic` feature from similar 3.3.0.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "How to invoke Causari's diff command locally to observe its current output on a known ambiguous diff, so we can compare it against git's behavior and determine if an internal fix is needed?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -658,7 +658,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 18,
+      "attempts": 19,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -666,9 +666,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "How can we retrieve commit-level evidence (e.g., git notes, author info) without local ledger access? Is there a remote API, a different file structure, or a simulation layer I should inspect in sibling repositories or elsewhere?",
-    "attempts": 3
+    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+    "question": "How to invoke Causari's diff command locally to observe its current output on a known ambiguous diff, so we can compare it against git's behavior and determine if an internal fix is needed?",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -680,9 +680,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 73,
+        "attempts": 74,
         "verified": 0,
-        "lastSeen": 77
+        "lastSeen": 78
       },
       {
         "id": "critic",
@@ -690,9 +690,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 73,
+        "attempts": 74,
         "verified": 0,
-        "lastSeen": 77
+        "lastSeen": 78
+      },
+      {
+        "id": "specialist-23c7f57f99f15b4a",
+        "role": "engineering",
+        "mission": "Validate that the `TextDiffConfig::indent_heuristic` (from similar 3.3.0) correctly aligns ambiguous line insertions/deletions in Causari's audit output, matching git's behavior without requiring external agent hooks.",
+        "parent": "crovia",
+        "born": 78,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 78
       },
       {
         "id": "specialist-555eb166f4d44fa8",
@@ -743,24 +753,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 73
-      },
-      {
-        "id": "specialist-73d4a2cf616c1d9e",
-        "role": "engineering",
-        "mission": "Validate that the `re audit --explain` proposal (Issue #68) can be implemented by extending `src/audit.rs` to output per-commit evidence without breaking the existing group-0 dependency on git-only data.",
-        "parent": "crovia",
-        "born": 72,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 72
       }
     ],
     "last": {
-      "episode": "1797844637706-09ce6861",
+      "episode": "1797880679373-1f8bff5a",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-555eb166f4d44fa8",
+        "specialist-23c7f57f99f15b4a",
         "critic"
       ],
       "modelCalls": 7,
