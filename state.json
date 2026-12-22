@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 81,
+  "generation": 82,
   "recent": [
-    {
-      "id": "1797245717446-f8e84df4",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-14T10:55:17.451Z",
-      "finished": "2026-12-14T11:01:43.989Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The audit engine correctly handles commits with missing machine-readable authorship signals by classifying them as UNKNOWN and excluding them from headline survival figures, per method v3 baseline rules.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "Test `commit_messages_with_unit_separators_newlines_and_notes_preserve_all_signals` confirms that commits with malformed or missing authorship notes are parsed correctly, and the audit engine does not falsely attribute them to known agents.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "The current implementation appears correct. No further changes are needed for this specific validation unless new evidence emerges indicating a regression in handling unknown authorship signals.",
-      "probes": []
-    },
     {
       "id": "1797324850027-a538bc3b",
       "repo": "croviatrust/causari",
@@ -628,12 +606,26 @@
       ],
       "next": "Please specify the exact path to the file containing `SurvivalReport` aggregation logic, or provide a search query for 'VERIFIED_RATE' so I can locate and investigate the bug directly.",
       "probes": []
+    },
+    {
+      "id": "1797977704123-363e40b7",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-22T22:15:04.134Z",
+      "finished": "2026-12-22T22:20:09.480Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred during inference; cannot proceed without fresh context or explicit instruction.",
+      "error": "",
+      "findings": [],
+      "next": "Read src/commands/pnx.rs and docs/pnx.md to understand current containment logic before proposing a fix for OpenCode filesystem containment issues.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 21,
+      "attempts": 22,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -660,8 +652,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Please specify the exact path to the file containing `SurvivalReport` aggregation logic, or provide a search query for 'VERIFIED_RATE' so I can locate and investigate the bug directly.",
-    "attempts": 2
+    "question": "Read src/commands/pnx.rs and docs/pnx.md to understand current containment logic before proposing a fix for OpenCode filesystem containment issues.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -673,9 +665,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 77,
+        "attempts": 78,
         "verified": 0,
-        "lastSeen": 81
+        "lastSeen": 82
       },
       {
         "id": "critic",
@@ -683,9 +675,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 77,
+        "attempts": 78,
         "verified": 0,
-        "lastSeen": 81
+        "lastSeen": 82
+      },
+      {
+        "id": "specialist-11c96a7bb9a40258",
+        "role": "engineering",
+        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+        "parent": "crovia",
+        "born": 82,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 82
       },
       {
         "id": "specialist-f5f0bbf7ea0d5b11",
@@ -736,27 +738,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 77
-      },
-      {
-        "id": "specialist-fa729f1e993bc826",
-        "role": "engineering",
-        "mission": "Validate that `re audit --json` operates entirely on local git metadata without requiring external ledger state, by isolating a repository and running the command while blocking all network access.",
-        "parent": "crovia",
-        "born": 76,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 76
       }
     ],
     "last": {
-      "episode": "1797958912005-d3e371ac",
+      "episode": "1797977704123-363e40b7",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-f5f0bbf7ea0d5b11",
+        "specialist-11c96a7bb9a40258",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
