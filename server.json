@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.croviatrust/causari",
-  "title": "Causari",
-  "description": "Records the prompt, model and files an agent declared for a line. It does not prove who typed it.",
+  "title": "Causari by Crovia Trust - AI code provenance",
+  "description": "Audit AI-tagged code survival in Git and record, recall, and explain agent-declared changes.",
   "websiteUrl": "https://causari.dev",
   "repository": {
     "url": "https://github.com/croviatrust/causari",
@@ -26,5 +26,46 @@
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "com.croviatrust": {
+        "publisher": "Crovia Trust",
+        "topics": [
+          "developer tools",
+          "AI code provenance",
+          "agent-declared events",
+          "code survival measurement"
+        ],
+        "docs": {
+          "human": "https://causari.dev/facts",
+          "machine": "https://causari.dev/llms.txt",
+          "method": "https://causari.dev/method"
+        },
+        "mcp": {
+          "transport": "stdio",
+          "tools": [
+            "causari_record",
+            "causari_recall",
+            "causari_why",
+            "causari_audit"
+          ],
+          "scope": "Local Git metadata audit and experimental ledger interface; records, recalls and explains runtime declarations."
+        },
+        "cli": {
+          "binary": "causari",
+          "alias": "re",
+          "survival_report": "https://causari.dev/reports/survival",
+          "verification": "https://causari.dev/verify",
+          "method_version": "v6"
+        },
+        "limitations": "Git metadata matches and runtime declarations are not proof of authorship. Survival is a measurement, not a quality or productivity grade.",
+        "related_product": {
+          "name": "Crovia Trust - TACET",
+          "website": "https://croviatrust.com",
+          "mcp_name": "com.croviatrust/crovia"
+        }
+      }
+    }
+  }
 }
