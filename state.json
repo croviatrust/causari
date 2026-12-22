@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 78,
+  "generation": 79,
   "recent": [
-    {
-      "id": "1797095079570-0e12d466",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-12T17:04:39.575Z",
-      "finished": "2026-12-12T17:08:49.366Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `re audit --explain` feature cannot be implemented by extracting commit-level evidence from the local ledger alone because the current implementation relies on external state (remote hooks) to classify commits, which contradicts the requirement for self-contained verification.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "The `audit.rs` file contains test code for `AgeMatched` and `SurvivalStat` but no logic for extracting commit-level evidence (SHA, agent, confidence) from the local ledger to explain classifications. The implementation appears to depend on remote hooks or external state not present in the local repository.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "How can we verify if the current audit classification logic relies on remote hooks instead of local git history?",
-      "probes": []
-    },
     {
       "id": "1797145185203-c795f491",
       "repo": "croviatrust/causari",
@@ -635,6 +613,19 @@
       ],
       "next": "How to invoke Causari's diff command locally to observe its current output on a known ambiguous diff, so we can compare it against git's behavior and determine if an internal fix is needed?",
       "probes": []
+    },
+    {
+      "id": "1797903685040-6f55bb9f",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-22T01:41:25.048Z",
+      "finished": "2026-12-22T01:46:29.343Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Turn budget exhausted without a valid experiment.",
+      "error": "",
+      "findings": [],
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -658,18 +649,14 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 19,
+      "attempts": 20,
       "verified": 0,
       "merged": 0,
       "rejected": 0
     }
   },
   "hypotheses": [],
-  "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "How to invoke Causari's diff command locally to observe its current output on a known ambiguous diff, so we can compare it against git's behavior and determine if an internal fix is needed?",
-    "attempts": 1
-  },
+  "pendingResearch": null,
   "fleet": {
     "version": 1,
     "parent": "crovia",
@@ -680,9 +667,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 74,
+        "attempts": 75,
         "verified": 0,
-        "lastSeen": 78
+        "lastSeen": 79
       },
       {
         "id": "critic",
@@ -690,9 +677,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 74,
+        "attempts": 75,
         "verified": 0,
-        "lastSeen": 78
+        "lastSeen": 79
+      },
+      {
+        "id": "specialist-1e566f58d7f4b2cf",
+        "role": "engineering",
+        "mission": "Validate that the `similar` crate's new `indent_heuristic` and `anchored` diff algorithms produce byte-for-byte identical output to `git diff` on ambiguous source files, specifically testing the `--indent-heuristic` flag behavior against Causari's internal `TextDiffConfig` implementation.",
+        "parent": "crovia",
+        "born": 79,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 79
       },
       {
         "id": "specialist-23c7f57f99f15b4a",
@@ -743,27 +740,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 74
-      },
-      {
-        "id": "specialist-c9703f62a0d5c760",
-        "role": "engineering",
-        "mission": "Implement `re audit --explain` to expose per-commit evidence (SHA, agent, confidence, lines introduced/surviving) in JSON, removing the current gap where only aggregate totals are visible.",
-        "parent": "crovia",
-        "born": 73,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 73
       }
     ],
     "last": {
-      "episode": "1797880679373-1f8bff5a",
+      "episode": "1797903685040-6f55bb9f",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-23c7f57f99f15b4a",
+        "specialist-1e566f58d7f4b2cf",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
