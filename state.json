@@ -1,35 +1,7 @@
 {
   "version": 1,
-  "generation": 80,
+  "generation": 81,
   "recent": [
-    {
-      "id": "1797202825558-ccec593b",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-13T23:00:25.563Z",
-      "finished": "2026-12-13T23:06:49.936Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `Detection` struct's `evidence` field contains raw commit-level data (paths, hashes, types) but lacks the semantic context required to explain *why* a classification was made (e.g., distinguishing between 'introduced' and 'surviving' based on specific file state changes). Without remote agent hooks or additional metadata extraction from the ledger, `re audit --explain` cannot currently provide a human-readable explanation for these classifications.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "The `Detection` struct holds `paths`, `hashes`, and `types` but no field describing the change type (e.g., 'added', 'modified', 'deleted') or the specific reason for classification.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "658078c17a21fe45584d6be4b2a462fa1b4452b2",
-          "note": "The code logic determines 'introduced' vs 'surviving' by comparing file states, but this reasoning is not exposed in the `Detection` struct's evidence.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "probes": []
-    },
     {
       "id": "1797245717446-f8e84df4",
       "repo": "croviatrust/causari",
@@ -634,12 +606,34 @@
       ],
       "next": "Read src/commands/audit.rs from offset 0 again, or search for 'confidence' and 'survival' in the codebase to locate the aggregation logic before proposing an edit.",
       "probes": []
+    },
+    {
+      "id": "1797958912005-d3e371ac",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-22T17:01:52.012Z",
+      "finished": "2026-12-22T17:11:21.015Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No code changes were made in the last two turns (turns 1-2) because no regression bug was found in `SurvivalReport` aggregation logic within the inspected files (`src/audit.rs`). The 'blood type 0' design rule violation described in the prompt does not appear to exist in the current codebase, or it is located in a different module not yet examined.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
+          "note": "The file contains agent detection logic and path filtering (`is_generated_path`), but no `SurvivalReport` aggregation function or logic for calculating `VERIFIED_RATE` was found in the inspected section (offset 12500). The code correctly separates 'Verified' (confidence >= threshold) from 'Probable' (confidence < threshold) via `classify`, but the specific regression where probable commits are incorrectly included in the denominator is not visible here.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Please specify the exact path to the file containing `SurvivalReport` aggregation logic, or provide a search query for 'VERIFIED_RATE' so I can locate and investigate the bug directly.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 20,
+      "attempts": 21,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -666,8 +660,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Read src/commands/audit.rs from offset 0 again, or search for 'confidence' and 'survival' in the codebase to locate the aggregation logic before proposing an edit.",
-    "attempts": 1
+    "question": "Please specify the exact path to the file containing `SurvivalReport` aggregation logic, or provide a search query for 'VERIFIED_RATE' so I can locate and investigate the bug directly.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -679,9 +673,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 76,
+        "attempts": 77,
         "verified": 0,
-        "lastSeen": 80
+        "lastSeen": 81
       },
       {
         "id": "critic",
@@ -689,9 +683,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 76,
+        "attempts": 77,
         "verified": 0,
-        "lastSeen": 80
+        "lastSeen": 81
+      },
+      {
+        "id": "specialist-f5f0bbf7ea0d5b11",
+        "role": "engineering",
+        "mission": "Fix the regression in `SurvivalReport` aggregation where commits with `confidence < 0.9` (probable) are incorrectly included in the `VERIFIED_RATE` denominator, violating the 'blood type 0' design rule that only machine-readable metadata should count as verified.",
+        "parent": "crovia",
+        "born": 81,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 81
       },
       {
         "id": "specialist-516945cffc06ce5d",
@@ -742,24 +746,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 76
-      },
-      {
-        "id": "specialist-78f965f85d0514e7",
-        "role": "engineering",
-        "mission": "Validate the 'explain' gap hypothesis: determine if `re audit --json` output can be deterministically reconstructed from a local git clone without the ledger, proving that the 'explain' feature requires external state.",
-        "parent": "crovia",
-        "born": 75,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 75
       }
     ],
     "last": {
-      "episode": "1797930914688-24984259",
+      "episode": "1797958912005-d3e371ac",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-516945cffc06ce5d",
+        "specialist-f5f0bbf7ea0d5b11",
         "critic"
       ],
       "modelCalls": 7,
