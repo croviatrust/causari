@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 83,
+  "generation": 84,
   "recent": [
-    {
-      "id": "1797395350317-b11adade",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-16T04:29:10.321Z",
-      "finished": "2026-12-16T04:35:28.204Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "No git blame porcelain regex found in src/audit.rs; the file contains only synthetic test infrastructure for audit_repo, which does not implement the actual parsing logic.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The code at offset 135200 consists entirely of #[test] functions that invoke `audit_repo` and assert on its output. There is no implementation of `git blame` porcelain parsing, regex handling for multi-line hunks, or line-counting logic for AI-detection confidence within this file.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Where is the actual git blame porcelain parser implemented? Is it in src/auditor.rs, a separate module, or perhaps in the 'sibling' repository (AgentCrash/Causari)?",
-      "probes": []
-    },
     {
       "id": "1797437415961-dac4a912",
       "repo": "croviatrust/causari",
@@ -620,6 +598,28 @@
       ],
       "next": "Please provide the specific offset range containing the `SurvivalReport` struct definition and its `aggregate` or similar method, or search for 'headline' and 'baseline' within src/audit.rs to locate the relevant code.",
       "probes": []
+    },
+    {
+      "id": "1798021809456-d141f5dc",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-23T10:30:09.464Z",
+      "finished": "2026-12-23T10:36:02.732Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "JSON syntax error in previous turn output; cannot proceed with invalid format.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
+          "note": "File exists and is accessible. Previous attempt to generate a proposal failed due to malformed JSON output (unterminated string).",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Please provide the corrected JSON response or allow me to read src/audit.rs directly to proceed with the validation of SurvivalReport.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -631,7 +631,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 20,
+      "attempts": 21,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -652,8 +652,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Please provide the specific offset range containing the `SurvivalReport` struct definition and its `aggregate` or similar method, or search for 'headline' and 'baseline' within src/audit.rs to locate the relevant code.",
-    "attempts": 1
+    "question": "Please provide the corrected JSON response or allow me to read src/audit.rs directly to proceed with the validation of SurvivalReport.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -665,9 +665,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 79,
+        "attempts": 80,
         "verified": 0,
-        "lastSeen": 83
+        "lastSeen": 84
       },
       {
         "id": "critic",
@@ -675,9 +675,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 79,
+        "attempts": 80,
         "verified": 0,
-        "lastSeen": 83
+        "lastSeen": 84
+      },
+      {
+        "id": "specialist-f0758692c496bcc3",
+        "role": "engineering",
+        "mission": "Validate that the `SurvivalReport` struct in `src/audit.rs` correctly aggregates line-count metrics from `git numstat` and `git blame` to compute a measurable 'survival rate' for AI-authored code, ensuring the calculation logic matches the documented pipeline steps.",
+        "parent": "crovia",
+        "born": 84,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 84
       },
       {
         "id": "specialist-5afe785ef8886510",
@@ -728,27 +738,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 79
-      },
-      {
-        "id": "specialist-23c7f57f99f15b4a",
-        "role": "engineering",
-        "mission": "Validate that the `TextDiffConfig::indent_heuristic` (from similar 3.3.0) correctly aligns ambiguous line insertions/deletions in Causari's audit output, matching git's behavior without requiring external agent hooks.",
-        "parent": "crovia",
-        "born": 78,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 78
       }
     ],
     "last": {
-      "episode": "1797993555843-ca4225c3",
+      "episode": "1798021809456-d141f5dc",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-5afe785ef8886510",
+        "specialist-f0758692c496bcc3",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
