@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 85,
+  "generation": 86,
   "recent": [
-    {
-      "id": "1797462662142-ee5b1ec0",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-16T23:11:02.149Z",
-      "finished": "2026-12-16T23:16:14.335Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Missing `SurvivalReport` data structure definition and CLI argument parsing logic to implement `--explain`. Cannot invent files or code without reading the source.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The file imports `SurvivalReport` but the actual definition is not visible in the current context; it must be defined elsewhere (likely in `src/audit_seal.rs` or a separate module) to understand its fields for serialization.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read `src/audit_seal.rs` to find the `SurvivalReport` struct definition and read `src/cli.rs` to inspect current argument parsing before proposing edits.",
-      "probes": []
-    },
     {
       "id": "1797477819766-2fb6d805",
       "repo": "croviatrust/causari",
@@ -620,6 +598,20 @@
       ],
       "next": "Read src/audit.rs to locate the SurvivalReport generation code and verify how it classifies commits by confidence score.",
       "probes": []
+    },
+    {
+      "id": "1798067953908-12fb1774",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-23T23:19:13.921Z",
+      "finished": "2026-12-23T23:24:06.992Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred during file inspection; cannot proceed without reading actual code. The instruction 'Correct the action or stop honestly' requires acknowledging the failure and halting further speculative actions.",
+      "error": "",
+      "findings": [],
+      "next": "Retry reading src/main.rs with a fresh session or request explicit file content before proposing edits.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -643,7 +635,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 20,
+      "attempts": 21,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -651,9 +643,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Read src/audit.rs to locate the SurvivalReport generation code and verify how it classifies commits by confidence score.",
-    "attempts": 3
+    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+    "question": "Retry reading src/main.rs with a fresh session or request explicit file content before proposing edits.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -665,9 +657,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 81,
+        "attempts": 82,
         "verified": 0,
-        "lastSeen": 85
+        "lastSeen": 86
       },
       {
         "id": "critic",
@@ -675,9 +667,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 81,
+        "attempts": 82,
         "verified": 0,
-        "lastSeen": 85
+        "lastSeen": 86
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 86,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 86
       },
       {
         "id": "specialist-6422179a46756a58",
@@ -728,27 +730,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 81
-      },
-      {
-        "id": "specialist-516945cffc06ce5d",
-        "role": "engineering",
-        "mission": "Repair the `audit` command's failure to correctly handle commits with missing machine-readable authorship signals (confidence < 0.9) when aggregating survival statistics, ensuring they are excluded from headline figures but included in the baseline calculation.",
-        "parent": "crovia",
-        "born": 80,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 80
       }
     ],
     "last": {
-      "episode": "1798048874746-d7726968",
+      "episode": "1798067953908-12fb1774",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-6422179a46756a58",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
