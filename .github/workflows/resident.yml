@@ -34,7 +34,7 @@ jobs:
           repository: ${{ github.repository == 'croviatrust/agentcrash' && 'croviatrust/causari' || 'croviatrust/agentcrash' }}
           persist-credentials: false
           path: sibling
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Observe code, previous experiments and review outcomes
@@ -94,7 +94,7 @@ jobs:
         with:
           persist-credentials: false
           path: controller
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: actions/download-artifact@v4
@@ -132,7 +132,7 @@ jobs:
         with:
           persist-credentials: false
           path: controller
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: actions/download-artifact@v4
