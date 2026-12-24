@@ -1,0 +1,27 @@
+name: survival-dataset-weekly-preview
+on:
+  schedule:
+    - cron: '45 5 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: survival-dataset-weekly-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.repository == 'croviatrust/causari' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/survival_dataset_weekly_preview.py
+            /tests/test_survival_dataset_weekly_preview.py
+          sparse-checkout-cone-mode: false
+      - name: Test preview safeguards
+        run: python3 -m unittest discover -s tests -p test_survival_dataset_weekly_preview.py -v
+      - name: Compare public source with pinned Hugging Face manifest
+        run: python3 scripts/survival_dataset_weekly_preview.py
