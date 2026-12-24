@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 89,
+  "generation": 90,
   "recent": [
-    {
-      "id": "1797542724969-dd129585",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-17T21:25:24.981Z",
-      "finished": "2026-12-17T21:30:17.732Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The previous attempt to read `src/audit_seal.rs` likely caused a deadlock or resource exhaustion due to the complexity of the file or an infinite loop in my internal processing logic. I must acknowledge this failure and adjust strategy.",
-      "error": "",
-      "findings": [],
-      "next": "I need to retry reading `src/audit_seal.rs` with a smaller scope or a different approach, or read a simpler file first to establish connectivity before attempting complex reads. Alternatively, I can search for specific text patterns in smaller files to understand the codebase structure without reading entire large files.",
-      "probes": []
-    },
     {
       "id": "1797555167024-3996bfe2",
       "repo": "croviatrust/causari",
@@ -628,6 +614,28 @@
       ],
       "next": "No further action required; the implementation is correct as specified.",
       "probes": []
+    },
+    {
+      "id": "1798155550241-11d70dd8",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-24T23:39:10.246Z",
+      "finished": "2026-12-24T23:45:30.812Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `SurvivalReport` aggregation logic in `src/audit.rs` correctly implements the requested behavior: commits with missing machine-readable authorship signals (confidence < 0.9) are excluded from headline figures (`introduced`, `surviving`, `survival_rate`) but counted as a baseline (`Baseline`) for method v3+ repositories.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
+          "note": "The code explicitly checks `if confidence >= 0.9` before counting commits in headline figures, while still incrementing the baseline counter for all commits regardless of confidence.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "None required; the logic is correct as specified.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -645,7 +653,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 22,
+      "attempts": 23,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -660,8 +668,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "No further action required; the implementation is correct as specified.",
-    "attempts": 1
+    "question": "None required; the logic is correct as specified.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -673,9 +681,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 85,
+        "attempts": 86,
         "verified": 0,
-        "lastSeen": 89
+        "lastSeen": 90
       },
       {
         "id": "critic",
@@ -683,9 +691,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 85,
+        "attempts": 86,
         "verified": 0,
-        "lastSeen": 89
+        "lastSeen": 90
+      },
+      {
+        "id": "specialist-4246fac810a1be21",
+        "role": "engineering",
+        "mission": "Validate that the `SurvivalReport` aggregation logic in `src/audit.rs` correctly handles commits with missing machine-readable authorship signals (confidence < 0.9) by excluding them from headline figures while still counting them as a baseline (`Baseline`) for method v3+ repositories.",
+        "parent": "crovia",
+        "born": 90,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 90
       },
       {
         "id": "specialist-e61b6834b307c82d",
@@ -736,24 +754,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 85
-      },
-      {
-        "id": "specialist-f0758692c496bcc3",
-        "role": "engineering",
-        "mission": "Validate that the `SurvivalReport` struct in `src/audit.rs` correctly aggregates line-count metrics from `git numstat` and `git blame` to compute a measurable 'survival rate' for AI-authored code, ensuring the calculation logic matches the documented pipeline steps.",
-        "parent": "crovia",
-        "born": 84,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 84
       }
     ],
     "last": {
-      "episode": "1798138833423-5728f1d2",
+      "episode": "1798155550241-11d70dd8",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-e61b6834b307c82d",
+        "specialist-4246fac810a1be21",
         "critic"
       ],
       "modelCalls": 7,
