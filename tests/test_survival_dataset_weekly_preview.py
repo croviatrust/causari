@@ -20,6 +20,8 @@ class Tests(unittest.TestCase):
         self.mpath="manifest.json"
         self.rpath="raw/2026/15/report.json"
         self.files=[blob(self.mpath,enc(self.man)),blob(self.rpath,self.current),blob("raw/2026/14/report.json",b"x"),blob("raw/2026/15/repos/a.json",b"x")]
+        self.table_paths = ("data/reports.jsonl", "data/repositories.jsonl", "data/agents.jsonl")
+        self.files.extend(blob(path, b"{}\n") for path in self.table_paths)
         self.head_calls=0
         self.change=False
         self.source_change=False
@@ -44,6 +46,24 @@ class Tests(unittest.TestCase):
     def test_new(self):
         self.latest=enc({"id":"2026/16","repositories":[{"audit_file":"repos/a.json"}]}); self.dated["2026/16"]=self.latest
         self.assertEqual(p.run(self.fetch)["status"],"new_report_needs_review")
+    def test_derived_table_missing(self):
+        full_inventory = self.files[:]
+        for path in self.table_paths:
+            with self.subTest(path=path):
+                self.files = [item for item in full_inventory if item["rfilename"] != path]
+                with self.assertRaisesRegex(ValueError, "missing derived table: " + path):
+                    p.run(self.fetch)
+
+    def test_new_report_with_missing_derived_table(self):
+        self.latest = enc({"id":"2026/16","repositories":[{"audit_file":"repos/a.json"}]})
+        self.dated["2026/16"] = self.latest
+        full_inventory = self.files[:]
+        for path in self.table_paths:
+            with self.subTest(path=path):
+                self.files = [item for item in full_inventory if item["rfilename"] != path]
+                with self.assertRaisesRegex(ValueError, "missing derived table: " + path):
+                    p.run(self.fetch)
+
     def test_historic_missing(self): self.files.pop(2); self.assertRaises(ValueError,p.run,self.fetch)
     def test_audit_missing(self): self.files.pop(3); self.assertRaises(ValueError,p.run,self.fetch)
     def test_manifest_digest(self): self.man["latest"]="2026/14"; self.assertRaises(ValueError,p.run,self.fetch)

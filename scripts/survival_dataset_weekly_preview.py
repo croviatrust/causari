@@ -77,6 +77,8 @@ def run(fetch=get):
     require(manifest["rows"]["reports"] == len(reports), "report count mismatch")
     require(all(f"raw/{r}/report.json" in files for r in reports),
             "historic report missing")
+    for path in ("data/reports.jsonl", "data/repositories.jsonl", "data/agents.jsonl"):
+        require(path in files, f"missing derived table: {path}")
     old_path = f"raw/{old_id}/report.json"
     old = pinned(old_path)
     old_report = json.loads(old)
