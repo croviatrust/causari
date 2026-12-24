@@ -44,7 +44,7 @@ jobs:
         run: node controller/resident/github.mjs prepare "$GITHUB_REPOSITORY" "$RUNNER_TEMP/memory"
       - name: Restore the local brain
         if: steps.observe.outputs.active == 'true' && vars.RESIDENT_API_URL == ''
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/ollama
           key: crovia-brain-qwen3.5-4b-v1
