@@ -300,7 +300,7 @@ above. They are out of the proof and out of the front page until they are.
   with cost extrapolated from a static price table; `re churn --json`, and
   `--fail-below <percent>` when a team wants a floor of its own choosing.
 - `re mcp`: stdio MCP server with `causari_record`, `causari_recall`,
-  `causari_why`; `re mcp --install` prints the client config.
+  `causari_why` and `causari_audit`; `re mcp --install` prints the client config.
 
 ## Install
 
@@ -359,11 +359,20 @@ Publishing (`.github/workflows/publish-crate.yml`): no long-lived token exists.
 
 ### As an MCP server
 
-`re mcp` speaks MCP over stdio and exposes `causari_record`, `causari_recall`
-and `causari_why`; `re mcp --install` prints the configuration block for
-Claude Desktop, Cursor, Windsurf and Cline. The server is listed in the
+Start the local stdio server with `re mcp` (or `causari mcp`).
+`re mcp --install` prints the configuration block for Claude Desktop, Cursor,
+Windsurf and Cline. The server is listed in the
 [MCP Registry](https://registry.modelcontextprotocol.io) from
-[`server.json`](server.json):
+[`server.json`](server.json).
+
+| Tool | Purpose |
+| --- | --- |
+| `causari_record` | Record an agent-declared action in the local ledger. |
+| `causari_recall` | Recall similar recorded work. |
+| `causari_why` | Explain recorded provenance of a line. |
+| `causari_audit` | Measure AI-tagged code survival from local Git metadata and return the evidence receipt JSON; no ledger required. |
+
+The audit counts metadata matches, not established authorship or code quality.
 
 - MCP Registry name: mcp-name: io.github.croviatrust/causari
 - One-click for Cursor: [Add causari to Cursor](https://cursor.com/en/install-mcp?name=causari&config=eyJjb21tYW5kIjoicmUiLCJhcmdzIjpbIm1jcCJdfQ%3D%3D)
