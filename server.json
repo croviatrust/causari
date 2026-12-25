@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.croviatrust/causari",
   "title": "Causari by Crovia Trust - AI code provenance",
-  "description": "Audit AI-tagged code survival in Git and record, recall, and explain agent-declared changes.",
+  "description": "Audit AI-tagged Git survival; record, recall, explain declared changes; does not prove authorship.",
   "websiteUrl": "https://causari.dev",
   "repository": {
     "url": "https://github.com/croviatrust/causari",
