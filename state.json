@@ -1,36 +1,7 @@
 {
   "version": 1,
-  "generation": 95,
+  "generation": 96,
   "recent": [
-    {
-      "id": "1797647042048-57f93276",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-19T02:24:02.055Z",
-      "finished": "2026-12-19T02:33:30.304Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Evidence confirms the core hypothesis: `git blame porcelain` fails to identify surviving lines when authorship signals are missing, specifically because the codebase lacks a mechanism to synthesize or validate these signals against synthetic fixtures. The current implementation relies entirely on explicit metadata (trailers, emails) which are absent in many 'surviving' lines.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The `detect_ai_involvement` function only returns a detection if explicit authorship signals (trailers, emails) are found. It does not attempt to infer agent involvement from code patterns or synthetic evidence when these signals are missing.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The `is_generated_path` function correctly excludes lockfiles and build outputs, but the audit logic does not account for lines that are 'surviving' (i.e., part of a surviving commit) but lack authorship metadata.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "How can we validate if 'Group-0' audit survival metrics are reproducible by comparing native git analysis against synthetic fixtures, specifically testing if `git blame porcelain` correctly identifies surviving lines when authorship signals are missing?",
-      "probes": []
-    },
     {
       "id": "1797667946610-45d07dea",
       "repo": "croviatrust/causari",
@@ -623,6 +594,28 @@
       "findings": [],
       "next": "Read src/commands/pnx.rs and src/pnx.rs first to understand the PNX implementation before proposing changes related to OpenCode filesystem containment.",
       "probes": []
+    },
+    {
+      "id": "1798297330105-28378090",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-26T15:02:10.110Z",
+      "finished": "2026-12-26T15:09:20.693Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Insufficient evidence to validate PNX containment mechanism without running a probe; previous attempts failed due to missing test fixtures and inability to execute disposable environments. The issue #101 requires empirical validation of filesystem isolation against upstream OpenCode repositories, which cannot be confirmed through code inspection alone.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/pnx.rs",
+          "repository": "self",
+          "sha": "bcea6106d80202b6d5c5905371dee8e50c4bfe04",
+          "note": "The command-line interface for PNX exists but lacks explicit integration with the core PNX logic in src/pnx.rs regarding upstream repository interaction containment.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Run a probe test against the unchanged baseline to observe actual behavior during an attempted interaction with an upstream repository, specifically checking if any containment violations occur. Without this empirical evidence, no concrete improvement can be proposed.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -634,7 +627,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 23,
+      "attempts": 24,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -655,8 +648,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Read src/commands/pnx.rs and src/pnx.rs first to understand the PNX implementation before proposing changes related to OpenCode filesystem containment.",
-    "attempts": 1
+    "question": "Run a probe test against the unchanged baseline to observe actual behavior during an attempted interaction with an upstream repository, specifically checking if any containment violations occur. Without this empirical evidence, no concrete improvement can be proposed.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -668,9 +661,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 91,
+        "attempts": 92,
         "verified": 0,
-        "lastSeen": 95
+        "lastSeen": 96
       },
       {
         "id": "critic",
@@ -678,9 +671,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 91,
+        "attempts": 92,
         "verified": 0,
-        "lastSeen": 95
+        "lastSeen": 96
+      },
+      {
+        "id": "specialist-eaf7229141d5a2a5",
+        "role": "engineering",
+        "mission": "Validate that the PNX (Provenance Network eXchange) containment mechanism in `src/pnx.rs` and `src/commands/pnx.rs` correctly enforces filesystem isolation when interacting with upstream OpenCode repositories, specifically addressing issue #101 regarding AgentCrash failures.",
+        "parent": "crovia",
+        "born": 96,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 96
       },
       {
         "id": "specialist-a94ab1b7e41b647d",
@@ -731,27 +734,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 91
-      },
-      {
-        "id": "specialist-4246fac810a1be21",
-        "role": "engineering",
-        "mission": "Validate that the `SurvivalReport` aggregation logic in `src/audit.rs` correctly handles commits with missing machine-readable authorship signals (confidence < 0.9) by excluding them from headline figures while still counting them as a baseline (`Baseline`) for method v3+ repositories.",
-        "parent": "crovia",
-        "born": 90,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 90
       }
     ],
     "last": {
-      "episode": "1798270242090-0e9f7f85",
+      "episode": "1798297330105-28378090",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-a94ab1b7e41b647d",
+        "specialist-eaf7229141d5a2a5",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 8,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
