@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 96,
+  "generation": 97,
   "recent": [
-    {
-      "id": "1797667946610-45d07dea",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-19T08:12:26.618Z",
-      "finished": "2026-12-19T08:18:48.893Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Insufficient evidence to validate reproducibility of Group-0 audit survival metrics without synthetic fixtures.",
-      "error": "",
-      "findings": [],
-      "next": "What is the exact structure of a synthetic fixture file that represents missing authorship signals, and how does it differ from native git output?",
-      "probes": []
-    },
     {
       "id": "1797690349880-c91f3644",
       "repo": "croviatrust/causari",
@@ -616,6 +602,28 @@
       ],
       "next": "Run a probe test against the unchanged baseline to observe actual behavior during an attempted interaction with an upstream repository, specifically checking if any containment violations occur. Without this empirical evidence, no concrete improvement can be proposed.",
       "probes": []
+    },
+    {
+      "id": "1798313515260-44dd32f2",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-26T19:31:55.264Z",
+      "finished": "2026-12-26T19:37:28.121Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Insufficient evidence to validate PNX containment against upstream repository access; synthetic fixture tests are required but no test source exists in the codebase.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/pnx_reach.rs",
+          "repository": "self",
+          "sha": "bcea6106d80202b6d5c5905371dee8e50c4bfe04",
+          "note": "File defines `PnxReach` struct and methods for checking reachability, but contains no logic enforcing filesystem isolation or reading upstream repo paths when a deny policy is active. The `pnx.rs` file mentions `tacet-pnx` exit codes but does not show the mechanism that prevents upstream read/write access.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Where in the codebase is the synthetic fixture for testing PNX containment defined, and what specific test case validates that an upstream repository path is blocked when a deny policy is configured?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -627,7 +635,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 24,
+      "attempts": 25,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -648,8 +656,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "Run a probe test against the unchanged baseline to observe actual behavior during an attempted interaction with an upstream repository, specifically checking if any containment violations occur. Without this empirical evidence, no concrete improvement can be proposed.",
-    "attempts": 2
+    "question": "Where in the codebase is the synthetic fixture for testing PNX containment defined, and what specific test case validates that an upstream repository path is blocked when a deny policy is configured?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -661,9 +669,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 92,
+        "attempts": 93,
         "verified": 0,
-        "lastSeen": 96
+        "lastSeen": 97
       },
       {
         "id": "critic",
@@ -671,9 +679,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 92,
+        "attempts": 93,
         "verified": 0,
-        "lastSeen": 96
+        "lastSeen": 97
+      },
+      {
+        "id": "specialist-5d4d9568a0340c9a",
+        "role": "engineering",
+        "mission": "Validate that the `pnx` (Proxy) containment mechanism strictly prevents upstream repository read/write access when configured with a deny policy, specifically testing against a synthetic fixture to confirm no filesystem violations occur.",
+        "parent": "crovia",
+        "born": 97,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 97
       },
       {
         "id": "specialist-eaf7229141d5a2a5",
@@ -724,27 +742,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 92
-      },
-      {
-        "id": "specialist-59f66d04f0ed9e5a",
-        "role": "engineering",
-        "mission": "Validate that the `audit_seal.rs` implementation correctly hashes the float values in `subject.output` by length and hash only, ensuring floats never appear as raw bytes in the signed payload.",
-        "parent": "crovia",
-        "born": 91,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 91
       }
     ],
     "last": {
-      "episode": "1798297330105-28378090",
+      "episode": "1798313515260-44dd32f2",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-eaf7229141d5a2a5",
+        "specialist-5d4d9568a0340c9a",
         "critic"
       ],
-      "modelCalls": 8,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
