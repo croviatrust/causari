@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 94,
+  "generation": 95,
   "recent": [
-    {
-      "id": "1797634610630-bb32b9c7",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-18T22:56:50.635Z",
-      "finished": "2026-12-18T22:58:56.431Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The path `src/cli/mod.rs` does not exist in this repository. The error indicates the file structure is different from expected, likely due to a mismatch between the controller's view and the actual repository layout. I cannot verify the presence of `--explain` without reading the correct CLI module.",
-      "error": "",
-      "findings": [],
-      "next": "Search for CLI argument parsing files or check if the CLI module is located elsewhere (e.g., src/commands/mod.rs or a different path).",
-      "probes": []
-    },
     {
       "id": "1797647042048-57f93276",
       "repo": "croviatrust/causari",
@@ -623,6 +609,20 @@
       ],
       "next": "Please provide the source file content containing the `detect_ai` function implementation in `src/audit.rs`, specifically looking for the logic that parses machine-readable authorship signals (e.g., git-ai notes) and assigns VERIFIED/UNKNOWN status. Without seeing the current implementation, I cannot propose a concrete edit to fix the handling of missing signals.",
       "probes": []
+    },
+    {
+      "id": "1798270242090-0e9f7f85",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2026-12-26T07:30:42.104Z",
+      "finished": "2026-12-26T07:35:30.597Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred while attempting to read files. I must correct my approach by reading fewer, more critical files first rather than assuming all are accessible immediately.",
+      "error": "",
+      "findings": [],
+      "next": "Read src/commands/pnx.rs and src/pnx.rs first to understand the PNX implementation before proposing changes related to OpenCode filesystem containment.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -634,7 +634,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 22,
+      "attempts": 23,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -654,9 +654,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Please provide the source file content containing the `detect_ai` function implementation in `src/audit.rs`, specifically looking for the logic that parses machine-readable authorship signals (e.g., git-ai notes) and assigns VERIFIED/UNKNOWN status. Without seeing the current implementation, I cannot propose a concrete edit to fix the handling of missing signals.",
-    "attempts": 3
+    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+    "question": "Read src/commands/pnx.rs and src/pnx.rs first to understand the PNX implementation before proposing changes related to OpenCode filesystem containment.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -668,9 +668,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 90,
+        "attempts": 91,
         "verified": 0,
-        "lastSeen": 94
+        "lastSeen": 95
       },
       {
         "id": "critic",
@@ -678,9 +678,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 90,
+        "attempts": 91,
         "verified": 0,
-        "lastSeen": 94
+        "lastSeen": 95
+      },
+      {
+        "id": "specialist-a94ab1b7e41b647d",
+        "role": "engineering",
+        "mission": "Remove a measurable obstacle to an agent adopting and using the product.",
+        "parent": "crovia",
+        "born": 95,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 95
       },
       {
         "id": "specialist-84cb10151367474c",
@@ -731,27 +741,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 90
-      },
-      {
-        "id": "specialist-e61b6834b307c82d",
-        "role": "engineering",
-        "mission": "Validate that the `audit_seal.rs` module correctly hashes the float values in audit output before committing them to the seal, ensuring floats are never exposed in the signed payload as per the spec.",
-        "parent": "crovia",
-        "born": 89,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 89
       }
     ],
     "last": {
-      "episode": "1798248263428-ee011286",
+      "episode": "1798270242090-0e9f7f85",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-84cb10151367474c",
+        "specialist-a94ab1b7e41b647d",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
