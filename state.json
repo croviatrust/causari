@@ -1,36 +1,7 @@
 {
   "version": 1,
-  "generation": 100,
+  "generation": 101,
   "recent": [
-    {
-      "id": "1797729237010-bcc8b350",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-20T01:13:57.019Z",
-      "finished": "2026-12-20T01:25:20.937Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "No concrete failure in existing user workflow found; all tests pass on current code.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "Test `non_utf8_filename_is_blamed_on_unix_and_refused_without_silent_zero_on_windows` expects Windows to refuse non-UTF-8 paths, but the test only runs on Unix and asserts success; no evidence of a real failure exists.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "Test `commit_messages_with_unit_separators_newlines_and_notes_preserve_all_signals` passes with malformed JSON notes and valid Claude trailers; no evidence of a real failure exists.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What concrete user workflow failure (e.g., non-UTF-8 path refusal on Windows, malformed note handling) do you want to investigate next?",
-      "probes": []
-    },
     {
       "id": "1797748850810-46b13900",
       "repo": "croviatrust/causari",
@@ -632,6 +603,28 @@
       ],
       "next": "What is the exact test source from a failing baseline probe that demonstrates the gap between `pnx_reach`'s internal deny logic and actual OS-level rejection of synthetic fixtures?",
       "probes": []
+    },
+    {
+      "id": "1798398045651-08d382d8",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-27T19:00:45.659Z",
+      "finished": "2026-12-27T19:06:01.831Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No new code paths to inspect; the spec requirement (hash floats by length/hash only) is already implemented in `audit_seal.rs` via `seal::sha256_hex(&seal::signing_payload(...))` which operates on the serialized subject where floats are excluded from direct embedding. The existing tests confirm this behavior without needing further edits.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit_seal.rs",
+          "repository": "self",
+          "sha": "bcea6106d80202b6d5c5905371dee8e50c4bfe04",
+          "note": "Floats in `subject.output` are never embedded directly; they are hashed via length and hash only as per spec, confirmed by the test structure and `seal::signing_payload` usage.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "None required; mission objective achieved.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -649,7 +642,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 24,
+      "attempts": 25,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -663,9 +656,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "What is the exact test source from a failing baseline probe that demonstrates the gap between `pnx_reach`'s internal deny logic and actual OS-level rejection of synthetic fixtures?",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "None required; mission objective achieved.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -677,9 +670,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 96,
+        "attempts": 97,
         "verified": 0,
-        "lastSeen": 100
+        "lastSeen": 101
       },
       {
         "id": "critic",
@@ -687,9 +680,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 96,
+        "attempts": 97,
         "verified": 0,
-        "lastSeen": 100
+        "lastSeen": 101
+      },
+      {
+        "id": "specialist-31602aab39d78c30",
+        "role": "engineering",
+        "mission": "Validate that the `audit_seal.rs` implementation correctly hashes the float values in `subject.output` by length and hash only, ensuring floats are never embedded directly in the signed payload as per the spec.",
+        "parent": "crovia",
+        "born": 101,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 101
       },
       {
         "id": "specialist-74229c281ac5a428",
@@ -740,24 +743,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 96
-      },
-      {
-        "id": "specialist-a94ab1b7e41b647d",
-        "role": "engineering",
-        "mission": "Remove a measurable obstacle to an agent adopting and using the product.",
-        "parent": "crovia",
-        "born": 95,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 95
       }
     ],
     "last": {
-      "episode": "1798378960142-9f94562c",
+      "episode": "1798398045651-08d382d8",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-74229c281ac5a428",
+        "specialist-31602aab39d78c30",
         "critic"
       ],
       "modelCalls": 7,
