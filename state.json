@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 99,
+  "generation": 100,
   "recent": [
-    {
-      "id": "1797719010650-af70faeb",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-19T22:23:30.663Z",
-      "finished": "2026-12-19T22:29:03.789Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred while attempting to read files. The previous attempt to read `src/audit_seal.rs` (offset 0) likely triggered a network request or deadlock due to the complexity of the file or an external dependency, causing the operation to abort. I cannot proceed with reading the codebase without first resolving this timeout.",
-      "error": "",
-      "findings": [],
-      "next": "Retry reading a smaller, simpler file first (e.g., `src/main.rs` or `Cargo.toml`) to verify connectivity and establish a baseline before attempting to read larger files like `audit_seal.rs`. If `main.rs` also times out, the system may be in an unrecoverable state regarding file I/O.",
-      "probes": []
-    },
     {
       "id": "1797729237010-bcc8b350",
       "repo": "croviatrust/causari",
@@ -624,6 +610,28 @@
       "findings": [],
       "next": "Read src/commands/pnx.rs and src/audit_seal.rs to understand current implementation before proposing changes for OpenCode containment validation.",
       "probes": []
+    },
+    {
+      "id": "1798378960142-9f94562c",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-27T13:42:40.148Z",
+      "finished": "2026-12-27T13:51:15.239Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `pnx_reach` module contains comprehensive unit tests for policy enforcement logic (allow/deny lists, salted records, verify modes) but lacks integration tests that validate the interaction between synthetic fixtures and native OS containment when paired with explicit deny policies across OpenCode 2.4.5 vs 2.5.1 versions.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/pnx_reach.rs",
+          "repository": "self",
+          "sha": "bcea6106d80202b6d5c5905371dee8e50c4bfe04",
+          "note": "Unit tests cover `verify_reach` logic and `ReachLog::decide` behavior for allow/deny lists, but no tests exist that simulate a synthetic fixture attempting read/write against native OS containment under an explicit deny policy.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "What is the exact test source from a failing baseline probe that demonstrates the gap between `pnx_reach`'s internal deny logic and actual OS-level rejection of synthetic fixtures?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -647,7 +655,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 25,
+      "attempts": 26,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -656,8 +664,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Read src/commands/pnx.rs and src/audit_seal.rs to understand current implementation before proposing changes for OpenCode containment validation.",
-    "attempts": 2
+    "question": "What is the exact test source from a failing baseline probe that demonstrates the gap between `pnx_reach`'s internal deny logic and actual OS-level rejection of synthetic fixtures?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -669,9 +677,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 95,
+        "attempts": 96,
         "verified": 0,
-        "lastSeen": 99
+        "lastSeen": 100
       },
       {
         "id": "critic",
@@ -679,9 +687,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 95,
+        "attempts": 96,
         "verified": 0,
-        "lastSeen": 99
+        "lastSeen": 100
+      },
+      {
+        "id": "specialist-74229c281ac5a428",
+        "role": "engineering",
+        "mission": "Validate that the `pnx_reach` containment policy correctly rejects read/write attempts from synthetic fixtures when paired with an explicit deny policy, specifically testing the interaction between OpenCode 2.4.5 and 2.5.1 versions against native OS containment.",
+        "parent": "crovia",
+        "born": 100,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 100
       },
       {
         "id": "specialist-3c0681fa3fb96627",
@@ -732,27 +750,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 95
-      },
-      {
-        "id": "specialist-84cb10151367474c",
-        "role": "engineering",
-        "mission": "Fix the `detect_ai` function in `src/audit.rs` to correctly handle commits with missing machine-readable authorship signals by excluding them from VERIFIED counts and treating them as the repository baseline instead of UNKNOWN.",
-        "parent": "crovia",
-        "born": 94,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 94
       }
     ],
     "last": {
-      "episode": "1798351473536-ccc32bea",
+      "episode": "1798378960142-9f94562c",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-3c0681fa3fb96627",
+        "specialist-74229c281ac5a428",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
