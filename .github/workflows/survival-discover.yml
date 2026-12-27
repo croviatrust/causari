@@ -59,7 +59,7 @@ jobs:
 
       # Stars are read before the search count, so a run no longer spends
       # the 30/minute budget on repositories that cannot enter the list.
-      # Exit 2 means the deadline passed: the list is unchanged and
+      # Exit 2 means discovery was interrupted: the list is unchanged and
       # last_attempt is written. The job still goes red, after the commit.
       - name: discover repositories
         id: discover
@@ -72,8 +72,15 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             extra+=(--dry-run)
           fi
-          python3 scripts/survival_discover.py --limit "$LIMIT" "${extra[@]}" | tee /tmp/discover.txt
-          code="${PIPESTATUS[0]}"
+          # Capture both statuses before errexit can terminate this step.
+          set +e
+          python3 scripts/survival_discover.py --limit "$LIMIT" "${extra[@]}" 2>&1 | tee /tmp/discover.txt
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          code="${codes[0]}"
+          if [ "${codes[1]}" -ne 0 ]; then
+            exit "${codes[1]}"
+          fi
           if [ "$code" -eq 2 ]; then
             echo "incomplete=true" >> "$GITHUB_OUTPUT"
           elif [ "$code" -ne 0 ]; then
@@ -103,7 +110,15 @@ jobs:
           git add .github/survival-repos.txt .github/survival-discovery.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           N="$(grep -Ev '^\s*(#|$)' .github/survival-repos.txt | wc -l)"
-          git commit -s -m "survival-repos: $N repositories discovered $(date -u +%Y-%m-%d) via GitHub commit search"
+          if [ "${{ steps.discover.outputs.incomplete }}" = "true" ]; then
+            git diff --cached --quiet -- .github/survival-repos.txt || {
+              echo "::error::Incomplete discovery changed the list; refusing publication."
+              exit 1
+            }
+            git commit -s -m "survival-repos: record incomplete discovery attempt $(date -u +%Y-%m-%d)"
+          else
+            git commit -s -m "survival-repos: $N repositories discovered $(date -u +%Y-%m-%d) via GitHub commit search"
+          fi
           if [ -z "${PUSH_TOKEN}" ] || ! login="$(GH_TOKEN="$PUSH_TOKEN" gh api user --jq .login)"; then
             echo "::error title=Publication skipped::REPORT_PUSH_TOKEN is missing or rejected. The discovery artifact is unchanged."
             echo "PUSH_FAILED=1" >> "$GITHUB_ENV"

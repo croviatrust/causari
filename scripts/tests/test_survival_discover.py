@@ -15,6 +15,8 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
+import subprocess
 import urllib.parse
 from pathlib import Path
 
@@ -448,7 +450,8 @@ class ClientTests(unittest.TestCase):
         items, incomplete = sd.search_signal(client, "c", SIGNALS[CLAUDE], pages=3, per_page=100, until="2026-10-01")
         self.assertEqual(len(items), 6)
         self.assertFalse(incomplete)
-        self.assertEqual(gh.sleeps.count(7.0), 2)
+        self.assertEqual(gh.sleeps, [7.0, 7.0, 7.0, 10.0])
+        self.assertEqual(client.rate_limit_events, 2)
         self.assertEqual(client.requests, 3)
 
     def test_wait_for_reads_reset_header(self) -> None:
@@ -458,7 +461,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(client.wait_for(403, {"x-ratelimit-remaining": "12"}), 60.0)  # secondary limit: no delay named
         self.assertIsNone(client.wait_for(200, {}))
         self.assertIsNone(client.wait_for(422, {}))
-        self.assertEqual(client.wait_for(429, {"retry-after": "9999"}), sd.MAX_WAIT_S)
+        self.assertEqual(client.wait_for(429, {"retry-after": "9999"}), 9999.0)  # server minimum must not be capped
 
     def test_paging_stops_on_short_page_and_paces(self) -> None:
         gh = FakeGitHub({SIGNALS[CLAUDE]: commits("x/one", 250)})
@@ -553,6 +556,152 @@ class StarGateTests(unittest.TestCase):
             self.assertTrue(attempt["stage"])
         finally:
             s.close()
+
+
+class RateLimitRegressionTests(unittest.TestCase):
+    def test_persistent_rate_limit_stops_whole_discovery(self):
+        class AlwaysLimited(FakeGitHub):
+            def fetch(self, url):
+                self.urls.append(url)
+                return 403, {}, b'{"message":"secondary rate limit"}'
+        s = Scratch()
+        try:
+            old_record = {"schema": sd.SCHEMA, "discovered_at": NOW, "repositories": [{"repo": "old/repo"}]}
+            (s.root / ".github/survival-discovery.json").write_text(json.dumps(old_record))
+            before = (s.root / ".github/survival-repos.txt").read_bytes()
+            gh = AlwaysLimited({})
+            client = sd.Client(gh.fetch, sleep=gh.sleep, log=lambda _: None)
+            result = sd.discover(client, s.root, signals=SIGNALS, now=NOW)
+            self.assertFalse(result["_replace_list"])
+            self.assertEqual(result["run"]["reason"], "rate_limit")
+            self.assertEqual(client.requests, 4)
+            self.assertEqual([x for x in gh.sleeps if x >= 60], [60, 120, 240])
+            sd.record_unfinished(result, s.root)
+            self.assertEqual((s.root / ".github/survival-repos.txt").read_bytes(), before)
+            after = s.json()
+            self.assertEqual(after.pop("last_attempt")["reason"], "rate_limit")
+            self.assertEqual(after, old_record)
+        finally:
+            s.close()
+
+    def test_reset_header_not_capped_and_both_delays_honored(self):
+        client = sd.Client(lambda _: (200, {}, b"{}"))
+        with patch.object(sd.time, "time", return_value=1000):
+            self.assertEqual(client.wait_for(403, {"retry-after":"5", "x-ratelimit-remaining":"0", "x-ratelimit-reset":"1600"}), 601)
+            self.assertEqual(client.wait_for(429, {"retry-after":"700"}), 700)
+            self.assertEqual(client.wait_for(403, {}, 2), 240)
+
+    def test_successful_last_quota_waits_until_reset(self):
+        clock = [1000.0]
+        calls = []
+        def sleep(seconds):
+            clock[0] += seconds
+        def fetch(_):
+            calls.append(clock[0])
+            return 200, ({"x-ratelimit-remaining":"0", "x-ratelimit-reset":"1060"} if len(calls) == 1 else {}), b"{}"
+        with patch.object(sd.time, "time", side_effect=lambda: clock[0]):
+            client = sd.Client(fetch, sleep=sleep)
+            self.assertEqual(client.get_json("https://api.github.com/search/commits", pace=True)[0], 200)
+            self.assertEqual(client.get_json("https://api.github.com/search/commits", pace=True)[0], 200)
+        self.assertEqual(calls, [1000.0, 1061.0])
+
+    def test_continuous_search_adapts_without_violating_cooldown(self):
+        # Synthetic 5 successful requests per rolling minute. The provider
+        # issues a 60-second retry delay on the first rejected request.
+        # This is not a measurement of GitHub's actual limit.
+        clock = [0.0]
+        recent = []
+        events = []
+        def sleep(seconds):
+            clock[0] += seconds
+        def fetch(_):
+            t = clock[0]
+            recent[:] = [x for x in recent if t - x < 60]
+            if len(recent) >= 5:
+                events.append(t)
+                return 403, {"retry-after":"60"}, b'{}'
+            recent.append(t)
+            return 200, {}, b'{}'
+        with patch.object(sd.time, "time", side_effect=lambda: clock[0]), patch.object(sd.time, "monotonic", side_effect=lambda: clock[0]):
+            client = sd.Client(fetch, sleep=sleep, log=lambda _:None)
+            client.deadline_at = 5400
+            for _ in range(240):
+                self.assertEqual(client.get_json("https://api.github.com/search/commits", pace=True)[0], 200)
+        self.assertLess(clock[0], 5400)
+        self.assertLessEqual(len(events), 4)
+        self.assertGreaterEqual(client.pace_s, 12)
+
+    def test_seed_lookup_exhaustion_cannot_publish(self):
+        class Flaky(FakeGitHub):
+            def fetch(self, url):
+                if "/repos/" in url:
+                    return 503, {}, b""
+                return super().fetch(url)
+        s = Scratch()
+        try:
+            gh = Flaky({})
+            result = sd.discover(sd.Client(gh.fetch, sleep=gh.sleep, log=lambda _:None), s.root, signals=SIGNALS, now=NOW)
+            self.assertFalse(result["_replace_list"])
+            self.assertEqual(result["run"]["reason"], "request_failed")
+        finally:
+            s.close()
+
+    def test_actual_workflow_step_captures_python_exit_status(self):
+        # Execute the checked-in YAML step under the runner's /bin/bash -e.
+        # Extract the literal block without a YAML dependency.
+        workflow = (SCRIPTS.parent / ".github/workflows/survival-discover.yml").read_text()
+        block = workflow.split("      - name: discover repositories\n", 1)[1].split("        run: |\n", 1)[1].split("\n      - name:", 1)[0]
+        script = "\n".join(line[10:] for line in block.splitlines())
+        script = script.replace("${{ inputs.limit || 100 }}", "100").replace("${{ inputs.dry_run }}", "false")
+        for code in (0, 2, 7):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "scripts").mkdir()
+                (root / ".github").mkdir()
+                (root / ".github/survival-repos.txt").write_text("old/repo\n")
+                (root / "scripts/survival_discover.py").write_text(f"import sys; print('test'); sys.exit({code})\n")
+                output = root / "out"
+                summary = root / "summary"
+                output.touch()
+                import os
+                env = dict(os.environ, GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(summary))
+                step = subprocess.run(["bash", "-e", "-c", script.replace("/tmp/discover.txt", str(root / "discover.txt"))], cwd=root, env=env, capture_output=True)
+                self.assertEqual(step.returncode, 0 if code in (0,2) else code, step.stderr)
+                self.assertEqual(output.read_text(), "incomplete=true\n" if code == 2 else "")
+                self.assertEqual((root / ".github/survival-repos.txt").read_text(), "old/repo\n")
+
+
+    def test_incomplete_commit_guard_refuses_list_changes(self):
+        workflow = (SCRIPTS.parent / ".github/workflows/survival-discover.yml").read_text()
+        block = workflow.split("      - name: commit the list to main\n", 1)[1].split("        run: |\n", 1)[1].split("\n      # Whatever", 1)[0]
+        script = "\n".join(line[10:] for line in block.splitlines())
+        # Stop before authentication/network commands. Only local Git is used.
+        script = script.split('if [ -z "${PUSH_TOKEN}" ]', 1)[0]
+        script = script.replace("${{ steps.discover.outputs.incomplete }}", "true")
+        for changed in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / ".github").mkdir()
+                path = root / ".github/survival-repos.txt"
+                record = root / ".github/survival-discovery.json"
+                path.write_text("old/repo\n")
+                record.write_text("{}\n")
+                def git(*args):
+                    return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.STDOUT).decode().strip()
+                git("init", "-q")
+                git("add", ".")
+                git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "base")
+                base = git("rev-parse", "HEAD")
+                if changed:
+                    path.write_text("new/repo\n")
+                record.write_text('{"last_attempt":{"finished":false}}\n')
+                result = subprocess.run(["bash","-e","-c",script], cwd=root, capture_output=True)
+                self.assertEqual(result.returncode, 1 if changed else 0, result.stderr)
+                if changed:
+                    self.assertEqual(git("rev-parse","HEAD"), base)
+                else:
+                    self.assertEqual(git("diff","--name-only",base,"HEAD"), ".github/survival-discovery.json")
+                    self.assertEqual(git("show","HEAD:.github/survival-repos.txt"), "old/repo")
 
 
 if __name__ == "__main__":

@@ -95,7 +95,8 @@ PER_PAGE = 100
 CANDIDATE_MIN = 2
 VERIFY_MAX = 400
 SEARCH_PACE_S = 2.1  # 30 requests per minute, with a margin
-MAX_WAIT_S = 300
+MAX_WAIT_S = 300  # cap on fallback backoff only, never on a server-specified delay
+MAX_SEARCH_PACE_S = 60.0
 
 # The signals `re audit` classifies as VERIFIED (src/audit.rs: detect_ai,
 # coauthor_agent, coauthor_is_vendor_identity; site/method.html §1), as
@@ -192,15 +193,24 @@ class Client:
         self.waited_s = 0.0
         self.deadline_at: float | None = None
         self.stopped_stage: str | None = None
+        self.stop_reason: str | None = None
+        self.rate_limit_events = 0
+        self.reset_at: dict[bool, float] = {}
+
+    def stop(self, stage: str, reason: str) -> None:
+        if self.stopped_stage is None:
+            self.stopped_stage = stage
+            self.stop_reason = reason
+            self.log(f"survival_discover: stopping at {stage} ({reason}); the list will not be replaced")
 
     def out_of_time(self, stage: str) -> bool:
         """True once `deadline_at` (monotonic) has passed. The first call
         records the stage. A run that stops here must not replace the list."""
+        if self.stopped_stage is not None:
+            return True
         if self.deadline_at is None or time.monotonic() < self.deadline_at:
             return False
-        if self.stopped_stage is None:
-            self.stopped_stage = stage
-            self.log(f"survival_discover: stopping at {stage}; the deadline passed and the list will not be replaced")
+        self.stop(stage, "deadline")
         return True
 
     def bounded_sleep(self, seconds: float, stage: str) -> bool:
@@ -212,57 +222,74 @@ class Client:
                 if remaining > 0:
                     self.sleep(remaining)
                     self.waited_s += remaining
-                if self.stopped_stage is None:
-                    self.stopped_stage = stage
-                    self.log(f"survival_discover: stopping at {stage}; the deadline passed and the list will not be replaced")
+                self.stop(stage, "deadline")
                 return True
         self.sleep(seconds)
         return False
 
-    def wait_for(self, status: int, headers: dict[str, str]) -> float | None:
-        """Seconds to sleep before retrying, from Retry-After or X-RateLimit-Reset;
-        None when the response is not a rate limit. A 403 from the search API
-        without either header is GitHub's secondary limit ("abuse detection"),
-        which names no delay: wait a minute."""
+    def wait_for(self, status: int, headers: dict[str, str], attempt: int = 0) -> float | None:
+        """Respect server delays in full; back off exponentially without them."""
         if status not in (403, 429):
             return None
         remaining = headers.get("x-ratelimit-remaining")
-        retry_after = headers.get("retry-after")
-        reset = headers.get("x-ratelimit-reset")
-        if retry_after and retry_after.strip().isdigit():
-            return min(MAX_WAIT_S, max(1.0, float(retry_after)))
-        if reset and reset.strip().isdigit() and (remaining is None or remaining.strip() == "0"):
-            return min(MAX_WAIT_S, max(1.0, float(reset) - time.time() + 1))
-        return 60.0
+        retry_after = headers.get("retry-after", "").strip()
+        reset = headers.get("x-ratelimit-reset", "").strip()
+        delays = []
+        if retry_after.isdigit():
+            delays.append(max(1.0, float(retry_after)))
+        if reset.isdigit() and remaining == "0":
+            delays.append(max(1.0, float(reset) - time.time() + 1))
+        if delays:
+            return max(delays)
+        return min(MAX_WAIT_S, 60.0 * 2 ** attempt)
 
     def get_json(self, url: str, pace: bool = False, attempts: int = 4) -> tuple[int, Any]:
         for attempt in range(attempts):
             if self.out_of_time("request"):
                 return 0, None
+            cooldown = max(0.0, self.reset_at.pop(pace, 0.0) - time.time())
+            delay = max(cooldown, self.pace_s if pace and self.search_requests else 0.0)
+            if delay and self.bounded_sleep(delay, "request"):
+                return 0, None
+            if self.out_of_time("request"):
+                return 0, None
             if pace:
-                if self.search_requests and self.bounded_sleep(self.pace_s, "request"):
-                    return 0, None
                 self.search_requests += 1
             self.requests += 1
             status, headers, body = self.fetch(url)
             if self.out_of_time("request"):
                 return 0, None
-            wait = self.wait_for(status, headers)
+            wait = self.wait_for(status, headers, attempt)
             if wait is not None:
-                self.log(f"survival_discover: rate limited (HTTP {status}); sleeping {wait:.0f} s")
+                self.rate_limit_events += 1
+                # A repeated burst after a successful retry is still too fast.
+                # Slow subsequent search requests for the rest of this run.
+                if pace:
+                    self.pace_s = max(self.pace_s, min(MAX_SEARCH_PACE_S, max(7.0, self.pace_s + 3.0)))
+                self.log(f"survival_discover: rate limited (HTTP {status}); retry delay {wait:.0f} s, search pace {self.pace_s:.1f} s")
+                if attempt + 1 == attempts:
+                    self.stop("request", "rate_limit")
+                    return 0, None
                 if self.bounded_sleep(wait, "request"):
                     return 0, None
                 self.waited_s += wait
                 continue
             if status >= 500 or status == 0:
                 self.log(f"survival_discover: HTTP {status} for {url.split('?')[0]}; retry {attempt + 1}/{attempts}")
+                if attempt + 1 == attempts:
+                    self.stop("request", "request_failed")
+                    return 0, None
                 if self.bounded_sleep(min(60.0, 5.0 * (attempt + 1)), "request"):
                     return 0, None
                 continue
+            reset = headers.get("x-ratelimit-reset", "").strip()
+            if headers.get("x-ratelimit-remaining") == "0" and reset.isdigit():
+                self.reset_at[pace] = float(reset) + 1
             try:
                 return status, json.loads(body.decode("utf-8")) if body else None
             except ValueError:
                 return status, None
+        self.stop("request", "request_failed")
         return 0, None
 
 
@@ -279,9 +306,9 @@ def search_signal(client: Client, name: str, query: str, pages: int, per_page: i
             break
         status, data = client.get_json(sample_url(query, page, per_page, until), pace=True)
         if status != 200 or not isinstance(data, dict):
-            # 422 past the 1,000th result, 403 that never cleared, 5xx: keep
-            # what was found so far and say so.
-            if status != 422:
+            # Only the documented 1,000-result cap is a normal end.
+            if status != 422 or (page - 1) * per_page < 1000:
+                client.stop(f"sample:{name}", "sample_failed")
                 client.log(f"survival_discover: {name}: page {page} returned HTTP {status}; stopping this signal")
                 incomplete = True
             break
@@ -577,7 +604,9 @@ def _unfinished(client: Client, now: str) -> dict[str, Any]:
         "discovered_at": now,
         "requests": client.requests,
         "search_requests": client.search_requests,
-        "run": {"finished": False, "reason": "deadline", "stage": client.stopped_stage or "deadline"},
+        "rate_limit_events": client.rate_limit_events,
+        "search_pace_seconds": client.pace_s,
+        "run": {"finished": False, "reason": client.stop_reason or "deadline", "stage": client.stopped_stage or "deadline"},
         "_replace_list": False,
         "_list_text": "",
     }
@@ -669,6 +698,8 @@ def discover(client: Client, root: Path, floor: int = FLOOR, limit: int = LIMIT,
             seen_unavailable.append(name)
     unavailable = seen_unavailable
     seed_names = resolve_seeds(client, seeds)
+    if client.stopped_stage:
+        return _unfinished(client, now)
     for old, new in seed_names.items():
         client.log(f"survival_discover: seed {old} is now {new} on GitHub; both names count as the seed. "
                    f"Update the hand-picked line to {new}.")
@@ -732,6 +763,8 @@ def discover(client: Client, root: Path, floor: int = FLOOR, limit: int = LIMIT,
         "incomplete_signals": incomplete,
         "requests": client.requests,
         "search_requests": client.search_requests,
+        "rate_limit_events": client.rate_limit_events,
+        "search_pace_seconds": client.pace_s,
         "seeds": list(seeds),
         "seeds_renamed": dict(sorted(seed_names.items(), key=lambda kv: kv[0].lower())),
         "repositories": rows_out,
@@ -772,6 +805,8 @@ def record_unfinished(result: dict[str, Any], root: Path) -> None:
         "search_requests": result.get("search_requests"),
         "requests": result.get("requests"),
         "list_replaced": False,
+        "rate_limit_events": result.get("rate_limit_events"),
+        "search_pace_seconds": result.get("search_pace_seconds"),
     }
     path.write_text(json.dumps(prev, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
