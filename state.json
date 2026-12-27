@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 98,
+  "generation": 99,
   "recent": [
-    {
-      "id": "1797705695471-d0f8566b",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-19T18:41:35.475Z",
-      "finished": "2026-12-19T18:47:19.887Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Evidence gap prevents verification of `--explain` behavior on empty ledger without reading source code first.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "File exists but content not read; cannot verify if `--explain` flag is implemented or if it currently outputs nothing for empty ledgers.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read src/commands/audit.rs to confirm current output format and whether per-commit evidence (SHA, agent, confidence) is already being generated or if the feature is missing entirely.",
-      "probes": []
-    },
     {
       "id": "1797719010650-af70faeb",
       "repo": "croviatrust/causari",
@@ -632,6 +610,20 @@
       ],
       "next": "None required; the logic is validated by existing tests and evidence.",
       "probes": []
+    },
+    {
+      "id": "1798351473536-ccc32bea",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-27T06:04:33.549Z",
+      "finished": "2026-12-27T06:09:22.402Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred during file inspection phase; cannot proceed with evidence-based proposal without reading source files first.",
+      "error": "",
+      "findings": [],
+      "next": "Read src/commands/pnx.rs and src/audit_seal.rs to understand current implementation before proposing changes for OpenCode containment validation.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -655,7 +647,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 24,
+      "attempts": 25,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -664,8 +656,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "None required; the logic is validated by existing tests and evidence.",
-    "attempts": 1
+    "question": "Read src/commands/pnx.rs and src/audit_seal.rs to understand current implementation before proposing changes for OpenCode containment validation.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -677,9 +669,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 94,
+        "attempts": 95,
         "verified": 0,
-        "lastSeen": 98
+        "lastSeen": 99
       },
       {
         "id": "critic",
@@ -687,9 +679,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 94,
+        "attempts": 95,
         "verified": 0,
-        "lastSeen": 98
+        "lastSeen": 99
+      },
+      {
+        "id": "specialist-3c0681fa3fb96627",
+        "role": "engineering",
+        "mission": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+        "parent": "crovia",
+        "born": 99,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 99
       },
       {
         "id": "specialist-32f4de956aff8638",
@@ -740,27 +742,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 94
-      },
-      {
-        "id": "specialist-6b00d8bb6ad797db",
-        "role": "engineering",
-        "mission": "Fix the `detect_ai` function to strictly classify commits lacking machine-readable authorship signals as 'UNKNOWN' instead of defaulting to probable, ensuring compliance with the 'blood type 0' design rule that requires explicit evidence for classification.",
-        "parent": "crovia",
-        "born": 93,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 93
       }
     ],
     "last": {
-      "episode": "1798328971005-89e9076e",
+      "episode": "1798351473536-ccc32bea",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-32f4de956aff8638",
+        "specialist-3c0681fa3fb96627",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
