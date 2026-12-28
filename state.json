@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 103,
+  "generation": 104,
   "recent": [
-    {
-      "id": "1797791979968-6d97eeb0",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-20T18:39:39.975Z",
-      "finished": "2026-12-20T18:42:27.120Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "JSON syntax error in user input: Unterminated string at position 28. The instruction text was not properly quoted.",
-      "error": "",
-      "findings": [],
-      "next": "Please provide a valid JSON object with your next action and instructions.",
-      "probes": []
-    },
     {
       "id": "1797806237500-7c97d01d",
       "repo": "croviatrust/causari",
@@ -616,12 +602,26 @@
       ],
       "next": "Run a probe with the failing regression test to observe the exact error message and the specific float values in the audit JSON that are causing the hash mismatch. This will provide the concrete evidence needed to formulate a falsifiable hypothesis and edit.",
       "probes": []
+    },
+    {
+      "id": "1798459098773-82158488",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-28T11:58:18.787Z",
+      "finished": "2026-12-28T12:02:59.271Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred during file inspection; cannot proceed without verified evidence.",
+      "error": "",
+      "findings": [],
+      "next": "Retry file inspection with reduced scope or request specific file paths for targeted reading.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 26,
+      "attempts": 27,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -648,8 +648,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Run a probe with the failing regression test to observe the exact error message and the specific float values in the audit JSON that are causing the hash mismatch. This will provide the concrete evidence needed to formulate a falsifiable hypothesis and edit.",
-    "attempts": 1
+    "question": "Retry file inspection with reduced scope or request specific file paths for targeted reading.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -661,9 +661,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 99,
+        "attempts": 100,
         "verified": 0,
-        "lastSeen": 103
+        "lastSeen": 104
       },
       {
         "id": "critic",
@@ -671,9 +671,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 99,
+        "attempts": 100,
         "verified": 0,
-        "lastSeen": 103
+        "lastSeen": 104
+      },
+      {
+        "id": "specialist-11c96a7bb9a40258",
+        "role": "engineering",
+        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+        "parent": "crovia",
+        "born": 104,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 104
       },
       {
         "id": "specialist-aaafd0dda7cfe442",
@@ -724,27 +734,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 98
-      },
-      {
-        "id": "specialist-5d4d9568a0340c9a",
-        "role": "engineering",
-        "mission": "Validate that the `pnx` (Proxy) containment mechanism strictly prevents upstream repository read/write access when configured with a deny policy, specifically testing against a synthetic fixture to confirm no filesystem violations occur.",
-        "parent": "crovia",
-        "born": 97,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 97
       }
     ],
     "last": {
-      "episode": "1798426766380-514b25eb",
+      "episode": "1798459098773-82158488",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-aaafd0dda7cfe442",
+        "specialist-11c96a7bb9a40258",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
