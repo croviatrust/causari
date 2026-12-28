@@ -5,10 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://causari.dev/reports/survival/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://causari.dev/reports/survival/"/>
   <id>https://causari.dev/reports/survival/</id>
-  <updated>2026-12-21T13:00:20Z</updated>
+  <updated>2026-12-28T14:20:06Z</updated>
   <author><name>Crovia Trust</name><uri>https://croviatrust.com</uri></author>
   <rights>CC-BY-4.0 Crovia Trust</rights>
   <icon>https://causari.dev/assets/favicon.svg</icon>
+  <entry>
+    <title>Survival Report #16 · 2026-12-28</title>
+    <link rel="alternate" type="text/html" href="https://causari.dev/reports/survival/2026/16/"/>
+    <link rel="enclosure" type="image/png" href="https://causari.dev/reports/survival/2026/16/card.png"/>
+    <link rel="related" type="application/json" href="https://causari.dev/reports/survival/2026/16/report.json"/>
+    <id>https://causari.dev/reports/survival/2026/16/</id>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T14:20:06Z</updated>
+    <summary>26,371,990 of 50,832,100 lines introduced by 101,135 AI-tagged commits in 59 open-source repositories are still at HEAD (51.9 %). 95 % interval over the sampled repositories: 40.5 % to 66.2 %. Counts, not grades. CC-BY-4.0.</summary>
+  </entry>
   <entry>
     <title>Survival Report #15 · 2026-12-21</title>
     <link rel="alternate" type="text/html" href="https://causari.dev/reports/survival/2026/15/"/>

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/anthropics/claude-code/",
  "badge": "https://causari.dev/r/anthropics/claude-code/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -27,51 +27,19 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 1086,
-   "introduced": 150230,
-   "surviving": 116564,
-   "survival_rate": 0.7759036144578313,
+   "commits": 1106,
+   "introduced": 150743,
+   "surviving": 115952,
+   "survival_rate": 0.7692032134162117,
    "median_survival": 0.9230769230769231,
-   "capped_survival_rate": 0.7285913359256796,
-   "cap_lines": 366,
-   "largest_commit_share": 0.13683019370298874
+   "capped_survival_rate": 0.7174200357354311,
+   "cap_lines": 362,
+   "largest_commit_share": 0.13636454097371023
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
-    "tagged": {
-     "commits": 1,
-     "introduced": 9,
-     "surviving": 9,
-     "survival_rate": 1.0
-    },
-    "untagged": {
-     "commits": 223,
-     "introduced": 19739,
-     "surviving": 17912,
-     "survival_rate": 0.9074421196615836
-    }
-   },
-   {
-    "from_days": 30,
-    "to_days": 90,
-    "tagged": {
-     "commits": 13,
-     "introduced": 902,
-     "surviving": 716,
-     "survival_rate": 0.7937915742793792
-    },
-    "untagged": {
-     "commits": 209,
-     "introduced": 60054,
-     "surviving": 51338,
-     "survival_rate": 0.8548639557731376
-    }
-   },
-   {
-    "from_days": 90,
-    "to_days": 180,
     "tagged": {
      "commits": 0,
      "introduced": 0,
@@ -79,10 +47,42 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 174,
-     "introduced": 52607,
-     "surviving": 40459,
-     "survival_rate": 0.7690801604349231
+     "commits": 153,
+     "introduced": 10612,
+     "surviving": 9554,
+     "survival_rate": 0.900301545420279
+    }
+   },
+   {
+    "from_days": 30,
+    "to_days": 90,
+    "tagged": {
+     "commits": 9,
+     "introduced": 502,
+     "surviving": 346,
+     "survival_rate": 0.6892430278884463
+    },
+    "untagged": {
+     "commits": 282,
+     "introduced": 67774,
+     "surviving": 58089,
+     "survival_rate": 0.857098592380559
+    }
+   },
+   {
+    "from_days": 90,
+    "to_days": 180,
+    "tagged": {
+     "commits": 5,
+     "introduced": 409,
+     "surviving": 379,
+     "survival_rate": 0.9266503667481663
+    },
+    "untagged": {
+     "commits": 182,
+     "introduced": 52674,
+     "surviving": 39737,
+     "survival_rate": 0.7543949576641227
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.45161290322580644
     },
     "untagged": {
-     "commits": 234,
-     "introduced": 13387,
-     "surviving": 4351,
-     "survival_rate": 0.3250168073504146
+     "commits": 243,
+     "introduced": 15240,
+     "surviving": 6068,
+     "survival_rate": 0.3981627296587926
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.056251749121552286,
-   "untagged_rate": 0.5699132997043955,
-   "gap": -0.5136615505828432,
-   "buckets_used": 3,
-   "tagged_lines_covered": 0.9997202188510321
+   "tagged_rate": 0.05651579209151952,
+   "untagged_rate": 0.5693144036582451,
+   "gap": -0.5127986115667256,
+   "buckets_used": 4,
+   "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2025-02-22",
-   "age_days": 666,
+   "age_days": 673,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 1171,
+ "total_commits": 1191,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit anthropics/claude-code --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/anthropics__claude-code.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/anthropics__claude-code.json",
  "license": "CC-BY-4.0"
 }

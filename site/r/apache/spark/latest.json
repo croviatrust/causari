@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/apache/spark/",
  "badge": "https://causari.dev/r/apache/spark/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -27,14 +27,14 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 50124,
-   "introduced": 15487344,
-   "surviving": 4483050,
-   "survival_rate": 0.28946538541405165,
-   "median_survival": 0.5333333333333333,
-   "capped_survival_rate": 0.5654999378019457,
-   "cap_lines": 549,
-   "largest_commit_share": 0.4842667664642821
+   "commits": 50258,
+   "introduced": 15569098,
+   "surviving": 4555146,
+   "survival_rate": 0.2925761017112231,
+   "median_survival": 0.5350771576823681,
+   "capped_survival_rate": 0.5683002842157066,
+   "cap_lines": 555,
+   "largest_commit_share": 0.48172386094557307
   },
   "by_age": [
    {
@@ -47,10 +47,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 505,
-     "introduced": 260258,
-     "surviving": 233767,
-     "survival_rate": 0.8982125429381613
+     "commits": 540,
+     "introduced": 289511,
+     "surviving": 258673,
+     "survival_rate": 0.893482458352187
     }
    },
    {
@@ -63,10 +63,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 1040,
-     "introduced": 352303,
-     "surviving": 277200,
-     "survival_rate": 0.7868227065906336
+     "commits": 1030,
+     "introduced": 379241,
+     "surviving": 303493,
+     "survival_rate": 0.8002642119391099
     }
    },
    {
@@ -75,14 +75,14 @@
     "tagged": {
      "commits": 18,
      "introduced": 1123,
-     "surviving": 1004,
-     "survival_rate": 0.8940338379341051
+     "surviving": 1003,
+     "survival_rate": 0.8931433659839715
     },
     "untagged": {
-     "commits": 1495,
-     "introduced": 380818,
-     "surviving": 299617,
-     "survival_rate": 0.7867721588790446
+     "commits": 1458,
+     "introduced": 381757,
+     "surviving": 301945,
+     "survival_rate": 0.7909350712626094
     }
    },
    {
@@ -91,14 +91,14 @@
     "tagged": {
      "commits": 1,
      "introduced": 256,
-     "surviving": 144,
-     "survival_rate": 0.5625
+     "surviving": 145,
+     "survival_rate": 0.56640625
     },
     "untagged": {
-     "commits": 2228,
-     "introduced": 480422,
-     "surviving": 348789,
-     "survival_rate": 0.7260054701907906
+     "commits": 2329,
+     "introduced": 501396,
+     "surviving": 365115,
+     "survival_rate": 0.7281968743268794
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 3416,
-     "introduced": 617878,
-     "surviving": 433899,
-     "survival_rate": 0.7022405717633579
+     "commits": 3405,
+     "introduced": 614320,
+     "surviving": 430823,
+     "survival_rate": 0.7013006250813908
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 41440,
-     "introduced": 13395665,
-     "surviving": 2889778,
-     "survival_rate": 0.2157248632300076
+     "commits": 41496,
+     "introduced": 13402873,
+     "surviving": 2895097,
+     "survival_rate": 0.21600570265793012
     }
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.8940338379341051,
-   "untagged_rate": 0.7867721588790446,
-   "gap": 0.10726167905506045,
+   "tagged_rate": 0.8931433659839715,
+   "untagged_rate": 0.7909350712626094,
+   "gap": 0.10220829472136206,
    "buckets_used": 1,
    "tagged_lines_covered": 0.8143582306018854
   },
   "oldest_surviving": {
    "date": "2010-03-29",
-   "age_days": 6110,
+   "age_days": 6117,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -151,8 +151,8 @@
    "commits_before_share": 0.0
   }
  },
- "probable_commits": 38,
- "total_commits": 50181,
+ "probable_commits": 42,
+ "total_commits": 50319,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit apache/spark --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/apache__spark.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/apache__spark.json",
  "license": "CC-BY-4.0"
 }

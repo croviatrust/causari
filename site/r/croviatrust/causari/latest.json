@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/croviatrust/causari/",
  "badge": "https://causari.dev/r/croviatrust/causari/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -27,51 +27,19 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 307,
-   "introduced": 59899305,
-   "surviving": 59728016,
-   "survival_rate": 0.9971403841830886,
-   "median_survival": 0.9173486088379705,
-   "capped_survival_rate": 0.8686953416290579,
+   "commits": 310,
+   "introduced": 67710626,
+   "surviving": 67525914,
+   "survival_rate": 0.9972720382174579,
+   "median_survival": 0.9205843815513627,
+   "capped_survival_rate": 0.875189818071918,
    "cap_lines": 10000,
-   "largest_commit_share": 0.13773939447210615
+   "largest_commit_share": 0.12184932391556977
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
-    "tagged": {
-     "commits": 3,
-     "introduced": 145,
-     "surviving": 138,
-     "survival_rate": 0.9517241379310345
-    },
-    "untagged": {
-     "commits": 14,
-     "introduced": 38033463,
-     "surviving": 37970200,
-     "survival_rate": 0.9983366489662011
-    }
-   },
-   {
-    "from_days": 30,
-    "to_days": 90,
-    "tagged": {
-     "commits": 13,
-     "introduced": 4713,
-     "surviving": 3655,
-     "survival_rate": 0.7755145342669213
-    },
-    "untagged": {
-     "commits": 212,
-     "introduced": 21845318,
-     "surviving": 21744743,
-     "survival_rate": 0.995396038638577
-    }
-   },
-   {
-    "from_days": 90,
-    "to_days": 180,
     "tagged": {
      "commits": 0,
      "introduced": 0,
@@ -79,10 +47,42 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 44,
-     "introduced": 6652,
-     "surviving": 4525,
-     "survival_rate": 0.6802465423932652
+     "commits": 10,
+     "introduced": 30824110,
+     "surviving": 30775809,
+     "survival_rate": 0.9984330123400157
+    }
+   },
+   {
+    "from_days": 30,
+    "to_days": 90,
+    "tagged": {
+     "commits": 3,
+     "introduced": 145,
+     "surviving": 138,
+     "survival_rate": 0.9517241379310345
+    },
+    "untagged": {
+     "commits": 91,
+     "introduced": 36790052,
+     "surviving": 36673591,
+     "survival_rate": 0.9968344431804554
+    }
+   },
+   {
+    "from_days": 90,
+    "to_days": 180,
+    "tagged": {
+     "commits": 13,
+     "introduced": 4713,
+     "surviving": 3655,
+     "survival_rate": 0.7755145342669213
+    },
+    "untagged": {
+     "commits": 172,
+     "introduced": 82592,
+     "surviving": 67966,
+     "survival_rate": 0.82291263076327
     }
    },
    {
@@ -136,14 +136,14 @@
   ],
   "age_matched": {
    "tagged_rate": 0.7755145342669213,
-   "untagged_rate": 0.995396038638577,
-   "gap": -0.21988150437165566,
+   "untagged_rate": 0.82291263076327,
+   "gap": -0.04739809649634874,
    "buckets_used": 1,
    "tagged_lines_covered": 0.7350280723643169
   },
   "oldest_surviving": {
    "date": "2026-05-25",
-   "age_days": 203,
+   "age_days": 213,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 324,
+ "total_commits": 327,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 15,
+ "reports": 16,
  "reproduce": "re audit croviatrust/causari --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/croviatrust__causari.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/croviatrust__causari.json",
  "license": "CC-BY-4.0"
 }

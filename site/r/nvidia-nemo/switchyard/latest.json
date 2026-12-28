@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/nvidia-nemo/switchyard/",
  "badge": "https://causari.dev/r/nvidia-nemo/switchyard/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -18,23 +18,23 @@
  "verified": {
   "commits": 33,
   "introduced": 17628,
-  "surviving": 12022,
-  "survival_rate": 0.6819832085318811,
-  "capped_survival_rate": 0.687715534411527,
-  "median_survival": 0.7824561403508772,
+  "surviving": 12020,
+  "survival_rate": 0.6818697526662129,
+  "capped_survival_rate": 0.6876257030019137,
+  "median_survival": 0.783625730994152,
   "largest_commit_share": 0.1790900839573406
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 867,
-   "introduced": 466320,
-   "surviving": 268335,
-   "survival_rate": 0.5754310344827587,
-   "median_survival": 0.8102941176470588,
-   "capped_survival_rate": 0.6976335929931385,
-   "cap_lines": 1145,
-   "largest_commit_share": 0.29778692743180646
+   "commits": 871,
+   "introduced": 466941,
+   "surviving": 268833,
+   "survival_rate": 0.5757322659607959,
+   "median_survival": 0.8095238095238095,
+   "capped_survival_rate": 0.6981978074742913,
+   "cap_lines": 1114,
+   "largest_commit_share": 0.29739089092626264
   },
   "by_age": [
    {
@@ -47,42 +47,42 @@
      "survival_rate": 0.8258029395753946
     },
     "untagged": {
-     "commits": 117,
-     "introduced": 38662,
-     "surviving": 34311,
-     "survival_rate": 0.8874605555842947
+     "commits": 109,
+     "introduced": 37346,
+     "surviving": 33401,
+     "survival_rate": 0.8943661971830986
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 7,
-     "introduced": 1621,
-     "surviving": 1422,
-     "survival_rate": 0.8772362739049969
+     "commits": 4,
+     "introduced": 1497,
+     "surviving": 1342,
+     "survival_rate": 0.8964595858383434
     },
     "untagged": {
-     "commits": 307,
-     "introduced": 95143,
-     "surviving": 77773,
-     "survival_rate": 0.8174327065574977
+     "commits": 294,
+     "introduced": 94304,
+     "surviving": 77335,
+     "survival_rate": 0.8200606549032915
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 21,
-     "introduced": 14170,
-     "surviving": 9083,
-     "survival_rate": 0.6410021171489061
+     "commits": 24,
+     "introduced": 14294,
+     "surviving": 9161,
+     "survival_rate": 0.6408982789981811
     },
     "untagged": {
-     "commits": 443,
-     "introduced": 332515,
-     "surviving": 156251,
-     "survival_rate": 0.46990662075395095
+     "commits": 468,
+     "introduced": 335291,
+     "surviving": 158097,
+     "survival_rate": 0.471521752746122
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.6819832085318811,
-   "untagged_rate": 0.5453766890186941,
-   "gap": 0.13660651951318703,
-   "buckets_used": 3,
-   "tagged_lines_covered": 1.0
+   "tagged_rate": 0.6619552414605419,
+   "untagged_rate": 0.5196753231652359,
+   "gap": 0.14227991829530595,
+   "buckets_used": 2,
+   "tagged_lines_covered": 0.9150782845473111
   },
   "oldest_surviving": {
    "date": "2026-06-30",
-   "age_days": 171,
+   "age_days": 175,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 900,
+ "total_commits": 904,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit NVIDIA-NeMo/Switchyard --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/NVIDIA-NeMo__Switchyard.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/NVIDIA-NeMo__Switchyard.json",
  "license": "CC-BY-4.0"
 }

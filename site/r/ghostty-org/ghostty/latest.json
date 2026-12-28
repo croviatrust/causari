@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/ghostty-org/ghostty/",
  "badge": "https://causari.dev/r/ghostty-org/ghostty/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -27,62 +27,62 @@
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 14243,
-   "introduced": 2368077,
-   "surviving": 613043,
-   "survival_rate": 0.2588779841196042,
-   "median_survival": 0.4307692307692308,
-   "capped_survival_rate": 0.5083420232613265,
+   "commits": 14257,
+   "introduced": 2368246,
+   "surviving": 613177,
+   "survival_rate": 0.2589160923316243,
+   "median_survival": 0.43322475570032576,
+   "capped_survival_rate": 0.5084098023299126,
    "cap_lines": 284,
-   "largest_commit_share": 0.4938661200628189
+   "largest_commit_share": 0.4938308773666249
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 26,
-     "introduced": 6596,
-     "surviving": 4492,
-     "survival_rate": 0.6810187992722863
+     "commits": 25,
+     "introduced": 4461,
+     "surviving": 2511,
+     "survival_rate": 0.5628782784129119
     },
     "untagged": {
-     "commits": 204,
-     "introduced": 17601,
-     "surviving": 14177,
-     "survival_rate": 0.8054655985455372
+     "commits": 167,
+     "introduced": 14736,
+     "surviving": 12328,
+     "survival_rate": 0.8365906623235614
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 28,
-     "introduced": 1842,
-     "surviving": 1495,
-     "survival_rate": 0.8116178067318133
+     "commits": 27,
+     "introduced": 3956,
+     "surviving": 3455,
+     "survival_rate": 0.8733569261880687
     },
     "untagged": {
-     "commits": 644,
-     "introduced": 111569,
-     "surviving": 86716,
-     "survival_rate": 0.7772409898807017
+     "commits": 641,
+     "introduced": 107853,
+     "surviving": 85244,
+     "survival_rate": 0.790372080517
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 21,
-     "introduced": 1408,
-     "surviving": 1049,
-     "survival_rate": 0.7450284090909091
+     "commits": 23,
+     "introduced": 1429,
+     "surviving": 1070,
+     "survival_rate": 0.7487753673897831
     },
     "untagged": {
-     "commits": 1006,
-     "introduced": 191889,
-     "surviving": 144974,
-     "survival_rate": 0.7555096957094988
+     "commits": 1049,
+     "introduced": 198404,
+     "surviving": 148338,
+     "survival_rate": 0.7476562972520715
     }
    },
    {
@@ -95,10 +95,10 @@
      "survival_rate": 0.5973876296580868
     },
     "untagged": {
-     "commits": 1984,
-     "introduced": 1326888,
-     "surviving": 102217,
-     "survival_rate": 0.07703513785639783
+     "commits": 1935,
+     "introduced": 1323055,
+     "surviving": 99624,
+     "survival_rate": 0.07529845698024648
     }
    },
    {
@@ -111,10 +111,10 @@
      "survival_rate": 0.0
     },
     "untagged": {
-     "commits": 3615,
-     "introduced": 270560,
-     "surviving": 140571,
-     "survival_rate": 0.5195557362507393
+     "commits": 3567,
+     "introduced": 271830,
+     "surviving": 141873,
+     "survival_rate": 0.5219181105838208
     }
    },
    {
@@ -127,23 +127,23 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 6790,
-     "introduced": 449570,
-     "surviving": 124388,
-     "survival_rate": 0.27668216295571324
+     "commits": 6898,
+     "introduced": 452368,
+     "surviving": 125770,
+     "survival_rate": 0.27802585505606053
     }
    }
   ],
   "age_matched": {
    "tagged_rate": 0.6900955900072295,
-   "untagged_rate": 0.6433295129541162,
-   "gap": 0.04676607705311331,
+   "untagged_rate": 0.6525139069357739,
+   "gap": 0.037581683071455596,
    "buckets_used": 4,
    "tagged_lines_covered": 0.9995985225630319
   },
   "oldest_surviving": {
    "date": "2022-03-29",
-   "age_days": 1727,
+   "age_days": 1734,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 14378,
+ "total_commits": 14392,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 15,
+ "reports": 16,
  "reproduce": "re audit ghostty-org/ghostty --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/ghostty-org__ghostty.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/ghostty-org__ghostty.json",
  "license": "CC-BY-4.0"
 }

@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/lidge-ai/cli-jaw/",
  "badge": "https://causari.dev/r/lidge-ai/cli-jaw/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -18,23 +18,23 @@
  "verified": {
   "commits": 1361,
   "introduced": 445819,
-  "surviving": 195578,
-  "survival_rate": 0.43869372996664563,
-  "capped_survival_rate": 0.7446198865983982,
+  "surviving": 195421,
+  "survival_rate": 0.43834156911212846,
+  "capped_survival_rate": 0.7434221981410076,
   "median_survival": 0.6666666666666666,
   "largest_commit_share": 0.4732167090231686
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 4403,
-   "introduced": 648284,
-   "surviving": 459683,
-   "survival_rate": 0.7090765775493456,
-   "median_survival": 0.2647058823529412,
-   "capped_survival_rate": 0.7196580866977939,
-   "cap_lines": 661,
-   "largest_commit_share": 0.015124544181253896
+   "commits": 4405,
+   "introduced": 653627,
+   "surviving": 464601,
+   "survival_rate": 0.7108044802310798,
+   "median_survival": 0.2564102564102564,
+   "capped_survival_rate": 0.7197004267766095,
+   "cap_lines": 663,
+   "largest_commit_share": 0.015000910305112854
   },
   "by_age": [
    {
@@ -47,58 +47,58 @@
      "survival_rate": null
     },
     "untagged": {
-     "commits": 43,
-     "introduced": 13302,
-     "surviving": 12669,
-     "survival_rate": 0.9524131709517366
+     "commits": 4,
+     "introduced": 5392,
+     "surviving": 5111,
+     "survival_rate": 0.9478857566765578
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 98,
-     "introduced": 23484,
-     "surviving": 21291,
-     "survival_rate": 0.906617271333674
+     "commits": 8,
+     "introduced": 2660,
+     "surviving": 2495,
+     "survival_rate": 0.9379699248120301
     },
     "untagged": {
-     "commits": 989,
-     "introduced": 205532,
-     "surviving": 165722,
-     "survival_rate": 0.8063075336200689
+     "commits": 81,
+     "introduced": 24696,
+     "surviving": 23633,
+     "survival_rate": 0.9569565921606737
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 652,
-     "introduced": 57659,
-     "surviving": 41885,
-     "survival_rate": 0.7264260566433688
+     "commits": 161,
+     "introduced": 38398,
+     "surviving": 33718,
+     "survival_rate": 0.8781186520131257
     },
     "untagged": {
-     "commits": 1925,
-     "introduced": 227593,
-     "surviving": 154132,
-     "survival_rate": 0.6772264524831607
+     "commits": 1919,
+     "introduced": 346887,
+     "surviving": 262804,
+     "survival_rate": 0.7576069440480617
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 611,
-     "introduced": 364676,
-     "surviving": 132402,
-     "survival_rate": 0.3630674900459586
+     "commits": 1192,
+     "introduced": 404761,
+     "surviving": 159208,
+     "survival_rate": 0.393338290991474
     },
     "untagged": {
-     "commits": 1446,
-     "introduced": 201857,
-     "surviving": 127160,
-     "survival_rate": 0.6299509058392823
+     "commits": 2401,
+     "introduced": 276652,
+     "surviving": 173053,
+     "survival_rate": 0.6255259314951636
     }
    },
    {
@@ -135,15 +135,15 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.43869372996664563,
-   "untagged_rate": 0.6453549594815526,
-   "gap": -0.206661229514907,
+   "tagged_rate": 0.43834156911212846,
+   "untagged_rate": 0.6388794500248279,
+   "gap": -0.20053788091269947,
    "buckets_used": 3,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2026-02-24",
-   "age_days": 275,
+   "age_days": 303,
    "commits_before": 0,
    "introduced_before": 0,
    "tagged_commits_before": 0,
@@ -152,7 +152,7 @@
   }
  },
  "probable_commits": 0,
- "total_commits": 5764,
+ "total_commits": 5766,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 13,
+ "reports": 14,
  "reproduce": "re audit lidge-ai/cli-jaw --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/lidge-ai__cli-jaw.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/lidge-ai__cli-jaw.json",
  "license": "CC-BY-4.0"
 }

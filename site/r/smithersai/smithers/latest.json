@@ -5,10 +5,10 @@
  "url": "https://causari.dev/r/smithersai/smithers/",
  "badge": "https://causari.dev/r/smithersai/smithers/badge.svg",
  "report": {
-  "number": 15,
-  "id": "2026/15",
-  "date": "2026-12-21",
-  "url": "https://causari.dev/reports/survival/2026/15/"
+  "number": 16,
+  "id": "2026/16",
+  "date": "2026-12-28",
+  "url": "https://causari.dev/reports/survival/2026/16/"
  },
  "method": "v6",
  "tool": {
@@ -16,89 +16,89 @@
   "version": "0.5.0"
  },
  "verified": {
-  "commits": 18694,
-  "introduced": 11345446,
-  "surviving": 3209923,
-  "survival_rate": 0.28292611855012134,
-  "capped_survival_rate": 0.36780688987943577,
-  "median_survival": 0.007205764611689352,
-  "largest_commit_share": 0.2958747500979688
+  "commits": 18719,
+  "introduced": 11353064,
+  "surviving": 3212636,
+  "survival_rate": 0.28297523910725775,
+  "capped_survival_rate": 0.36753728724403917,
+  "median_survival": 0.007462686567164179,
+  "largest_commit_share": 0.2956762156894385
  },
  "interval_95": null,
  "baseline": {
   "untagged": {
-   "commits": 9009,
-   "introduced": 13240196,
-   "surviving": 1897399,
-   "survival_rate": 0.14330596012324892,
-   "median_survival": 0.0005139241397475533,
-   "capped_survival_rate": 0.3727141714822084,
-   "cap_lines": 1694,
-   "largest_commit_share": 0.2610167553410841
+   "commits": 10421,
+   "introduced": 13430121,
+   "surviving": 2061965,
+   "survival_rate": 0.1535328683933674,
+   "median_survival": 0.4166666666666667,
+   "capped_survival_rate": 0.40046038162603464,
+   "cap_lines": 1558,
+   "largest_commit_share": 0.25732552968063355
   },
   "by_age": [
    {
     "from_days": 0,
     "to_days": 30,
     "tagged": {
-     "commits": 126,
-     "introduced": 56109,
-     "surviving": 47158,
-     "survival_rate": 0.8404712256500739
+     "commits": 37,
+     "introduced": 23871,
+     "surviving": 18350,
+     "survival_rate": 0.7687151774119224
     },
     "untagged": {
-     "commits": 1460,
-     "introduced": 1149709,
-     "surviving": 887738,
-     "survival_rate": 0.7721414723203872
+     "commits": 2486,
+     "introduced": 540772,
+     "surviving": 476714,
+     "survival_rate": 0.8815434231062259
     }
    },
    {
     "from_days": 30,
     "to_days": 90,
     "tagged": {
-     "commits": 11421,
-     "introduced": 4529158,
-     "surviving": 2572513,
-     "survival_rate": 0.5679892377346959
+     "commits": 9820,
+     "introduced": 3954562,
+     "surviving": 2396866,
+     "survival_rate": 0.6061015101040267
     },
     "untagged": {
-     "commits": 3482,
-     "introduced": 829482,
-     "surviving": 392569,
-     "survival_rate": 0.4732700649320902
+     "commits": 2959,
+     "introduced": 1473877,
+     "surviving": 917434,
+     "survival_rate": 0.6224630684921469
     }
    },
    {
     "from_days": 90,
     "to_days": 180,
     "tagged": {
-     "commits": 5218,
-     "introduced": 5556821,
-     "surviving": 590195,
-     "survival_rate": 0.10621090727953987
+     "commits": 6605,
+     "introduced": 6070720,
+     "surviving": 797334,
+     "survival_rate": 0.13134092825892152
     },
     "untagged": {
-     "commits": 2501,
-     "introduced": 10084009,
-     "surviving": 616770,
-     "survival_rate": 0.06116317428911458
+     "commits": 3408,
+     "introduced": 10238433,
+     "surviving": 667495,
+     "survival_rate": 0.06519503521681491
     }
    },
    {
     "from_days": 180,
     "to_days": 365,
     "tagged": {
-     "commits": 1929,
-     "introduced": 1203358,
-     "surviving": 57,
-     "survival_rate": 4.7367450085510714e-05
+     "commits": 2257,
+     "introduced": 1303911,
+     "surviving": 86,
+     "survival_rate": 6.595542180409552e-05
     },
     "untagged": {
-     "commits": 1566,
-     "introduced": 1176996,
+     "commits": 1568,
+     "introduced": 1177039,
      "surviving": 322,
-     "survival_rate": 0.000273577820145523
+     "survival_rate": 0.0002735678257050106
     }
    },
    {
@@ -135,24 +135,24 @@
    }
   ],
   "age_matched": {
-   "tagged_rate": 0.28292611855012134,
-   "untagged_rate": 0.22273615422373233,
-   "gap": 0.06018996432638901,
+   "tagged_rate": 0.28297523910725775,
+   "untagged_rate": 0.25356587722961976,
+   "gap": 0.029409361877637985,
    "buckets_used": 4,
    "tagged_lines_covered": 1.0
   },
   "oldest_surviving": {
    "date": "2026-02-04",
-   "age_days": 319,
+   "age_days": 326,
    "commits_before": 771,
    "introduced_before": 959166,
    "tagged_commits_before": 249,
    "tagged_introduced_before": 669578,
-   "commits_before_share": 0.02782891174878181
+   "commits_before_share": 0.02645666049001441
   }
  },
  "probable_commits": 2,
- "total_commits": 27705,
+ "total_commits": 29142,
  "aggregated": true,
  "coverage": {
   "method": "v6",
@@ -166,8 +166,8 @@
   "sample_floor": 5,
   "small_sample": false
  },
- "reports": 12,
+ "reports": 13,
  "reproduce": "re audit smithersai/smithers --json",
- "bytes": "https://causari.dev/reports/survival/2026/15/repos/smithersai__smithers.json",
+ "bytes": "https://causari.dev/reports/survival/2026/16/repos/smithersai__smithers.json",
  "license": "CC-BY-4.0"
 }
