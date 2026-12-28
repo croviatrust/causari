@@ -1,43 +1,7 @@
 {
   "version": 1,
-  "generation": 104,
+  "generation": 105,
   "recent": [
-    {
-      "id": "1797806237500-7c97d01d",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-20T22:37:17.505Z",
-      "finished": "2026-12-20T22:44:32.958Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The 'explain' gap hypothesis (that `re audit --json` output can be deterministically reconstructed from a local git clone without the ledger) cannot be proven true or false with current evidence.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The code detects AI agents by parsing commit trailers (e.g., 'AI-Model', 'executed-by') and author fields. These are local git metadata, not ledger-dependent.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "The `is_generated_path` function filters out lockfiles and build outputs based on hardcoded paths, which is also local logic.",
-          "confidence": "unverified observation"
-        },
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "No explicit dependency on a 'ledger' state is visible in the provided code snippet for agent detection.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "The hypothesis that `re audit --json` requires external ledger state appears unsupported by the visible code, which relies solely on local git metadata. To validate this, I need to find where the 'ledger' is actually used in the audit flow or search for any non-local data sources.",
-      "probes": []
-    },
     {
       "id": "1797819798491-7408df1b",
       "repo": "croviatrust/causari",
@@ -616,12 +580,34 @@
       "findings": [],
       "next": "Retry file inspection with reduced scope or request specific file paths for targeted reading.",
       "probes": []
+    },
+    {
+      "id": "1798497974208-84487550",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-28T22:46:14.216Z",
+      "finished": "2026-12-28T22:51:38.200Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The failure mode (float hashing mismatch in `re audit` with serde_json 1.0.157) requires reading the specific serialization logic for floats in the seal subject or the audit JSON generation to identify where the stricter validation breaks. The current evidence shows the bundle structure but not the internal float handling code that likely needs adjustment (e.g., using `f64` vs `String` representation).",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit_seal.rs",
+          "repository": "self",
+          "sha": "eb7c70ad89e3a439062c4773cda199b5c111347f",
+          "note": "The code constructs the seal subject with `SealSubject { input: &input_bytes, output: audit_json, modality: \"text\" }`. The `audit_json` is a byte slice. The issue likely lies in how `seal::csc1_serialize` or `seal::emit` handles floats within that JSON if they are present, or how the strict validation in serde_json 1.0.157 rejects the float representation when re-serializing for hashing verification.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read src/seal.rs to understand how SealSubject is serialized and hashed, specifically looking for float handling logic that might be incompatible with serde_json 1.0.157's stricter validation.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 27,
+      "attempts": 28,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -648,8 +634,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Retry file inspection with reduced scope or request specific file paths for targeted reading.",
-    "attempts": 2
+    "question": "Read src/seal.rs to understand how SealSubject is serialized and hashed, specifically looking for float handling logic that might be incompatible with serde_json 1.0.157's stricter validation.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -661,9 +647,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 100,
+        "attempts": 101,
         "verified": 0,
-        "lastSeen": 104
+        "lastSeen": 105
       },
       {
         "id": "critic",
@@ -671,9 +657,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 100,
+        "attempts": 101,
         "verified": 0,
-        "lastSeen": 104
+        "lastSeen": 105
+      },
+      {
+        "id": "specialist-d0ca457ce534c571",
+        "role": "engineering",
+        "mission": "Fix the failure where `re audit` fails to correctly hash floats in the seal subject when using `serde_json` 1.0.157's stricter validation, causing verification mismatches.",
+        "parent": "crovia",
+        "born": 105,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 105
       },
       {
         "id": "specialist-11c96a7bb9a40258",
@@ -724,27 +720,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 99
-      },
-      {
-        "id": "specialist-32f4de956aff8638",
-        "role": "engineering",
-        "mission": "Validate that the `SurvivalReport` aggregation logic in `src/audit.rs` correctly handles commits with missing machine-readable authorship signals by excluding them from headline figures while still counting them against the `Baseline` for method v3.",
-        "parent": "crovia",
-        "born": 98,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 98
       }
     ],
     "last": {
-      "episode": "1798459098773-82158488",
+      "episode": "1798497974208-84487550",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-11c96a7bb9a40258",
+        "specialist-d0ca457ce534c571",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
