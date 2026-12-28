@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 102,
+  "generation": 103,
   "recent": [
-    {
-      "id": "1797773771336-9170ed60",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-20T13:36:11.342Z",
-      "finished": "2026-12-20T13:42:36.724Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The `re audit --explain` command currently aggregates detection results into totals (e.g., total lines, agent counts) but lacks per-commit granularity in its output. The code in `src/audit.rs` shows how individual detections are built with specific evidence (SHA, line numbers), but the aggregation logic (likely in a separate module or function not yet read) only produces summary statistics. Without seeing the aggregation logic, I cannot determine exactly where to inject the per-commit JSON structure while maintaining backward compatibility.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "85e8a4109868b9fd9b7061c244cfcebe7093658b",
-          "note": "Individual detections are constructed with `agent`, `confidence`, and `evidence` fields (e.g., `trailer: <line>`, `author: <name> <email>`), but the current output format appears to be an aggregate summary rather than a per-commit breakdown.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "What is the exact command-line argument or function name responsible for generating the aggregate totals in `re audit --explain`? I need to locate where these totals are calculated to understand how to extend them with per-commit evidence.",
-      "probes": []
-    },
     {
       "id": "1797791979968-6d97eeb0",
       "repo": "croviatrust/causari",
@@ -616,12 +594,34 @@
       "error": "",
       "findings": [],
       "probes": []
+    },
+    {
+      "id": "1798426766380-514b25eb",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-28T02:59:26.388Z",
+      "finished": "2026-12-28T03:05:25.684Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The regression involves newer serde versions failing to hash floats correctly in the seal subject during `re audit`. The provided code (`src/audit_seal.rs`) shows that `issue()` constructs a `SealSubject` with `output: audit_json`, which is serialized via `csc1_serialize()`. However, the `VerifiedAudit` struct and related verification logic do not explicitly handle float serialization differences between serde versions. The root cause likely lies in how floats are serialized in the audit JSON itself (e.g., `coverage.shallow` or similar fields) when using newer serde, causing a hash mismatch during verification. Without seeing the actual failing test output or the specific audit JSON structure containing floats, I cannot propose a concrete fix that is falsifiable. The evidence provided does not show where floats are being serialized in the audit JSON that gets hashed.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit_seal.rs",
+          "repository": "self",
+          "sha": "bcea6106d80202b6d5c5905371dee8e50c4bfe04",
+          "note": "The `issue()` function serializes `audit_json` to bytes via `csc1_serialize()` before hashing, but the code does not explicitly handle float serialization variations between serde versions. The `VerifiedAudit` struct parses JSON but does not show how it handles float precision differences that could cause hash mismatches.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Run a probe with the failing regression test to observe the exact error message and the specific float values in the audit JSON that are causing the hash mismatch. This will provide the concrete evidence needed to formulate a falsifiable hypothesis and edit.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 25,
+      "attempts": 26,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -646,7 +646,11 @@
     }
   },
   "hypotheses": [],
-  "pendingResearch": null,
+  "pendingResearch": {
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "Run a probe with the failing regression test to observe the exact error message and the specific float values in the audit JSON that are causing the hash mismatch. This will provide the concrete evidence needed to formulate a falsifiable hypothesis and edit.",
+    "attempts": 1
+  },
   "fleet": {
     "version": 1,
     "parent": "crovia",
@@ -657,9 +661,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 98,
+        "attempts": 99,
         "verified": 0,
-        "lastSeen": 102
+        "lastSeen": 103
       },
       {
         "id": "critic",
@@ -667,9 +671,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 98,
+        "attempts": 99,
         "verified": 0,
-        "lastSeen": 102
+        "lastSeen": 103
+      },
+      {
+        "id": "specialist-aaafd0dda7cfe442",
+        "role": "engineering",
+        "mission": "Fix the regression where `re audit` fails to correctly hash floats in the seal subject when using newer serde versions, causing verification failures.",
+        "parent": "crovia",
+        "born": 103,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 103
       },
       {
         "id": "specialist-31602aab39d78c30",
@@ -720,27 +734,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 97
-      },
-      {
-        "id": "specialist-eaf7229141d5a2a5",
-        "role": "engineering",
-        "mission": "Validate that the PNX (Provenance Network eXchange) containment mechanism in `src/pnx.rs` and `src/commands/pnx.rs` correctly enforces filesystem isolation when interacting with upstream OpenCode repositories, specifically addressing issue #101 regarding AgentCrash failures.",
-        "parent": "crovia",
-        "born": 96,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 96
       }
     ],
     "last": {
-      "episode": "1798412561493-5c3f6789",
+      "episode": "1798426766380-514b25eb",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-31602aab39d78c30",
+        "specialist-aaafd0dda7cfe442",
         "critic"
       ],
-      "modelCalls": 4,
+      "modelCalls": 7,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
