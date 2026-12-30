@@ -174,6 +174,64 @@ def metadata(f: dict[str, Any], version: str, concept_doi: str | None) -> dict[s
 
 
 # ----------------------------------------------------------------------------- deposit
+# Recovery guard: a gateway timeout is not proof that the upload failed.
+# Never retry newversion or publish automatically. Reconcile only the same file
+# in the exact same draft, using Zenodo's reported size and MD5 transport checksum.
+
+def _file_matches(obj: dict, key: str, blob: bytes) -> bool:
+    try:
+        name = obj.get("key", obj.get("filename", obj.get("name")))
+        checksum = obj.get("checksum", "").removeprefix("md5:").lower()
+        size = int(obj.get("size", obj.get("filesize", -1)))
+        return name == key and size == len(blob) and checksum == hashlib.md5(blob, usedforsecurity=False).hexdigest()
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+def _upload_verified(dep_id: int, bucket: str, key: str, blob: bytes, attempts: int = 3) -> tuple[bool, dict | None]:
+    import time
+    headers = {"Content-Type": "application/octet-stream", "Authorization": f"Bearer {TOKEN}"}
+    for i in range(attempts):
+        try:
+            st, body = http("PUT", f"{bucket}/{key}", headers, data=blob)
+        except (TimeoutError, urllib.error.URLError):
+            st, body = 504, {"error": "ambiguous upload transport failure"}
+        if st in (200, 201) and isinstance(body, dict) and _file_matches(body, key, blob):
+            return True, None
+        if st not in (200, 201, 500, 502, 503, 504):
+            return False, {"status": st, "body": body}
+        try:
+            rst, entries = http("GET", f"{ZENODO_API}/deposit/depositions/{dep_id}/files", auth())
+        except (TimeoutError, urllib.error.URLError):
+            return False, {"status": st, "error": "cannot reconcile draft file state"}
+        if rst != 200 or not isinstance(entries, list):
+            return False, {"status": rst, "error": "cannot reconcile draft file state"}
+        matches = [f for f in entries if isinstance(f, dict) and f.get("filename", f.get("name", f.get("key"))) == key]
+        if matches:
+            if len(matches) == 1 and _file_matches(matches[0], key, blob):
+                return True, None
+            return False, {"status": st, "error": "existing file differs or is ambiguous; no overwrite"}
+        if st in (200, 201):
+            return False, {"status": st, "error": "success response but file identity unconfirmed"}
+        if i+1 < attempts:
+            time.sleep(2**i)
+    return False, {"status": st, "error": "bounded upload retry exhausted; inspect existing draft"}
+
+def _parent_for_new_version(env: dict) -> int | None:
+    reports = env.get("reports", {})
+    if not reports:
+        if env.get("concept_id"):
+            raise ValueError("concept exists but published-version state is missing")
+        return None
+    # Zenodo requires the ID of the latest published version, not the concept ID.
+    # Operator must confirm the remote latest published record before recovery.
+    rows = list(reports.values())
+    if any(not isinstance(r.get("id"), int) or not r.get("published_at") for r in rows):
+        raise ValueError("incomplete published-version state")
+    ranked = sorted(rows, key=lambda r: r["published_at"], reverse=True)
+    if len(ranked)>1 and ranked[0]["published_at"]==ranked[1]["published_at"]:
+        raise ValueError("ambiguous latest published version")
+    return ranked[0]["id"]
+
 
 def deposit(files: dict[str, bytes], meta: dict[str, Any], parent_id: int | None) -> tuple[dict | None, dict | None]:
     if parent_id:
@@ -190,10 +248,9 @@ def deposit(files: dict[str, bytes], meta: dict[str, Any], parent_id: int | None
     for fobj in dep.get("files", []):
         http("DELETE", f"{ZENODO_API}/deposit/depositions/{dep_id}/files/{fobj['id']}", auth())
     for name, blob in files.items():
-        st, r = http("PUT", f"{bucket}/{name.replace('/', '__')}",
-                     {"Content-Type": "application/octet-stream", "Authorization": f"Bearer {TOKEN}"}, data=blob)
-        if st not in (200, 201):
-            return None, {"step": f"upload {name}", "status": st, "body": r}
+        ok, err = _upload_verified(dep_id, bucket, name.replace('/', '__'), blob)
+        if not ok:
+            return None, {"step": f"upload {name}", **(err or {})}
     st, body = http("PUT", f"{ZENODO_API}/deposit/depositions/{dep_id}", auth(), data=json.dumps(meta).encode())
     if st != 200:
         return None, {"step": "metadata", "status": st, "body": body}
@@ -264,13 +321,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print(json.dumps({
             "dry_run": True, "api": ZENODO_API, "sandbox": SANDBOX, "report": f["id"], "version": version,
-            "parent_record": env.get("concept_id"), "concept_doi": env.get("concept_doi"),
+            "parent_record": _parent_for_new_version(env), "concept_doi": env.get("concept_doi"),
             "files": [{"path": k, "bytes": len(v), "sha256": hashlib.sha256(v).hexdigest()} for k, v in sorted(files.items())],
             "content_sha256": digest, "metadata": meta["metadata"],
         }, indent=1, ensure_ascii=False))
         return 0
 
-    pub, err = deposit(files, meta, env.get("concept_id"))
+    try:
+        parent = _parent_for_new_version(env)
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc)}))
+        return 4
+    pub, err = deposit(files, meta, parent)
     if err:
         print(json.dumps({"error": err}, indent=1))
         return 4
