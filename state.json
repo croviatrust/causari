@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 109,
+  "generation": 110,
   "recent": [
-    {
-      "id": "1797930914688-24984259",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-22T09:15:14.695Z",
-      "finished": "2026-12-22T09:19:47.854Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Insufficient code context to implement the specific logic for excluding low-confidence authors from headline figures while including them in baseline calculations.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/commands/audit.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "File exists but content was not read due to previous error; cannot verify how survival statistics are aggregated or where confidence thresholds are applied.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read src/commands/audit.rs from offset 0 again, or search for 'confidence' and 'survival' in the codebase to locate the aggregation logic before proposing an edit.",
-      "probes": []
-    },
     {
       "id": "1797958912005-d3e371ac",
       "repo": "croviatrust/causari",
@@ -612,6 +590,20 @@
       ],
       "next": "Define a falsifiable hypothesis: If synthetic AI commits are injected without machine-readable metadata signatures, the 'survival' metric (lines surviving at HEAD) will drop below 95% within 3 iterations. Next experiment: Create a test fixture in src/pnx.rs that simulates missing signature metadata and measures survival rate.",
       "probes": []
+    },
+    {
+      "id": "1798623501176-faec89fb",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-30T09:38:21.184Z",
+      "finished": "2026-12-30T09:43:01.953Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout on inference; cannot proceed with falsifiable experiment without reading code first.",
+      "error": "",
+      "findings": [],
+      "next": "Read src/pnx.rs fully, then read resident/strategy.json to understand current commit generation logic before constructing the falsifiable experiment.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -629,7 +621,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 27,
+      "attempts": 28,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -644,8 +636,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Define a falsifiable hypothesis: If synthetic AI commits are injected without machine-readable metadata signatures, the 'survival' metric (lines surviving at HEAD) will drop below 95% within 3 iterations. Next experiment: Create a test fixture in src/pnx.rs that simulates missing signature metadata and measures survival rate.",
-    "attempts": 1
+    "question": "Read src/pnx.rs fully, then read resident/strategy.json to understand current commit generation logic before constructing the falsifiable experiment.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -657,9 +649,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 105,
+        "attempts": 106,
         "verified": 0,
-        "lastSeen": 109
+        "lastSeen": 110
       },
       {
         "id": "critic",
@@ -667,9 +659,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 105,
+        "attempts": 106,
         "verified": 0,
-        "lastSeen": 109
+        "lastSeen": 110
+      },
+      {
+        "id": "specialist-8597e30ad20ce9db",
+        "role": "engineering",
+        "mission": "Construct a falsifiable experiment to verify that synthetic AI commits lacking explicit machine-readable metadata signatures result in a survival rate (lines surviving at HEAD) dropping below 95% within three iterations, as hypothesized in the pending focus.",
+        "parent": "crovia",
+        "born": 110,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 110
       },
       {
         "id": "specialist-de0e29c82e6eeed9",
@@ -720,27 +722,17 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 105
-      },
-      {
-        "id": "specialist-11c96a7bb9a40258",
-        "role": "engineering",
-        "mission": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-        "parent": "crovia",
-        "born": 104,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 104
       }
     ],
     "last": {
-      "episode": "1798596113217-805cfe13",
+      "episode": "1798623501176-faec89fb",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-de0e29c82e6eeed9",
+        "specialist-8597e30ad20ce9db",
         "critic"
       ],
-      "modelCalls": 7,
+      "modelCalls": 4,
       "note": "Verified means source-case execution; business value and transfer remain unmeasured."
     }
   },
