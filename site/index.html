@@ -31,6 +31,7 @@
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt" />
   <link rel="alternate" type="application/atom+xml" href="/reports/survival/feed.xml" title="Causari Survival Report" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence.css?v=8bba6555c4" />
 
   <script type="application/ld+json">
   {
@@ -111,12 +112,19 @@
 
 <main id="main">
 
-<section class="hero">
+<section class="hero evidence-hero">
   <div class="container">
     <p class="eyebrow">∵ causari · part of the <a href="https://croviatrust.com" rel="noopener">Crovia</a> family · v0.5.0</p>
-    <h1>AI-written code has no author. It has causes. Causari records them.</h1>
+    <div class="hero-layout"><div>
+        <h1>AI code.<br>What survives?</h1>
     <p class="lede">How many lines from AI-tagged commits are still alive in your repository? One command, any git repo, no setup. A count, not a grade.</p>
 
+        <div class="actions"><a class="btn btn-primary" href="/reports/survival/">Explore the evidence</a><a class="btn" href="/verify/">Verify a seal</a></div>
+      </div><aside class="evidence-panel" aria-label="Latest Survival Report">
+        <p class="evidence-kicker">01 / Public record</p><h2 id="evidence-title">Latest Survival Report</h2><p class="evidence-date" id="evidence-date">Weekly · numbered · dated</p><span class="deposit" id="evidence-deposit">DOI not evaluated</span>
+        <dl><div><dt>Line-weighted survival</dt><dd class="evidence-number" id="evidence-survival">See report</dd></div><div><dt>Repositories aggregated</dt><dd class="evidence-number" id="evidence-repos">See report</dd></div></dl>
+        <div class="evidence-rule"><span id="evidence-interval">Interval: consult the report.</span> Counts describe the selected repositories, not all open source. <a href="/method">Read the method and limits.</a></div><a class="evidence-record" href="/reports/survival/">Read the weekly record →</a><p class="evidence-rule" id="evidence-status" role="status">Published values from latest.json; otherwise see the report itself.</p>
+      </aside></div>
     <div class="term term-hero">
       <div class="term-head"><span>install · audit</span><button class="copy" data-copy="install" aria-label="Copy the install and audit commands">copy</button></div>
 <pre translate="no" id="install"><code translate="no">curl -fsSL https://causari.dev/install.sh | sh
@@ -260,7 +268,7 @@ src/auth.ts:42  ⊢  introduced by event 2d070eb8cf
       <div class="screen-text">
         <p class="eyebrow">04 · report · weekly</p>
         <h2>One numbered report a week, on open-source repositories.</h2>
-        <p>The Survival Report counts, for each measured repository, the lines introduced by AI-tagged commits and the lines <code translate="no">git blame</code> still attributes to them at HEAD. Alphabetical and unranked, with intervals over the sample, a DOI per report, and opt-out by pull request; every row links to the audit bytes behind it.</p>
+        <p>The Survival Report counts, for each measured repository, the lines introduced by AI-tagged commits and the lines <code translate="no">git blame</code> still attributes to them at HEAD. Alphabetical and unranked, with intervals over the sample, a DOI where the archive records an assigned deposit, and opt-out by pull request; every row links to the audit bytes behind it.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/reports/survival/">Read the Survival Report</a>
           <a class="small" href="/reports/survival/feed.xml">Atom feed</a>
@@ -290,7 +298,7 @@ src/auth.ts:42  ⊢  introduced by event 2d070eb8cf
   </div>
 </section>
 
-<section id="install" class="screen">
+<section id="install-options" class="screen">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">install</p>
@@ -359,5 +367,6 @@ jobs:
 </footer>
 
 <script src="/app.js?v=b8add14453" defer></script>
+<script defer src="/evidence.js?v=09b1fd544a"></script>
 </body>
 </html>

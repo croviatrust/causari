@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://causari.dev/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence.css?v=8bba6555c4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,7 +86,7 @@
 
   <h2 id="the-record"><span class="no">3</span>The public record</h2>
   <ul class="facts">
-    <li>The Survival Report is weekly, numbered and dated, and each report has a Zenodo DOI. The latest is <span data-fact="title">the one named in latest.json</span><span data-fact="date-p"></span>: <span data-fact="repositories">its repository count</span> repositories aggregated, survival <span data-fact="survival">as stated there</span><span data-fact="interval"></span>, DOI <span data-fact="doi">in the file</span>.
+    <li>The Survival Report is weekly, numbered and dated. A Zenodo DOI is listed after its deposit is recorded; until then the report page provides the public reference. The latest is <span data-fact="title">the one named in latest.json</span><span data-fact="date-p"></span>: <span data-fact="repositories">its repository count</span> repositories aggregated, survival <span data-fact="survival">as stated there</span><span data-fact="interval"></span>, DOI <span data-fact="doi">not recorded (consult the report for the deposit status)</span>.
       <span class="check">Check: <a href="/reports/survival/latest.json">latest.json</a> (JSON, CORS open), <a href="/reports/survival/feed.xml">Atom feed</a>, <a href="/reports/survival/">archive</a>; each report's <code translate="no">report.json</code> holds the exact bytes of every audit.</span></li>
     <li>Every number in a report is reproducible by anyone with git and the binary: the same command, the same commit, the same method version.
       <span class="check">Check: <code translate="no">re audit &lt;owner/repo&gt; --json</code> and compare with the row's <code translate="no">repos/&lt;owner__repo&gt;.json</code>; the report names the commit it measured.</span></li>
@@ -103,8 +104,8 @@
       <span class="check">Check: each registry page names the version and the repository.</span></li>
     <li>Integrations: the GitHub Action <a href="https://github.com/marketplace/actions/causari-survival-audit" rel="noopener">Causari Survival Audit</a> (<code translate="no">uses: croviatrust/causari@v1</code>); the MCP server <code translate="no">io.github.croviatrust/causari</code> in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.croviatrust/causari" rel="noopener">MCP registry</a> (<code translate="no">re mcp</code>); a Claude Code plugin marketplace in the repository.
       <span class="check">Check: the linked registry entries; <code translate="no">re mcp --install</code> prints the client configuration.</span></li>
-    <li>Data: every Survival Report is also published as a dataset, <a href="https://huggingface.co/datasets/CroviaResearch/causari-survival" rel="noopener"><code translate="no">CroviaResearch/causari-survival</code></a> on Hugging Face (CC-BY-4.0): one row per repository per report, one per report, one per agent, plus the raw report bytes unchanged.
-      <span class="check">Check: <code translate="no">raw/&lt;report-id&gt;/report.json</code> there is byte-identical to <code translate="no">/reports/survival/&lt;report-id&gt;/report.json</code> here; the builder is <code translate="no">scripts/survival_dataset.py</code>.</span></li>
+    <li>Data: published reports are mirrored to the dataset as synchronization completes, <a href="https://huggingface.co/datasets/CroviaResearch/causari-survival" rel="noopener"><code translate="no">CroviaResearch/causari-survival</code></a> on Hugging Face (CC-BY-4.0). The mirror may lag behind the public record: one row per repository per synchronized report, one per report, one per agent, plus the raw report bytes unchanged.
+      <span class="check">Check: for a synchronized report, compare its <code translate="no">raw/&lt;report-id&gt;/report.json</code> there to <code translate="no">/reports/survival/&lt;report-id&gt;/report.json</code> here; the builder is <code translate="no">scripts/survival_dataset.py</code>.</span></li>
     <li>Standards it produces or consumes: <code translate="no">crovia.seal.v1</code> receipts (<code translate="no">re audit --seal</code>, <code translate="no">re seal verify</code>, browser verifier at <a href="/verify/">/verify</a>), single-axis audit diffs <code translate="no">causari.audit_diff.v1</code> (<code translate="no">re audit --diff</code>), and the PNX run sheet profile <code translate="no">crovia.pnx.v1</code>, specified at <a href="https://croviatrust.com/registry/" rel="noopener">croviatrust.com/registry</a>.
       <span class="check">Check: verify a seal with the network off at <a href="/verify/">/verify</a>.</span></li>
   </ul>
@@ -119,7 +120,7 @@
 
   <h2 id="cite"><span class="no">6</span>How to cite</h2>
   <ul class="facts">
-    <li>The software: <a href="https://github.com/croviatrust/causari/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a> (Crovia Trust, Causari, version and date of the release used). A report: its own DOI, printed on its page and in its <code translate="no">report.json</code>. The software and a report are different objects and are cited separately.
+    <li>The software: <a href="https://github.com/croviatrust/causari/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a> (Crovia Trust, Causari, version and date of the release used). A report: cite its DOI when assigned, otherwise its numbered report page and date. The deposit status is shown on its page and in its <code translate="no">report.json</code>. The software and a report are different objects and are cited separately.
       <span class="check">Check: <code translate="no">jq .doi latest.json</code>.</span></li>
   </ul>
 
