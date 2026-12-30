@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 110,
+  "generation": 111,
   "recent": [
-    {
-      "id": "1797958912005-d3e371ac",
-      "repo": "croviatrust/causari",
-      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-      "started": "2026-12-22T17:01:52.012Z",
-      "finished": "2026-12-22T17:11:21.015Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "No code changes were made in the last two turns (turns 1-2) because no regression bug was found in `SurvivalReport` aggregation logic within the inspected files (`src/audit.rs`). The 'blood type 0' design rule violation described in the prompt does not appear to exist in the current codebase, or it is located in a different module not yet examined.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "The file contains agent detection logic and path filtering (`is_generated_path`), but no `SurvivalReport` aggregation function or logic for calculating `VERIFIED_RATE` was found in the inspected section (offset 12500). The code correctly separates 'Verified' (confidence >= threshold) from 'Probable' (confidence < threshold) via `classify`, but the specific regression where probable commits are incorrectly included in the denominator is not visible here.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Please specify the exact path to the file containing `SurvivalReport` aggregation logic, or provide a search query for 'VERIFIED_RATE' so I can locate and investigate the bug directly.",
-      "probes": []
-    },
     {
       "id": "1797977704123-363e40b7",
       "repo": "croviatrust/causari",
@@ -604,6 +582,20 @@
       "findings": [],
       "next": "Read src/pnx.rs fully, then read resident/strategy.json to understand current commit generation logic before constructing the falsifiable experiment.",
       "probes": []
+    },
+    {
+      "id": "1798670121588-ac6e21f3",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-30T22:35:21.604Z",
+      "finished": "2026-12-30T22:40:07.479Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Timeout occurred during file inspection; cannot proceed with falsifiable experiment without reading source code first.",
+      "error": "",
+      "findings": [],
+      "next": "Please specify a small, focused file path (e.g., src/commands/pnx.rs or docs/pnx.md) and the specific offset to read so I can construct the experiment.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -621,7 +613,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 28,
+      "attempts": 29,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -636,8 +628,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-    "question": "Read src/pnx.rs fully, then read resident/strategy.json to understand current commit generation logic before constructing the falsifiable experiment.",
-    "attempts": 2
+    "question": "Please specify a small, focused file path (e.g., src/commands/pnx.rs or docs/pnx.md) and the specific offset to read so I can construct the experiment.",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -649,9 +641,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 106,
+        "attempts": 107,
         "verified": 0,
-        "lastSeen": 110
+        "lastSeen": 111
       },
       {
         "id": "critic",
@@ -659,9 +651,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 106,
+        "attempts": 107,
         "verified": 0,
-        "lastSeen": 110
+        "lastSeen": 111
+      },
+      {
+        "id": "specialist-25100404570c52ff",
+        "role": "engineering",
+        "mission": "Explore a new capability by constructing a small falsifiable experiment.",
+        "parent": "crovia",
+        "born": 111,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 111
       },
       {
         "id": "specialist-8597e30ad20ce9db",
@@ -712,24 +714,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 106
-      },
-      {
-        "id": "specialist-d0ca457ce534c571",
-        "role": "engineering",
-        "mission": "Fix the failure where `re audit` fails to correctly hash floats in the seal subject when using `serde_json` 1.0.157's stricter validation, causing verification mismatches.",
-        "parent": "crovia",
-        "born": 105,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 105
       }
     ],
     "last": {
-      "episode": "1798623501176-faec89fb",
+      "episode": "1798670121588-ac6e21f3",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-8597e30ad20ce9db",
+        "specialist-25100404570c52ff",
         "critic"
       ],
       "modelCalls": 4,
