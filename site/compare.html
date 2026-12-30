@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://causari.dev/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,21 +59,22 @@
 
 <main id="main" class="article">
   <p class="eyebrow">compare · what each instrument counts</p>
-  <h1>causari and the other ways to count</h1>
+  <h1>Choose the right measurement.</h1>
   <p class="version">Each cell is a fact we can defend from public documentation or from the code. Where a vendor has not published something, the cell says <em>not stated publicly</em> rather than guessing. If a cell is wrong, <a href="https://github.com/croviatrust/causari/issues" rel="noopener">open an issue</a>; it is corrected in public.</p>
 
   <p class="lede">Different tools answer different questions. <code translate="no">git blame</code> answers "which commit last touched this line". A vendor's usage dashboard answers "how much was this product used". A churn report answers "how much code changed soon after it was written". A DORA dashboard answers "how fast and how safely does this team ship". <code translate="no">re audit</code> answers one question only: of the lines that commits with AI authorship metadata introduced, how many does <code translate="no">git blame</code> still attribute to them. None of these replaces another.</p>
 
-  <div class="tbl-scroll wide">
-  <table class="tbl">
+  <p class="doc-scroll-hint">Compare the questions each instrument answers; scroll horizontally if needed.</p>
+  <div class="tbl-scroll wide" role="region" aria-label="Instrument comparison table" tabindex="0">
+  <table class="tbl"><caption>Publicly documented capabilities, not a ranking</caption>
     <thead>
       <tr>
-        <th></th>
-        <th><code translate="no">git blame</code> alone</th>
-        <th>Copilot metrics API / dashboards</th>
-        <th>GitClear-style churn reports</th>
-        <th>DORA-type dashboards</th>
-        <th>causari (<code translate="no">re audit</code>)</th>
+        <th scope="col">Question</th>
+        <th scope="col"><code translate="no">git blame</code> alone</th>
+        <th scope="col">Copilot metrics API / dashboards</th>
+        <th scope="col">GitClear-style churn reports</th>
+        <th scope="col">DORA-type dashboards</th>
+        <th scope="col">causari (<code translate="no">re audit</code>)</th>
       </tr>
     </thead>
     <tbody>
@@ -154,7 +156,7 @@
 
   <div class="proof-grid" id="check">
     <div class="proof">
-      <h3>Check our numbers yourself</h3>
+      <h2>Check our numbers yourself</h2>
       <p>Every row of the <a href="/reports/survival/">Survival Report</a> names the command that reproduces it. Report #1 counted 462,838 of 754,476 lines from 12,349 AI-tagged commits still at HEAD across 10 repositories (61.3 %, 95 % bootstrap interval over the sample 53.0 % to 64.9 %). Run the audit, sign it, and verify the seal with nothing but the file.</p>
 <pre translate="no"><code translate="no">re audit owner/repo --json        <span class="dim"># the exact bytes behind a row</span>
 re audit --seal                   <span class="dim"># signed, bound to the commit</span>
@@ -162,6 +164,7 @@ re seal verify audit.seal.json    <span class="dim"># offline · or drop it on c
       <p><a class="btn" href="/verify/">Verify a seal in the browser</a></p>
     </div>
   </div>
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare" aria-current="page">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">

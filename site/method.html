@@ -15,6 +15,7 @@
   <meta property="og:image" content="https://causari.dev/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,13 +53,13 @@
 </header>
 
 <main id="main" class="article">
-  <p class="eyebrow">method · v6 · this page changes only when the method does</p>
-  <h1>Method</h1>
+  <p class="eyebrow">method · v6 · public, versioned rules</p>
+  <h1>How the measurement works.</h1>
   <p class="version">Applies to <code translate="no">re audit</code> in this source. Sections 1–4 are the rules this source computes (method v6). Section 5 is what v2 changed, section 6 what v3 added, <a href="#v4">section 6b</a> the rule v4 changed, <a href="#v5">section 6c</a> what v5 hardened, and <a href="#v6">section 6d</a> the one rule v6 changed. The published binary 0.5.0 (2026-10-21) is method v6. <code translate="no">install.sh</code>, <code translate="no">cargo install</code>, npm and PyPI install that binary. 0.4.1 (2026-10-08, commit d4c4949) was method v4; no binary ever shipped v5. Published reports stay on the method that produced them. Reports #1 and #2 are method v2. Reports #3 and #4, and any audit produced by the 0.3.0 release, are method v3. Report #4 is <a href="https://doi.org/10.5281/zenodo.23196011">10.5281/zenodo.23196011</a>. Reports #5 (2026-10-12) and #6 (2026-10-19) are method v4, measured with causari 0.4.1. This source does not recompute them.</p>
 
-  <p class="lede">Causari publishes counts about repositories that are not ours. The only honest way to do
-  that is to publish, next to every number, exactly how it was obtained, what it cannot see,
-  and how to reproduce or contest it. This page is that.</p>
+  <p class="lede">Every published number comes with its measurement rule, known blind spots and a way to reproduce or contest it. This is the complete method used by Causari.</p>
+
+  <nav class="doc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li><a href="#counted">What is counted</a></li><li><a href="#survival">How survival is computed</a></li><li><a href="#cannot-see">What it cannot see</a></li><li><a href="#misleads">Known ways the number misleads (method v1)</a></li><li><a href="#v2">Method v2</a></li><li><a href="#v3">Method v3: the same repository as the baseline</a></li><li><a href="#v4">Method v4: a git-ai note needs a named tool</a></li><li><a href="#v5">Method v5: HEAD-tree purity, rename-aware numstat, and single-axis evidence diffs</a></li><li><a href="#v6">Method v6: both sides of the ratio read the same paths</a></li><li><a href="#reproduce">Reproduce or contest any number</a></li><li><a href="#selection">How repositories are selected</a></li><li><a href="#evidence">Evidence classes in the ledger</a></li><li><a href="#not-do">What we do not do</a></li></ol></nav>
 
   <h2 id="counted"><span class="no">1</span>What is counted</h2>
   <p>For a repository at a given HEAD, <code translate="no">re audit</code> walks <code translate="no">git log --no-merges</code>
@@ -66,9 +67,10 @@
   message trailers and the author identity. No model, no heuristic on the diff, no guess from
   style. Merge commits are excluded.</p>
 
-  <div class="tbl-scroll">
-  <table class="tbl">
-    <thead><tr><th>Signal</th><th>Class</th></tr></thead>
+  <p class="doc-scroll-hint">Read the classification table; scroll horizontally if needed.</p>
+  <div class="tbl-scroll" role="region" aria-label="Commit classification rules" tabindex="0">
+  <table class="tbl"><caption>Commit metadata signals and their classification</caption>
+    <thead><tr><th scope="col">Signal</th><th scope="col">Class</th></tr></thead>
     <tbody>
     <tr><td>git-ai note under <code translate="no">refs/notes/ai</code> that names a non-empty tool in <code translate="no">sessions</code> or <code translate="no">prompts</code></td><td>VERIFIED · that tool</td></tr>
     <tr><td>Trailers <code translate="no">Drafted-With</code>, <code translate="no">Executed-By</code>, <code translate="no">AI-Model</code>, <code translate="no">AI-Agent</code>, <code translate="no">AI-Tool</code>, <code translate="no">AI-Assisted: yes</code> and the <code translate="no">AI-*</code> family with a positive value</td><td>VERIFIED</td></tr>
@@ -365,6 +367,7 @@ hooks / proxy / record  →  .causari/ ledger  →  re why, trace, impact, lens
   <p class="version">Context: <a href="https://arxiv.org/abs/2601.16809" rel="noopener">"Will It Survive?", arXiv 2601.16809</a>
   measures the same question on 201 projects with a different detector and finds agent-authored
   code is modified less often than human code. Our counts should be read next to it, not instead of it.</p>
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method" aria-current="page">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">

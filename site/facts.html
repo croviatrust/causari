@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://causari.dev/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
   <link rel="stylesheet" href="/evidence.css?v=8bba6555c4" />
   <script type="application/ld+json">
   {
@@ -59,8 +60,10 @@
 
 <main id="main" class="article">
   <p class="eyebrow">facts · each with the way to check it</p>
-  <h1>What is true about causari</h1>
+  <h1>Facts you can check.</h1>
   <p class="version">Short statements, written for a person or a program that has to decide whether to rely on this tool. Every statement ends with how to check it, from outside, without trusting this page. Where a number changes weekly the page reads it from <a href="/reports/survival/latest.json">latest.json</a> and says when it did not.</p>
+
+  <nav class="doc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#what-it-does-not-claim">What it does not claim</a></li><li><a href="#the-record">The public record</a></li><li><a href="#where-published">Where it is published</a></li><li><a href="#use">What is known about its use</a></li><li><a href="#cite">How to cite</a></li></ol></nav>
 
   <h2 id="what-it-is"><span class="no">1</span>What it is</h2>
   <ul class="facts">
@@ -87,7 +90,7 @@
   <h2 id="the-record"><span class="no">3</span>The public record</h2>
   <ul class="facts">
     <li>The Survival Report is weekly, numbered and dated. A Zenodo DOI is listed after its deposit is recorded; until then the report page provides the public reference. The latest is <span data-fact="title">the one named in latest.json</span><span data-fact="date-p"></span>: <span data-fact="repositories">its repository count</span> repositories aggregated, survival <span data-fact="survival">as stated there</span><span data-fact="interval"></span>, DOI <span data-fact="doi">not recorded (consult the report for the deposit status)</span>.
-      <span class="check">Check: <a href="/reports/survival/latest.json">latest.json</a> (JSON, CORS open), <a href="/reports/survival/feed.xml">Atom feed</a>, <a href="/reports/survival/">archive</a>; each report's <code translate="no">report.json</code> holds the exact bytes of every audit.</span></li>
+      <span class="check">Check: <a href="/reports/survival/latest.json">latest.json</a> (JSON, CORS open), <a href="/reports/survival/feed.xml">Atom feed</a>, <a href="/reports/survival/">archive</a>; each report's <code translate="no">report.json</code> summarizes the measurement and links to the exact audit files under <code translate="no">repos/</code>.</span></li>
     <li>Every number in a report is reproducible by anyone with git and the binary: the same command, the same commit, the same method version.
       <span class="check">Check: <code translate="no">re audit &lt;owner/repo&gt; --json</code> and compare with the row's <code translate="no">repos/&lt;owner__repo&gt;.json</code>; the report names the commit it measured.</span></li>
     <li>Every repository that has appeared in a report has a page and a badge at <code translate="no">/r/&lt;owner&gt;/&lt;repo&gt;/</code>, alphabetical index, counts and history, no rank.
@@ -126,6 +129,7 @@
 
   <p class="version" id="facts-status">Live values on this page come from <a href="/reports/survival/latest.json">latest.json</a> when the browser can read it; otherwise the placeholders above say where to look.</p>
   <p class="version">A statement here that turns out to be false is a bug: <a href="https://github.com/croviatrust/causari/issues" rel="noopener">open an issue</a> and it is corrected on the record.</p>
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts" aria-current="page">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">

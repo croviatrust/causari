@@ -371,7 +371,7 @@ class BaselineTests(unittest.TestCase):
 
     def test_report_page_shows_gap_column_and_baseline_section(self) -> None:
         header = re.search(r'<table class="lb-table" id="repos">.*?</thead>', self.page, re.S).group(0)
-        self.assertIn("<th>Untagged, matched windows</th><th>Gap</th>", header)
+        self.assertIn("<th scope=\"col\">Untagged, matched windows</th><th scope=\"col\">Gap</th>", header)
         self.assertIn(">-5.0 pts<", self.page)
         self.assertIn(">70.0 %<", self.page)
         self.assertIn("no shared window", self.page)  # base/lonely

@@ -24,6 +24,7 @@
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
   <link rel="stylesheet" href="/evidence.css?v=8bba6555c4" />
   <script type="application/ld+json">
   {
@@ -68,7 +69,7 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">⊢ verify · offline · nothing leaves this page</p>
-      <h1>Check an audit seal without trusting us.</h1>
+      <h1>Verify the seal. Inspect the evidence.</h1>
       <p class="lede"><code translate="no">re audit --seal</code> writes <code translate="no">audit.seal.json</code>: the audit JSON, the commit it measured and the method version, signed with the repository's Ed25519 issuer key as a <a href="https://croviatrust.com/registry/seal/" rel="noopener">Crovia Seal</a>. Drop that file here. Your browser recomputes both hashes and checks the signature with WebCrypto; this page makes no network request. The same check on the command line: <code translate="no">re seal verify audit.seal.json</code>.</p>
     </div>
 
@@ -76,8 +77,8 @@
       <div class="vf-drop" id="vf-drop">
         <div class="vf-actions vf-sample evidence-sample">
           <span>No seal at hand?</span>
-          <button type="button" class="btn btn-quiet" id="vf-sample">Try a real one</button>
-          <button type="button" class="btn btn-quiet" id="vf-tamper">Then change one digit</button>
+          <button type="button" class="btn btn-quiet" id="vf-sample">Try the historical seal</button>
+          <button type="button" class="btn btn-quiet" id="vf-tamper">Change one digit</button>
           <p class="vf-hint">The embedded sample is a historical seal from this repository at a fixed commit (method v2, Causari 0.2.0), not the current audit release. The second button raises one surviving-lines count by one inside the sealed JSON.</p>
         </div>
         <label for="vf-text" class="vf-label">Drop <code translate="no">audit.seal.json</code> anywhere in this box, or paste it — a bare seal or a <code translate="no">seals.jsonl</code> chain also works.</label>
@@ -142,6 +143,7 @@ re seal verify audit.seal.json   <span class="dim"># the same checks, offline</s
   </div>
 </section>
 
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/" aria-current="page">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">

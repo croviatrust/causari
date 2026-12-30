@@ -1060,6 +1060,7 @@ def page_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, Any
   <meta name="twitter:image" content="{esc(image)}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="{asset_url('styles.css')}" />
+  <link rel="stylesheet" href="{asset_url('evidence-v2.css')}" />
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body>
@@ -1089,7 +1090,8 @@ def page_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, Any
 
 
 def page_foot() -> str:
-    return f"""</main>
+    return f"""<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
+</main>
 
 <footer class="footer">
   <div class="container">
@@ -1109,7 +1111,7 @@ def page_foot() -> str:
 def positioning_html(selection: str) -> str:
     """The positioning statement as a proof card: title, the paragraphs, one command."""
     return f"""<div class="proof rp-positioning">
-      <h3>What this report is, and is not</h3>
+      <h2>What this report is, and is not</h2>
       <p>{esc(POSITIONING['is'])}</p>
       <p>{esc(is_not_text(selection))}</p>
       <p>{esc(POSITIONING['context']).replace('arXiv 2601.16809', '<a href="https://arxiv.org/abs/2601.16809" rel="noopener">arXiv 2601.16809</a>')}</p>
@@ -1198,11 +1200,11 @@ def reach_html(f: dict[str, Any]) -> str:
         warnings = "<p class=\"muted\">" + " ".join(esc(w) for w in r["warnings"]) + "</p>"
     return f"""
     <div class="rp-section" id="reach">
-    <h3>Where this measurement connected</h3>
+    <h2>Where this measurement connected</h2>
     <p class="muted">{esc(reach_sentence(r))} <strong>{esc(reach_verdict_sentence(r))}</strong>{policy_html}</p>
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Connection results, scroll horizontally if needed">
       <table class="lb-table">
-        <thead><tr><th>Destination</th><th>Outcome</th><th>Connections</th><th>Bytes out</th><th>Bytes in</th></tr></thead>
+        <thead><tr><th scope="col">Destination</th><th scope="col">Outcome</th><th scope="col">Connections</th><th scope="col">Bytes out</th><th scope="col">Bytes in</th></tr></thead>
         <tbody>{rows}</tbody>
       </table>
     </div>
@@ -1265,13 +1267,13 @@ def render_report(f: dict[str, Any]) -> str:
                               "their rows measure the rewrite as much as the code, and the gap is the figure to read.</p>")
         baseline_section = f"""
     <div class="rp-section" id="baseline">
-    <h3>Baseline: the same repositories' untagged lines, in the matched age windows</h3>
+    <h2>Baseline: the same repositories' untagged lines, in the matched age windows</h2>
     <p class="muted">{esc(b['definition'])}</p>
     <p>{esc(gap_line)}{esc(pooled_line)}</p>
     {rewritten_line}
-    <div class="tbl-scroll wide">
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Age-window measurements, scroll horizontally if needed">
       <table class="lb-table" id="by-age">
-        <thead><tr><th>Line age</th><th>AI-tagged commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>AI-tagged</th><th>Untagged commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Untagged</th></tr></thead>
+        <thead><tr><th scope="col">Line age</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">AI-tagged</th><th scope="col">Untagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Untagged</th></tr></thead>
         <tbody>
 {pooled_rows}
         </tbody>
@@ -1295,11 +1297,11 @@ def render_report(f: dict[str, Any]) -> str:
     if f["not_aggregated"]:
         not_agg = f"""
     <div class="rp-section">
-    <h3 id="not-aggregated">Measured but not aggregated</h3>
+    <h2 id="not-aggregated">Measured but not aggregated</h2>
     <p class="muted">Fewer than {m['sample_floor']} AI-tagged commits: the counts are published, the ratio is not, and the repository is left out of the aggregate above.</p>
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Measurements below the sample floor, scroll horizontally if needed">
       <table class="lb-table">
-        <thead><tr><th>Repository</th><th>Commits</th><th>AI-tagged</th><th>Lines introduced</th><th>Still at HEAD</th><th>Ratio</th></tr></thead>
+        <thead><tr><th scope="col">Repository</th><th scope="col">Commits</th><th scope="col">AI-tagged</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Ratio</th></tr></thead>
         <tbody>
 {repo_rows(f['not_aggregated'], full=False)}
         </tbody>
@@ -1310,11 +1312,11 @@ def render_report(f: dict[str, Any]) -> str:
     if f["by_agent"]:
         agents = f"""
     <div class="rp-section">
-    <h3 id="by-agent">By agent, across the aggregated repositories</h3>
+    <h2 id="by-agent">By agent, across the aggregated repositories</h2>
     <p class="muted">Alphabetical. A commit is attributed to the agent its metadata names; one agent per commit.</p>
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Agent measurements, scroll horizontally if needed">
       <table class="lb-table">
-        <thead><tr><th>Agent</th><th>Repositories</th><th>Commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th></tr></thead>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Repositories</th><th scope="col">Commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th></tr></thead>
         <tbody>
 {agent_rows(f['by_agent'])}
         </tbody>
@@ -1347,7 +1349,7 @@ def render_report(f: dict[str, Any]) -> str:
         )
         corrections = f"""
     <div class="rp-section rp-corrections" id="corrections">
-    <h3>Corrections</h3>
+    <h2>Corrections</h2>
     <p class="muted">This is revision {revision_of(f)} of report #{f['number']}. A report is never edited in place: every superseded revision keeps its bytes and its DOI next to this page ({prev_links}), and what changed is stated here.</p>
     <ul class="rp-list">{items}</ul>
     </div>"""
@@ -1361,15 +1363,17 @@ def render_report(f: dict[str, Any]) -> str:
       <p class="lede">{esc(headline(f))} <strong>These are counts, not grades.</strong> There is no rank, no colour and no verdict on this page; rows are alphabetical. Every number links to the audit bytes behind it and the <a href="/method">method and its limits</a> are public.</p>
       <p class="rp-meta">{doi_html(f)} · <a href="report.json">report.json</a> · <a href="report.md">report.md</a> · <a href="card.png">card</a> · <a href="/{REPORTS_REL}/feed.xml">Atom feed</a> · <a href="/{REPORTS_REL}/">all reports</a></p>
     </div>
-    <img class="rp-card" src="card.png" alt="Survival Report #{f['number']} card" width="1200" height="630" loading="lazy" />
 {corrections}
 {strip}
+    <details class="evidence-card-preview"><summary>Report image for sharing</summary>
+    <img class="rp-card" src="card.png" alt="Survival Report #{f['number']} card" width="1200" height="630" loading="lazy" />
+    </details>
     <div class="rp-section">
-    <h3 id="repositories">Repositories</h3>
+    <h2 id="repositories">Repositories</h2>
     <p class="muted">Alphabetical. VERIFIED commits only; PROBABLE counts are shown but never summed. <em>Capped</em>: no commit weighs more than the cap. <em>Median per commit</em>: the middle commit's own ratio. <em>Largest commit</em>: share of introduced lines from the single largest commit.{' <em>Untagged, matched windows</em>: the survival of the repository&#39;s own untagged lines, re-weighted to the age mix of its AI-tagged lines inside matched age windows; <em>Gap</em>: the AI-tagged ratio minus that, in points (definition in the <a href="#baseline">Baseline</a> section).' if has_baseline else ''} Every number links to the audit bytes of this run; <code translate="no">{esc(m['command'])}</code> reproduces a row. Each repository name links to <a href="/{REPOS_REL}/">its own page</a>: history across reports and a badge.</p>
-    <div class="tbl-scroll wide">
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Repository measurements, scroll horizontally if needed">
       <table class="lb-table" id="repos">
-        <thead><tr><th>Repository</th><th>Commits</th><th>AI-tagged</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th><th>Capped</th><th>Median per commit</th><th>Largest commit</th>{'<th>Untagged, matched windows</th><th>Gap</th>' if has_baseline else ''}</tr></thead>
+        <thead><tr><th scope="col">Repository</th><th scope="col">Commits</th><th scope="col">AI-tagged</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th scope="col">Capped</th><th scope="col">Median per commit</th><th scope="col">Largest commit</th>{'<th scope="col">Untagged, matched windows</th><th scope="col">Gap</th>' if has_baseline else ''}</tr></thead>
         <tbody>
 {repo_rows(f['repositories'], full=True, baseline=has_baseline)}
         </tbody>
@@ -1380,14 +1384,14 @@ def render_report(f: dict[str, Any]) -> str:
 {not_agg}
 {agents}
     <div class="rp-section">
-    <h3 id="excluded">Excluded from this report</h3>
+    <h2 id="excluded">Excluded from this report</h2>
     <ul class="rp-list">
       {''.join(excluded_items)}
     </ul>
     </div>
 {reach_section}
     <div class="proof rp-section" id="method">
-      <h3>Method</h3>
+      <h2>Method</h2>
       <ul>
         <li><strong>Method {esc(m['version'])}</strong>, {esc(f['tool']['name'])} {esc(f['tool']['version'])}. Detection from commit metadata only; no model, no guess from the diff. Full text and known artefacts at <a href="/method">causari.dev/method</a>.</li>
         <li><strong>Survival</strong>: <code translate="no">git blame {esc(' '.join(m['blame_flags']))}</code> at HEAD, honouring <code translate="no">.git-blame-ignore-revs</code> where present; a line counts for the commit blame attributes it to, capped at that commit's introduced count.</li>
@@ -1486,9 +1490,11 @@ def render_index(archive: list[dict[str, Any]]) -> str:
     latest_block = ""
     if latest:
         latest_block = f"""
-    <a href="/{REPORTS_REL}/{esc(latest['id'])}/"><img class="rp-card" src="/{REPORTS_REL}/{esc(latest['id'])}/card.png" alt="Survival Report #{latest['number']} card" width="1200" height="630" /></a>
     <p class="rp-latest">Latest: <a href="/{REPORTS_REL}/{esc(latest['id'])}/">Survival Report #{latest['number']}</a> · {esc(latest['date'])} — {esc(headline(latest))}</p>
-    <p><a class="btn btn-primary" href="/{REPORTS_REL}/{esc(latest['id'])}/">Read Survival Report #{latest['number']}</a></p>"""
+    <p><a class="btn btn-primary" href="/{REPORTS_REL}/{esc(latest['id'])}/">Read Survival Report #{latest['number']}</a></p>
+    <details class="evidence-card-preview"><summary>Report image for sharing</summary>
+    <a href="/{REPORTS_REL}/{esc(latest['id'])}/"><img class="rp-card" src="/{REPORTS_REL}/{esc(latest['id'])}/card.png" alt="Survival Report #{latest['number']} card" width="1200" height="630" /></a>
+    </details>"""
     body = f"""
 <section class="section">
   <div class="container">
@@ -1500,10 +1506,10 @@ def render_index(archive: list[dict[str, Any]]) -> str:
     </div>
 {latest_block}
     <div class="rp-section">
-    <h3 id="archive">All reports</h3>
-    <div class="tbl-scroll wide">
+    <h2 id="archive">All reports</h2>
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Numbered report archive, scroll horizontally if needed">
       <table class="lb-table" id="archive-table">
-        <thead><tr><th>Report</th><th>Date</th><th>Repositories</th><th>AI-tagged commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th><th class="txt">Method</th><th class="txt">DOI</th></tr></thead>
+        <thead><tr><th scope="col">Report</th><th scope="col">Date</th><th scope="col">Repositories</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th class="txt" scope="col">Method</th><th class="txt" scope="col">DOI</th></tr></thead>
         <tbody>
 {rows}
         </tbody>
@@ -1734,11 +1740,11 @@ def render_repo_page(e: dict[str, Any]) -> str:
     if agent_cells:
         agents = f"""
     <div class="rp-section">
-    <h3 id="by-agent">By agent, in Survival Report #{f['number']}</h3>
+    <h2 id="by-agent">By agent, in Survival Report #{f['number']}</h2>
     <p class="muted">Alphabetical. A commit is attributed to the agent its metadata names; one agent per commit. VERIFIED commits only.</p>
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Agent measurements, scroll horizontally if needed">
       <table class="lb-table" id="agents">
-        <thead><tr><th>Agent</th><th>Commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th><th>Capped</th></tr></thead>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th scope="col">Capped</th></tr></thead>
         <tbody>
 {chr(10).join(agent_cells)}
         </tbody>
@@ -1772,12 +1778,12 @@ def render_repo_page(e: dict[str, Any]) -> str:
         )
         baseline = f"""
     <div class="rp-section" id="baseline">
-    <h3>Baseline: this repository's untagged lines</h3>
+    <h2>Baseline: this repository's untagged lines</h2>
     <p class="muted">Commits with no machine-readable AI signal, human-written, inline-completed or untagged-agent code alike: {fmt_int(u['commits'])} commits, {fmt_int(u['introduced'])} lines introduced, {fmt_int(u['surviving'])} still at HEAD ({fmt_pct(u['survival_rate'])} line-weighted, {fmt_pct(u['median_survival'])} median per commit). Age is the time from a commit to HEAD. The baseline was added in method v3 and is unchanged later; definition at <a href="/method#v3">causari.dev/method</a>.</p>
     <p>{esc(gap_text)}{rewrite_text}</p>
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Age-window measurements, scroll horizontally if needed">
       <table class="lb-table" id="by-age">
-        <thead><tr><th>Line age</th><th>AI-tagged</th><th>commits</th><th>Untagged</th><th>commits</th></tr></thead>
+        <thead><tr><th scope="col">Line age</th><th scope="col">AI-tagged</th><th scope="col">commits</th><th scope="col">Untagged</th><th scope="col">commits</th></tr></thead>
         <tbody>
 {age_rows}
         </tbody>
@@ -1823,12 +1829,12 @@ def render_repo_page(e: dict[str, Any]) -> str:
 {baseline}
 {agents}
     <div class="rp-section">
-    <h3 id="history">History across reports</h3>
+    <h2 id="history">History across reports</h2>
     <p class="muted">One row per report this repository was measured in, oldest first; each report measured HEAD as of its own date.{spark_note}</p>
     {spark}
-    <div class="tbl-scroll">
+    <div class="tbl-scroll" role="region" tabindex="0" aria-label="Repository measurement history, scroll horizontally if needed">
       <table class="lb-table" id="history-table">
-        <thead><tr><th>Report</th><th>Date</th><th>AI-tagged commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th></tr></thead>
+        <thead><tr><th scope="col">Report</th><th scope="col">Date</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th></tr></thead>
         <tbody>
 {chr(10).join(history_rows)}
         </tbody>
@@ -1837,13 +1843,13 @@ def render_repo_page(e: dict[str, Any]) -> str:
     </div>
 
     <div class="proof rp-section" id="reproduce">
-      <h3>Reproduce</h3>
+      <h2>Reproduce</h2>
       <p>One command, any machine, no account: the same bytes the report was built from. The exact bytes behind this page are <a href="{esc(href)}"><code translate="no">{esc(row['audit_file'])}</code></a> of Survival Report #{f['number']}. Open an issue with your JSON if it differs.</p>
 <pre translate="no"><code translate="no">{esc(row['reproduce'])}   <span class="dim"># method {esc(m['version'])}, full clone</span></code></pre>
     </div>
 
     <div class="rp-section" id="badge">
-    <h3>Badge</h3>
+    <h2>Badge</h2>
     <p class="muted">Text only, one colour, no red and no green. It follows the latest report and is cached for one hour. <code translate="no">badge-dark.svg</code> is the same badge as paper on ink.</p>
     <p class="rp-badges"><img src="{esc(e['path'])}badge.svg" alt="{esc(badge_texts(e)[0])} · {esc(badge_texts(e)[1])}" width="{sum(badge_width(e))}" height="{BADGE_H}" /> <img src="{esc(e['path'])}badge-dark.svg" alt="{esc(badge_texts(e)[0])} · {esc(badge_texts(e)[1])}, paper on ink" width="{sum(badge_width(e))}" height="{BADGE_H}" /></p>
     <div class="term">
@@ -1853,7 +1859,7 @@ def render_repo_page(e: dict[str, Any]) -> str:
     </div>
 
     <div class="rp-section">
-    <h3 id="coverage">Coverage</h3>
+    <h2 id="coverage">Coverage</h2>
     <ul class="rp-list">
       {''.join(coverage_items)}
     </ul>
@@ -1893,12 +1899,12 @@ def render_repo_index(entries: list[dict[str, Any]]) -> str:
       <p class="rp-meta"><a href="/{REPORTS_REL}/">all reports</a> · <a href="/{REPORTS_REL}/feed.xml">Atom feed</a> · <a href="{REPO_URL}/blob/main/.github/survival-repos.txt" rel="noopener">add a repository</a> · <a href="{REPO_URL}/edit/main/.github/survival-optout.txt" rel="noopener">opt out</a></p>
     </div>
     <div class="rp-section">
-    <h3 id="repositories">Repositories</h3>
+    <h2 id="repositories">Repositories</h2>
     <p class="muted">Latest counts per repository, from the most recent report it was measured in. <em>n &lt; 5</em>: fewer AI-tagged commits than the sample floor; counts are published, no ratio is aggregated.</p>
     {empty}
-    <div class="tbl-scroll wide">
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Repository measurements, scroll horizontally if needed">
       <table class="lb-table" id="repos">
-        <thead><tr><th>Repository</th><th>AI-tagged commits</th><th>Lines introduced</th><th>Still at HEAD</th><th>Line-weighted</th><th>Report</th><th>Date</th></tr></thead>
+        <thead><tr><th scope="col">Repository</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th scope="col">Report</th><th scope="col">Date</th></tr></thead>
         <tbody>
 {rows}
         </tbody>
@@ -1906,7 +1912,7 @@ def render_repo_index(entries: list[dict[str, Any]]) -> str:
     </div>
     </div>
     <div class="proof rp-section" id="badge">
-      <h3>The badge</h3>
+      <h2>The badge</h2>
       <p>Each page carries a text-only badge in one colour, <code translate="no">/{REPOS_REL}/&lt;owner&gt;/&lt;repo&gt;/badge.svg</code>, that follows the latest report; <code translate="no">latest.json</code> next to it holds the same counts for machines. Paths are lowercase.</p>
 <pre translate="no"><code translate="no">[![AI code survival]({SITE_URL}/{REPOS_REL}/&lt;owner&gt;/&lt;repo&gt;/badge.svg)]({SITE_URL}/{REPOS_REL}/&lt;owner&gt;/&lt;repo&gt;/)</code></pre>
     </div>

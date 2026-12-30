@@ -20,6 +20,7 @@
   <meta name="twitter:image" content="https://causari.dev/assets/og.png" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
   <!-- faq-jsonld: begin (each acceptedAnswer.text is the text of the visible .faq-a block; checked before commit) -->
   <script type="application/ld+json">
   {
@@ -98,7 +99,7 @@
         "name": "Can it tell whether AI code is good or bad?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Causari counts; it does not grade. A deleted line may be a removed feature or a rewritten prototype; a surviving line may be dead code. There is no rank, no colour and no score, and a ratio from fewer than five AI-tagged commits is flagged as a small sample. For scale: Survival Report #1 found 61.3 % of lines from AI-tagged commits still at HEAD across 10 repositories, 95 % interval over that sample 53.0 % to 64.9 %. Source: causari.dev/reports/survival/2026/01/."
+          "text": "No. Causari counts; it does not grade. A deleted line may be a removed feature or a rewritten prototype; a surviving line may be dead code. There is no rank, no colour and no score, and the report publishes counts but does not aggregate a ratio for a repository with fewer than five AI-tagged commits. For scale: Survival Report #1 found 61.3 % of lines from AI-tagged commits still at HEAD across 10 repositories, 95 % interval over that sample 53.0 % to 64.9 %. Source: causari.dev/reports/survival/2026/01/."
         }
       },
       {
@@ -116,7 +117,7 @@
         "name": "What is the Survival Report, how are repositories chosen, and how do I opt out?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A weekly, numbered, citable page of counts for open-source repositories: alphabetical, unranked, with a DOI and the audit JSON behind every row. Report #1 (2026-09-20) measured 10 repositories: 462,838 of 754,476 lines from 12,349 AI-tagged commits still at HEAD, 61.3 %, 95 % bootstrap interval over the sample 53.0 % to 64.9 %. Repositories are added by pull request to .github/survival-repos.txt, not drawn at random. To opt out, add one line to .github/survival-optout.txt; the next run drops the row and never re-adds it. Archive: causari.dev/reports/survival/."
+          "text": "A weekly, numbered, citable page of counts for open-source repositories: alphabetical, unranked, with audit JSON behind each row and a DOI when its deposit is recorded. Report #1 (2026-09-20) measured 10 repositories: 462,838 of 754,476 lines from 12,349 AI-tagged commits still at HEAD, 61.3 %, 95 % bootstrap interval over the sample 53.0 % to 64.9 %. The list combines repositories added by pull request to .github/survival-repos.txt with weekly discovery from GitHub commit search. It is not a random sample. See causari.dev/method#selection. To opt out, add one line to .github/survival-optout.txt; the next run drops the row and never re-adds it. Archive: causari.dev/reports/survival/."
         }
       },
       {
@@ -210,10 +211,12 @@
 
 <main id="main" class="article">
   <p class="eyebrow">faq · the questions as people ask them</p>
-  <h1>Questions and answers</h1>
+  <h1>Answers you can verify.</h1>
   <p class="version">Every answer names the command where there is one and links to where its numbers come from. Numbers are counts with their interval, never grades. The long form is the <a href="/method">method</a>; how this differs from other ways to count is on <a href="/compare">/compare</a>.</p>
 
-  <p class="lede">Sixteen questions, written the way they are typed into a search box or a chatbot. Each heading is a deep link.</p>
+  <p class="lede">Sixteen questions about the audit, reports, ledger and how to verify the evidence. Jump straight to an answer below.</p>
+
+  <nav class="doc-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol><li><a href="#how-much-ai">How much of my code was written by AI?</a></li><li><a href="#what-is-survival">What does &quot;survival&quot; mean here?</a></li><li><a href="#how-to-measure">How do I measure whether AI-generated code survives?</a></li><li><a href="#token-account-server">Does causari need a token, an account, or a server?</a></li><li><a href="#which-agents">Which AI agents does it detect?</a></li><li><a href="#copilot-cursor-tab">Does it work with Copilot or Cursor Tab?</a></li><li><a href="#good-or-bad">Can it tell whether AI code is good or bad?</a></li><li><a href="#audit-seal">What is an audit seal and how do I verify one offline?</a></li><li><a href="#survival-report">What is the Survival Report, how are repositories chosen, and how do I opt out?</a></li><li><a href="#open-source-license">Is it open source? What license?</a></li><li><a href="#run-in-ci">How do I run it in CI?</a></li><li><a href="#vs-git-blame">How is this different from git blame?</a></li><li><a href="#wrong-number">I think a published number is wrong. What do I do?</a></li><li><a href="#the-ledger">What is the ledger, and do I need it?</a></li><li><a href="#what-is-crovia">What is Crovia?</a></li><li><a href="#badge">Can my repository get a badge?</a></li></ol></nav>
 
   <section class="faq-q" id="how-much-ai">
     <h2>How much of my code was written by AI?</h2>
@@ -275,7 +278,7 @@ brew install croviatrust/tap/causari                <span class="dim"># Homebrew
   <section class="faq-q" id="good-or-bad">
     <h2>Can it tell whether AI code is good or bad?</h2>
     <div class="faq-a">
-      <p>No. Causari counts; it does not grade. A deleted line may be a removed feature or a rewritten prototype; a surviving line may be dead code. There is no rank, no colour and no score, and a ratio from fewer than five AI-tagged commits is flagged as a small sample. For scale: Survival Report #1 found 61.3 % of lines from AI-tagged commits still at HEAD across 10 repositories, 95 % interval over that sample 53.0 % to 64.9 %. Source: <a href="/reports/survival/2026/01/">causari.dev/reports/survival/2026/01/</a>.</p>
+      <p>No. Causari counts; it does not grade. A deleted line may be a removed feature or a rewritten prototype; a surviving line may be dead code. There is no rank, no colour and no score, and the report publishes counts but does not aggregate a ratio for a repository with fewer than five AI-tagged commits. For scale: Survival Report #1 found 61.3 % of lines from AI-tagged commits still at HEAD across 10 repositories, 95 % interval over that sample 53.0 % to 64.9 %. Source: <a href="/reports/survival/2026/01/">causari.dev/reports/survival/2026/01/</a>.</p>
     </div>
   </section>
 
@@ -293,7 +296,7 @@ re seal verify audit.seal.json   <span class="dim"># 0 valid · 1 invalid · 2 u
   <section class="faq-q" id="survival-report">
     <h2>What is the Survival Report, how are repositories chosen, and how do I opt out?</h2>
     <div class="faq-a">
-      <p>A weekly, numbered, citable page of counts for open-source repositories: alphabetical, unranked, with a DOI and the audit JSON behind every row. <a href="/reports/survival/2026/01/">Report #1</a> (2026-09-20) measured 10 repositories: 462,838 of 754,476 lines from 12,349 AI-tagged commits still at HEAD, 61.3 %, 95 % bootstrap interval over the sample 53.0 % to 64.9 %. Repositories are added by pull request to <code translate="no">.github/survival-repos.txt</code>, not drawn at random. To opt out, add one line to <a href="https://github.com/croviatrust/causari/edit/main/.github/survival-optout.txt" rel="noopener"><code translate="no">.github/survival-optout.txt</code></a>; the next run drops the row and never re-adds it. Archive: <a href="/reports/survival/">causari.dev/reports/survival/</a>.</p>
+      <p>A weekly, numbered, citable page of counts for open-source repositories: alphabetical, unranked, with audit JSON behind each row and a DOI when its deposit is recorded. <a href="/reports/survival/2026/01/">Report #1</a> (2026-09-20) measured 10 repositories: 462,838 of 754,476 lines from 12,349 AI-tagged commits still at HEAD, 61.3 %, 95 % bootstrap interval over the sample 53.0 % to 64.9 %. The list combines repositories added by pull request to <code translate="no">.github/survival-repos.txt</code> with weekly discovery from GitHub commit search. It is not a random sample. See the <a href="/method#selection">selection method</a>. To opt out, add one line to <a href="https://github.com/croviatrust/causari/edit/main/.github/survival-optout.txt" rel="noopener"><code translate="no">.github/survival-optout.txt</code></a>; the next run drops the row and never re-adds it. Archive: <a href="/reports/survival/">causari.dev/reports/survival/</a>.</p>
     </div>
     <div class="term">
 <pre translate="no"><code translate="no"><span class="dim"># .github/survival-optout.txt — one owner/repo per line, no questions asked</span>
@@ -375,6 +378,7 @@ re audit --card             <span class="dim"># causari-survival.svg</span></cod
   </section>
 
   <p class="version">Not answered here? The <a href="/method">method</a> page is the long form; <a href="https://github.com/croviatrust/causari/issues" rel="noopener">open an issue</a> and the answer is added.</p>
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq" aria-current="page">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">
