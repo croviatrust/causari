@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generation": 108,
+  "generation": 109,
   "recent": [
-    {
-      "id": "1797903685040-6f55bb9f",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-22T01:41:25.048Z",
-      "finished": "2026-12-22T01:46:29.343Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Turn budget exhausted without a valid experiment.",
-      "error": "",
-      "findings": [],
-      "probes": []
-    },
     {
       "id": "1797930914688-24984259",
       "repo": "croviatrust/causari",
@@ -603,6 +590,28 @@
       ],
       "next": "None required; the logic is validated and working as intended.",
       "probes": []
+    },
+    {
+      "id": "1798596113217-805cfe13",
+      "repo": "croviatrust/causari",
+      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+      "started": "2026-12-30T02:01:53.225Z",
+      "finished": "2026-12-30T02:09:10.411Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No machine-readable metadata boundary found in PNX tests; all assertions pass on synthetic fixtures without missing metadata.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/pnx.rs",
+          "repository": "self",
+          "sha": "eb7c70ad89e3a439062c4773cda199b5c111347f",
+          "note": "Test at offset 67000 verifies 'clean' verdict is ABSENT and 'forged' errors contain 'signature', but no test case exists where machine-readable metadata (e.g. signature fields) is intentionally omitted to observe survival metric degradation.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Define a falsifiable hypothesis: If synthetic AI commits are injected without machine-readable metadata signatures, the 'survival' metric (lines surviving at HEAD) will drop below 95% within 3 iterations. Next experiment: Create a test fixture in src/pnx.rs that simulates missing signature metadata and measures survival rate.",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -620,7 +629,7 @@
       "rejected": 0
     },
     "Explore a new capability by constructing a small falsifiable experiment.": {
-      "attempts": 26,
+      "attempts": 27,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -634,9 +643,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "None required; the logic is validated and working as intended.",
-    "attempts": 3
+    "focus": "Explore a new capability by constructing a small falsifiable experiment.",
+    "question": "Define a falsifiable hypothesis: If synthetic AI commits are injected without machine-readable metadata signatures, the 'survival' metric (lines surviving at HEAD) will drop below 95% within 3 iterations. Next experiment: Create a test fixture in src/pnx.rs that simulates missing signature metadata and measures survival rate.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -648,9 +657,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 104,
+        "attempts": 105,
         "verified": 0,
-        "lastSeen": 108
+        "lastSeen": 109
       },
       {
         "id": "critic",
@@ -658,9 +667,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 104,
+        "attempts": 105,
         "verified": 0,
-        "lastSeen": 108
+        "lastSeen": 109
+      },
+      {
+        "id": "specialist-de0e29c82e6eeed9",
+        "role": "engineering",
+        "mission": "Validate that the 'survival' metric (lines surviving at HEAD) remains stable when synthetic AI-authored commits are injected into a repository, specifically testing the boundary where machine-readable metadata is absent.",
+        "parent": "crovia",
+        "born": 109,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 109
       },
       {
         "id": "specialist-d9e1f4e9f89d6c29",
@@ -711,24 +730,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 104
-      },
-      {
-        "id": "specialist-aaafd0dda7cfe442",
-        "role": "engineering",
-        "mission": "Fix the regression where `re audit` fails to correctly hash floats in the seal subject when using newer serde versions, causing verification failures.",
-        "parent": "crovia",
-        "born": 103,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 103
       }
     ],
     "last": {
-      "episode": "1798579452122-c622a25f",
+      "episode": "1798596113217-805cfe13",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-d9e1f4e9f89d6c29",
+        "specialist-de0e29c82e6eeed9",
         "critic"
       ],
       "modelCalls": 7,
