@@ -1,0 +1,685 @@
+{
+  "concept_doi": "10.5281/zenodo.22863965",
+  "concept_id": 22863965,
+  "last_registered_record": 25221048,
+  "reports": {
+    "2026/15": {
+      "content_sha256": "463a48ed2f630c0853cbe5e707c290fd4a3c8bf1dddecdeed6d345547c9f65d1",
+      "files": {
+        "card.png": {
+          "bytes": 127203,
+          "md5": "d9efa268b955f9a024284bacc115c8e8",
+          "sha256": "ab4a59d5c4814dc5b422f7749422bbe57a0a95c4a8b4dabda6a82d49b532ca88"
+        },
+        "card.svg": {
+          "bytes": 1769,
+          "md5": "74e5e02806b83d210a3ac93b58cf2f81",
+          "sha256": "80066993a207d249407c2857ba11e3433217ce4af700c49ececee26133fe88ff"
+        },
+        "egress-policy.json": {
+          "bytes": 71,
+          "md5": "5a8ba44727d2906e475152cc5afdba64",
+          "sha256": "6372da25b16275eeceff9b20ef5639a395c8b5f1e584a18abb5970e22e53c020"
+        },
+        "reach.sheet.json": {
+          "bytes": 2011,
+          "md5": "fd1f159d06847cd92b16032dfda81a56",
+          "sha256": "281c8ff906615c4940a0b92f64be0862b7c9131ccc75d2aa1a70a4d6ce7a6515"
+        },
+        "report.json": {
+          "bytes": 307629,
+          "md5": "24624b6273d3f90c90139a836d32ec64",
+          "sha256": "15af6ee34107a43c52e69356851b19408ce6660ac0c3d506fd40224ccd20c1c2"
+        },
+        "report.md": {
+          "bytes": 18505,
+          "md5": "76d4faecc61d0d42363bc1e00f8d09cc",
+          "sha256": "9ee310b92b18c09e77a7886d01e3dddad5c843755f409169a729ba27dcfc4e91"
+        },
+        "repos__Aider-AI__aider.json": {
+          "bytes": 3713058,
+          "md5": "e0c606409d614d323136967a53b1a446",
+          "sha256": "ff69bd1f5e198a022a993af020ff9db632e34615d69dbc2ff967a13d17fe20fd"
+        },
+        "repos__BerriAI__litellm.json": {
+          "bytes": 11533785,
+          "md5": "20fd35770c3e7ac647c3a7741ed8bb80",
+          "sha256": "2d8595764901411f5facad0f59d1c4cf3c5f6c98beb77ce68eab8f6b513e9706"
+        },
+        "repos__GoogleCloudPlatform__scion.json": {
+          "bytes": 2096766,
+          "md5": "93237dc78cdce33d032a02ee99372122",
+          "sha256": "70aa90462a50fbbbffce4d5363cd13804f5cfb54f22662804c96f8fa113d5e66"
+        },
+        "repos__NVIDIA-NeMo__Switchyard.json": {
+          "bytes": 196661,
+          "md5": "60e77fe86975e442137b315a42ce832a",
+          "sha256": "d9047a393a14a2ac238ad03fcdc61229d7e418562faaae64b660463f3fa687a7"
+        },
+        "repos__NovaSky-AI__SkyRL.json": {
+          "bytes": 409560,
+          "md5": "bbcbcfbf23cef06c2a2420c2dc942a04",
+          "sha256": "54c13e86c4ac84cd50c31663792a1a48a2a859bcc1e03ca7420c3f27d26f2f79"
+        },
+        "repos__OpenHands__OpenHands.json": {
+          "bytes": 2366754,
+          "md5": "87acade88bb2735ebab05958686331f7",
+          "sha256": "acd8c400ddbd69b11e91ec35436bfc26226eeccb2b136e8dc947855c232bb7e1"
+        },
+        "repos__OpenHands__extensions.json": {
+          "bytes": 163856,
+          "md5": "2e026a5df5ed471049ce81b4fd8ad88f",
+          "sha256": "62ad08e44af30f4b403f7ebdb6c4ccfc1097299a41e98f10dc68f8bac8a18549"
+        },
+        "repos__OpenHands__software-agent-sdk.json": {
+          "bytes": 986096,
+          "md5": "06a05d1bb172fac7c7fc006f84bdf99c",
+          "sha256": "60a682e742dc93578755c5d5f28234447fff4a20ed05692e473be561f49ada9e"
+        },
+        "repos__PrefectHQ__prefect.json": {
+          "bytes": 4201422,
+          "md5": "b2c3f612403c593f5ef3f0a7de7a881e",
+          "sha256": "656149c079f73db7b05f8f6f9f8088b5279ff6670d7b1022d1e0fe5ae11fdf2f"
+        },
+        "repos__QwenLM__qwen-code.json": {
+          "bytes": 3074925,
+          "md5": "c2a4766c8f1c23b2827f4821b2432ddb",
+          "sha256": "294a66b132519cdd88bac989499a47261eadbf28b72e6f8890f290e91fd3cfda"
+        },
+        "repos__RooCodeInc__Roo-Code.json": {
+          "bytes": 1273516,
+          "md5": "a779eba152b0fb6f28560eb249d41c69",
+          "sha256": "37d20af371f52a31650f38fb68ff2a0ea1ba59890556eb6a5443cd52b7397ea5"
+        },
+        "repos__TracecatHQ__tracecat.json": {
+          "bytes": 1513891,
+          "md5": "55ccccbb4fd2821dbfdee15320f12a51",
+          "sha256": "3b151191e6643a79311acfe4dc15c14ab697710e4c400b2242c645424ecd0b6e"
+        },
+        "repos__airbytehq__airbyte.json": {
+          "bytes": 12177740,
+          "md5": "fdd3fa00869ebd4ef58d1014cf3f9404",
+          "sha256": "5e436466fe92ba7673ae663f98bc443c21c3eb09c10e53275b74016c0087cd11"
+        },
+        "repos__anthropics__anthropic-sdk-python.json": {
+          "bytes": 441024,
+          "md5": "0294b831ff3c0c18dceb0f9ac1ca13e9",
+          "sha256": "ce0b7c5435417ad2d022c3e80f5b0fd01cd0c29c4bc413a65b49478fc8a9e1ea"
+        },
+        "repos__anthropics__anthropic-sdk-typescript.json": {
+          "bytes": 428692,
+          "md5": "748c0af396e936cf99e5f1a14afa4e89",
+          "sha256": "1a19633fb2a4541018f9aef032442ced69e7bacc81978c3bb70fbaac80f19a88"
+        },
+        "repos__anthropics__claude-code.json": {
+          "bytes": 255493,
+          "md5": "71f9e4fafcb3271451d99b032e06b182",
+          "sha256": "d6e48305d201a2fe99e623818e7c0751fc5cd4ab6e8e042a52d03942b67d1f20"
+        },
+        "repos__apache__fluss.json": {
+          "bytes": 562743,
+          "md5": "cb65fd4d2a78d0a0966785bd9dda5ba5",
+          "sha256": "9b6770c199cfbe3a543b9952a58bbe8a554cb243e925fc896ddd83647905b506"
+        },
+        "repos__apache__spark.json": {
+          "bytes": 10214383,
+          "md5": "9862fe830fa353e8aaa7cd1437bf3781",
+          "sha256": "6b73b3cc67fb7cfcf1475ca3e84916c1a1149b74ade827ac3d7992080a5f8134"
+        },
+        "repos__apache__texera.json": {
+          "bytes": 1684516,
+          "md5": "8d94e4aaad4ecebf3f088312d91df75c",
+          "sha256": "3b8e1758a54bbe1fd80b6fb44e4075433f7f10e05aa7fdc0e377616bd9b0946c"
+        },
+        "repos__browser-use__browser-use.json": {
+          "bytes": 1675094,
+          "md5": "5c097ba15a019d5d59277940888f0f05",
+          "sha256": "4a6f87dd4db868e76575dfdc127c82ba783506cc6ddeb4de6f5b23358495c9ef"
+        },
+        "repos__cfug__flutter.cn.json": {
+          "bytes": 2218872,
+          "md5": "df81ce92d8570b13037e8b284e105071",
+          "sha256": "4a5c055fc0395a3f75f8d19e7dd934cf70471721be7cbfb4f324da73c9f43b1a"
+        },
+        "repos__cline__cline.json": {
+          "bytes": 1601931,
+          "md5": "523868a13b01455895f47e6c82c12e5a",
+          "sha256": "f0b833bcbbae0148272f8fb2730feb35aef73a8ea5a32c4c27bf7962c57285b6"
+        },
+        "repos__cloudflare__workers-sdk.json": {
+          "bytes": 1932201,
+          "md5": "42cb2a0aa36e834f5ee869cba98db158",
+          "sha256": "5910aa40bc01433257852a4f8ce8b9fe5ce2dffb56ab1f20812101f72b4ec41d"
+        },
+        "repos__continuedev__continue.json": {
+          "bytes": 3328829,
+          "md5": "ec94e7e98b629c0a59602e50570c00a0",
+          "sha256": "f85f3511eedef69b4c0fdf26c4dd3f95c7456e1a99be4b417b540c29c82b6096"
+        },
+        "repos__cozystack__cozystack.json": {
+          "bytes": 1791897,
+          "md5": "b5c336fb04f4b807d7d3c0b6d5b140e4",
+          "sha256": "241921196c1bb3f0fcd17e51847db83f3cd84d9ee0a152ff0b69a5b81e26af66"
+        },
+        "repos__crewAIInc__crewAI.json": {
+          "bytes": 750482,
+          "md5": "a9bd562924ae1e9bdb23a03ec0765c4e",
+          "sha256": "a78cf7a44412a4c58d2dff005e1736a6acebd22193ef652a52b68dd9b2cd75e8"
+        },
+        "repos__croviatrust__causari.json": {
+          "bytes": 75704,
+          "md5": "d245af750b2e5ca9298e55348efcaeef",
+          "sha256": "b9104126384ad5667cc16143b790143073db70c4d808d198e0b84478023b99f4"
+        },
+        "repos__danny-avila__LibreChat.json": {
+          "bytes": 1769673,
+          "md5": "07b61776d5c380d85f24169231c86caf",
+          "sha256": "3bba22aed2673e19ab0dcde7a61a13ff159572057bb98d7ab33efa9084bc37c1"
+        },
+        "repos__fastrepl__anarlog.json": {
+          "bytes": 2446406,
+          "md5": "1fe736bff0c60e5a637f4bfc50d8290c",
+          "sha256": "8fabbd6bc28a4a27c7958a2930fbf5187192cf0c48f7cd1e13ea7ee0555778fc"
+        },
+        "repos__flutter__flutter.json": {
+          "bytes": 18450090,
+          "md5": "97f07d7b891f229776c6afcc17533ff1",
+          "sha256": "c80f6604610430babcf8113e744b7752b294b220afea8e719d7091fa825b18eb"
+        },
+        "repos__flutter__website.json": {
+          "bytes": 1806131,
+          "md5": "1913b6420952c14cc87e88988e637873",
+          "sha256": "40ea5f4cb1fc7fb8d2f59dc1b0965f87afd141b3a47bdf3d278c210cb080166e"
+        },
+        "repos__ghostty-org__ghostty.json": {
+          "bytes": 2941610,
+          "md5": "9c4a0ebc4728262cca2c3b02efc74675",
+          "sha256": "f5feb86e7ceec768e2fc870d2efd6d6c85a95432458f341be5e942844f49bda4"
+        },
+        "repos__github__gh-aw-mcpg.json": {
+          "bytes": 2267480,
+          "md5": "d9337d20f8b2b7a386fadbd2846fe51f",
+          "sha256": "f41ab687722c3bf9e8ca2764aece660c9d0bc18402e0098e62cef3569a8ba0aa"
+        },
+        "repos__google-gemini__gemini-cli.json": {
+          "bytes": 1429723,
+          "md5": "51c4ed7697789d07d027853bbb9d00c7",
+          "sha256": "3cc3915d425713d08009f03f1d96780fc66d25f83235e84125f2207d925676c2"
+        },
+        "repos__google__sam.json": {
+          "bytes": 499595,
+          "md5": "6f30ac4cdc840bd29be8072b714dbcf9",
+          "sha256": "22a98d3d2c7128ecdd991839ba4d518b58153ab6639f02b041f0cbcaca79098c"
+        },
+        "repos__jdubois__boot-ui.json": {
+          "bytes": 860300,
+          "md5": "d9fb93ab3f24a7f097c02fa881b80579",
+          "sha256": "1620f1bb69266265d3b4460a77bf5832f4c0cc9118c45c044e71b445be98d460"
+        },
+        "repos__langchain-ai__langchain.json": {
+          "bytes": 3520949,
+          "md5": "a6f851fdfaf85e0079725baeac8d21c9",
+          "sha256": "dbe2b1c221b3c4c27dc989784452dfea673f8db536feb8c954795f1e29dcf324"
+        },
+        "repos__langgenius__dify.json": {
+          "bytes": 3477498,
+          "md5": "250bcf770cb1f50429e339f83f0fb659",
+          "sha256": "fe43f6aeff55aab5f41844185917c87d97099f67ff14fdcdb788e86e04f64fe4"
+        },
+        "repos__lidge-ai__cli-jaw.json": {
+          "bytes": 1369702,
+          "md5": "29015544c54381075af9a66501dab922",
+          "sha256": "beccc6165bbc6c918637f7718f266f762e47a5a4b7bc8f0247040aa8274ff9d5"
+        },
+        "repos__lidge-ai__ima2-gen.json": {
+          "bytes": 674985,
+          "md5": "9ae24b101dcdce8b852fa8dc8b4c47fe",
+          "sha256": "c0e05b768a5db1552a596161f4b000a845dd88e463b610548234935c57aa101c"
+        },
+        "repos__lobehub__lobe-chat.json": {
+          "bytes": 4168678,
+          "md5": "4fb870fbb957339667e38c93c8b043bc",
+          "sha256": "afb1a406b5800b0388214420ebd3628499b6cf954b0fe9968dc85b36017eb671"
+        },
+        "repos__managarm__managarm.json": {
+          "bytes": 1762581,
+          "md5": "34ced6f864dd392e8729b8a45e6f353a",
+          "sha256": "42c55330f18764be3ef6ca376d8300c49925928b97423a44d40496d7abdd7fc1"
+        },
+        "repos__mem0ai__mem0.json": {
+          "bytes": 562722,
+          "md5": "632fb67f83e14637b019f1cbc2800f25",
+          "sha256": "743b066f247a7c46e3a228e67558b61b833eace9223ca879d2ffea1a867cefa0"
+        },
+        "repos__microsoft__BCApps.json": {
+          "bytes": 1244722,
+          "md5": "efeebee40dfb4f99eda35a8255bd6662",
+          "sha256": "4a668ccfacc45c0fac534bd16d0e4b55e916398847667e46f580599b2bff7758"
+        },
+        "repos__microsoft__vscode-copilot-chat.json": {
+          "bytes": 814031,
+          "md5": "fda108535013164330ed05b914ffd582",
+          "sha256": "2371e4663397d9e5996b0399763e308ce1136fc11dfeb0f9095b38a38ec42176"
+        },
+        "repos__microsoft__vscode.json": {
+          "bytes": 33463325,
+          "md5": "198589b209613bac32faa09813bb703e",
+          "sha256": "918bc874e8ec08606457caa2fa16d2ace1b9ddc570ee8515bfd17b32f73e58a2"
+        },
+        "repos__openai__codex.json": {
+          "bytes": 3241494,
+          "md5": "289edce97a3cc417a105719588b90711",
+          "sha256": "a36f54fd1d6454a52afcd8da1d0c8365da9fc69311986b750417aef09f0d7414"
+        },
+        "repos__openai__openai-agents-python.json": {
+          "bytes": 586282,
+          "md5": "334ef03da494fd81d02237b3cf530cc6",
+          "sha256": "d97395735ac6d2fe44f1d83d50750ea4bcd842f9b926418b156252352d636efd"
+        },
+        "repos__openai__openai-python.json": {
+          "bytes": 433292,
+          "md5": "e200f0edef6344735883705c18ca8052",
+          "sha256": "93ec527811ca47a16e678f8e56fe24550b488bfb822a0e31b7e349a629149e98"
+        },
+        "repos__pydantic__pydantic-ai.json": {
+          "bytes": 1682156,
+          "md5": "719bf0e7ec260e98b7fa6dc9fd10ee15",
+          "sha256": "1b119d7e4f5bc4a7a5e4dff8cc24ed50976eeb31f8ad31f31ed3a442ca437053"
+        },
+        "repos__ray-project__ray.json": {
+          "bytes": 6928016,
+          "md5": "ec629329ed15239b67f2f2ca6725a013",
+          "sha256": "7924ef86592a7d94696479369b9274acbad19f9f228e1d181f2156c1e8681771"
+        },
+        "repos__run-llama__llama_index.json": {
+          "bytes": 1647687,
+          "md5": "e7490ad9bad530e6489ef9d683550ba4",
+          "sha256": "2f012a07d1addcd5b6e801d12af82fef7e574ae16f5377aef3b591d1cc185ffe"
+        },
+        "repos__secdev__scapy.json": {
+          "bytes": 1203300,
+          "md5": "063eb26f7dc2b2a8b7a284e95208e1bc",
+          "sha256": "acb7738d5889a13a1f8fe84316d0face97754e7129a27ced4e788db201d7b410"
+        },
+        "repos__smithersai__smithers.json": {
+          "bytes": 8199892,
+          "md5": "5fb0139de87e30f1ed0dbb4d4288553e",
+          "sha256": "46a2c3fdd6af025e2ff571635e436ceea0ea872b514c58c2b912ea15ea071e27"
+        },
+        "repos__sst__opencode.json": {
+          "bytes": 6410759,
+          "md5": "36d98807dba09c38a30ff7b1e546e9e4",
+          "sha256": "2e0261502a1ff5ad354940368f6c01365fdb0ece64582a06648b2e6d1c4d838b"
+        },
+        "repos__stackblitz__bolt.new.json": {
+          "bytes": 26839,
+          "md5": "ba9328b68202ef5de11fbe37935ca203",
+          "sha256": "e60f8e3d2b3554ae48186cbc2fd94fd66dda0e63acfe35c97e89ffea7911dfa8"
+        },
+        "repos__vercel__next.js.json": {
+          "bytes": 7620561,
+          "md5": "e2ae731928055ea7da3952278051ece5",
+          "sha256": "cf7fc4b664817fd71c3a84b74d08916a808c5db8e04b9b29097c51d73576f80a"
+        },
+        "repos__vllm-project__llm-compressor.json": {
+          "bytes": 734634,
+          "md5": "01dbbbf7078d1cfb60a9f10bdb8c5466",
+          "sha256": "a009bdb5b294ea31767d341417e52e5c371b7f3f905087729a5ddb54addec459"
+        },
+        "repos__xing-shuyin__pi-web-ui.json": {
+          "bytes": 464690,
+          "md5": "3d5fff8e43ece48e458aeee04a04346b",
+          "sha256": "d6d0edafdaef3213ad91a188363717b73b6b5d637539c8ee72d8128ed8f98399"
+        },
+        "repos__zed-industries__zed.json": {
+          "bytes": 7774303,
+          "md5": "1382983e26ee57a286596a6eca45d0be",
+          "sha256": "f71e44fcb19b3429831912550e99df31787496e25f7573c511405ad70eddb199"
+        }
+      },
+      "manifest_requires_semantic_check": true
+    },
+    "2026/16": {
+      "content_sha256": "cff1cab9453b1f504168c2c53c24dd2e27ea80fa6b2c0226a3b9efc948a3028c",
+      "files": {
+        "card.png": {
+          "bytes": 131974,
+          "md5": "df70598f84d5664796c804e93ee89b23",
+          "sha256": "85f3abed670ce663c15fb1429a1b2347f2fee31c5b12dd73347af14622341273"
+        },
+        "card.svg": {
+          "bytes": 1770,
+          "md5": "da109e0391271d295c1473551d370011",
+          "sha256": "58e85c5df06222973cb1d104533e37c688b326a1cb27b8238a7501fe41a14c30"
+        },
+        "egress-policy.json": {
+          "bytes": 71,
+          "md5": "5a8ba44727d2906e475152cc5afdba64",
+          "sha256": "6372da25b16275eeceff9b20ef5639a395c8b5f1e584a18abb5970e22e53c020"
+        },
+        "reach.sheet.json": {
+          "bytes": 1924,
+          "md5": "6e673aed873b6eb7f0d8ba8ae0f9fadc",
+          "sha256": "60c526a818255ac290a3a4938bfaff1ea4549094f07b1e44993857f2dac81d05"
+        },
+        "report.json": {
+          "bytes": 314150,
+          "md5": "568b0c87213e9293666e83179fa5cad2",
+          "sha256": "a6bf6ba0f361231aac727cc247871fe326b546cabedfe72d6f2e66e24fb821c7"
+        },
+        "report.md": {
+          "bytes": 18714,
+          "md5": "0a290b629eed1b67b587d76c727d2e11",
+          "sha256": "7143d545236c64d5da3554d30dba2e7a64db9bc15b4783e560b3915b57d6cda8"
+        },
+        "repos__Aider-AI__aider.json": {
+          "bytes": 3713058,
+          "md5": "e0c606409d614d323136967a53b1a446",
+          "sha256": "ff69bd1f5e198a022a993af020ff9db632e34615d69dbc2ff967a13d17fe20fd"
+        },
+        "repos__BerriAI__litellm.json": {
+          "bytes": 11844251,
+          "md5": "72c120e64ab86cb45ebad2c6ec964d81",
+          "sha256": "b663d73f4c951f43be387bed607478c2abd994770709165f106b50910fde18e5"
+        },
+        "repos__GoogleCloudPlatform__scion.json": {
+          "bytes": 2180488,
+          "md5": "df4e954422f7794f9b9535eb0f0ac690",
+          "sha256": "b1159ff858c7cc8cf62758c36b91217e6147e5445431ad66ebb10da6df1f340b"
+        },
+        "repos__NVIDIA-NeMo__Switchyard.json": {
+          "bytes": 197494,
+          "md5": "0f48c5012213d8215841010dbff77a8f",
+          "sha256": "69986717e00e2d0c30c76087179db4598f87a2a027fe098e616edc58c926c8a1"
+        },
+        "repos__NovaSky-AI__SkyRL.json": {
+          "bytes": 416460,
+          "md5": "9d29602d468304fcb960461833572daa",
+          "sha256": "e2e95b1eec8f38e2174b2609fa11105723c790536a100485b5363ec39fbdf8f0"
+        },
+        "repos__OpenHands__OpenHands.json": {
+          "bytes": 2383205,
+          "md5": "fff72aa16c632303bd4e52fe84a10e1d",
+          "sha256": "cc485efe41eb5b98e83feae2438e52f248ac3ad9c25a11d7c0fed023c6897c5e"
+        },
+        "repos__OpenHands__extensions.json": {
+          "bytes": 164100,
+          "md5": "a92cced04d506990a2d93206a7db5928",
+          "sha256": "fca0c10d6ff5706f05516cb13d3b7a95cc52e07cedc1719af2d9c9e523db2502"
+        },
+        "repos__OpenHands__software-agent-sdk.json": {
+          "bytes": 995823,
+          "md5": "1a7919f237d0e6613c440072cca80c90",
+          "sha256": "d80de9fac89761aa3ed9afd22fa5c0a755debda1709fae488c2864acaf3553b2"
+        },
+        "repos__PrefectHQ__prefect.json": {
+          "bytes": 4223610,
+          "md5": "fc01d1536c97a055809cd8c770324e3b",
+          "sha256": "2a8abf23a4a2b1b47180e5a9a77a28d11b50b54f67a6c3b523fc4bb854367f06"
+        },
+        "repos__QwenLM__qwen-code.json": {
+          "bytes": 3253103,
+          "md5": "87cafb8839ed4f2dfa8fd224d4ac7325",
+          "sha256": "75d8a1976e47b2e7637a8c68dc64831d3ffcfceeafdbf22bb9bbe62d0d60a8b3"
+        },
+        "repos__RooCodeInc__Roo-Code.json": {
+          "bytes": 1273516,
+          "md5": "a779eba152b0fb6f28560eb249d41c69",
+          "sha256": "37d20af371f52a31650f38fb68ff2a0ea1ba59890556eb6a5443cd52b7397ea5"
+        },
+        "repos__TracecatHQ__tracecat.json": {
+          "bytes": 1518732,
+          "md5": "a6c7e8ee241d2b0d5c7c553556b7a5e6",
+          "sha256": "235fe4d75f875d9473617b3a7654a1759f9d4d53e31538497d0584b3d8a5c9a4"
+        },
+        "repos__airbytehq__airbyte.json": {
+          "bytes": 12194528,
+          "md5": "d656500a7726eea24668e2acf5df843d",
+          "sha256": "98b47dda2649935e62a43ce3a661534be61796f3ea9fad5918353e0480f35507"
+        },
+        "repos__anthropics__anthropic-sdk-python.json": {
+          "bytes": 447576,
+          "md5": "1bdef716809ae1f0c6e3d56ae82eeead",
+          "sha256": "3252dba51e529ce9084bbd3f0d9a98ac6f37612ba1e45b14f5e4b3c89fa58ef0"
+        },
+        "repos__anthropics__anthropic-sdk-typescript.json": {
+          "bytes": 435014,
+          "md5": "a33f32dc950f8b09674355b2e359b31f",
+          "sha256": "bd5a83907899d5909bff6c62c8e700103663ec837f49e9e8241be4e8e3f2e4c4"
+        },
+        "repos__anthropics__claude-code.json": {
+          "bytes": 259561,
+          "md5": "6745f272c66621e36125dffb52f332ba",
+          "sha256": "568daebf9afbec8e21e37676defe63d5dc31cdc851f48efcd54a53dd79d910e0"
+        },
+        "repos__apache__fluss.json": {
+          "bytes": 572019,
+          "md5": "4bab282971479cf3e499623bcdeb34e3",
+          "sha256": "28e635ed6770fa8b405c6d146e372e3fb7928da4cd4af6be05272006a39b49d8"
+        },
+        "repos__apache__spark.json": {
+          "bytes": 10243320,
+          "md5": "f5ba791739d3851354e756fb4f82bf3b",
+          "sha256": "748c66a5665376be82d2a2c9fb3d16d9d14f2e0621a7270688a9ea9a17044007"
+        },
+        "repos__apache__texera.json": {
+          "bytes": 1690672,
+          "md5": "922c8ec9e4e4d48b18f1095caf7ab389",
+          "sha256": "3771fed8a5aa5db6f23155cadeef5d266636002bc85adb1dbe3d807ebe6dd7f3"
+        },
+        "repos__browser-use__browser-use.json": {
+          "bytes": 1684503,
+          "md5": "6eb4c6d5d692d44fe9dd7d99c52098cc",
+          "sha256": "bbd63f5eb9d8113802cc1cdd498941d2069833080572181740ded2d31c2f86f5"
+        },
+        "repos__cfug__flutter.cn.json": {
+          "bytes": 2219010,
+          "md5": "8a893a96f6142d3bc6bd00fe57a8ce85",
+          "sha256": "87918a7e5fafc243430c708263d5951d147789a12e7110f2af5b9c25f8ca075a"
+        },
+        "repos__cline__cline.json": {
+          "bytes": 1601931,
+          "md5": "523868a13b01455895f47e6c82c12e5a",
+          "sha256": "f0b833bcbbae0148272f8fb2730feb35aef73a8ea5a32c4c27bf7962c57285b6"
+        },
+        "repos__cloudflare__workers-sdk.json": {
+          "bytes": 1939345,
+          "md5": "d84e3c84f0a0f39b53e0fb0f860e4642",
+          "sha256": "d1ea7a1510685c6b1f75abe3505b2ddd7c61563e34396797da63398fcd67dc6a"
+        },
+        "repos__continuedev__continue.json": {
+          "bytes": 3328829,
+          "md5": "ec94e7e98b629c0a59602e50570c00a0",
+          "sha256": "f85f3511eedef69b4c0fdf26c4dd3f95c7456e1a99be4b417b540c29c82b6096"
+        },
+        "repos__cozystack__cozystack.json": {
+          "bytes": 1856048,
+          "md5": "1be38be0be8a6e753b75aea6bc20e13d",
+          "sha256": "a8654c67752d85a955c2d0a48c9f7ce0e9f4e54000d2d5cee4ff747511a1bcca"
+        },
+        "repos__crewAIInc__crewAI.json": {
+          "bytes": 767746,
+          "md5": "3c7e1d22180faa0e20f0b2ed96d056d0",
+          "sha256": "461b451ef742a1149d7668efd02a4c7f1fa26b4342013cf2c7a942899a2d68d9"
+        },
+        "repos__croviatrust__causari.json": {
+          "bytes": 76333,
+          "md5": "3bd19432be6dacefd61dbb44334cd3d5",
+          "sha256": "c7694cd5ba2b73f0afc626f4a3de28562d113c2338aea3dcff509e0f92e840c5"
+        },
+        "repos__danny-avila__LibreChat.json": {
+          "bytes": 1942078,
+          "md5": "da844fb52680bf391d0c9b307bab5b88",
+          "sha256": "50db6cf7d3cb8cb9a61a71c703c711bb382cf186655ccf8f02fee700671376ba"
+        },
+        "repos__fastrepl__anarlog.json": {
+          "bytes": 2511018,
+          "md5": "d9f948ce2115b893fc97722be8d51074",
+          "sha256": "dc1ab534e260dcbdd30c5b5e1045a5fcec9784c5bf8eb02a2208b7d68186fe79"
+        },
+        "repos__flutter__flutter.json": {
+          "bytes": 18460205,
+          "md5": "468225ed38cfa73f2b38cbd862b3d6f0",
+          "sha256": "21876ee655fa05268c12afc80a6591294dbd11ee3295ee88ce07cfb09a568c96"
+        },
+        "repos__flutter__website.json": {
+          "bytes": 1810962,
+          "md5": "a26e9e20c0440180bf0c548323e127ed",
+          "sha256": "50b70310aff320e06e7bfa3157cb8afcc68d86222800ab71a9fa13a20bcffc10"
+        },
+        "repos__ghostty-org__ghostty.json": {
+          "bytes": 2944415,
+          "md5": "df44bfdc0cf0ba3732d92cd7857a8fee",
+          "sha256": "088bd40e47301c169e2463d4fe03b04be65ca467ffc5057c19f74b3b73c040a9"
+        },
+        "repos__github__gh-aw-mcpg.json": {
+          "bytes": 2297917,
+          "md5": "cdc86393ef2f7852e48cec0924b6bfee",
+          "sha256": "31ce6b8325f798253ff54ec9aa89f796937ae202c4d7bd1d048a5bdf1ec539f6"
+        },
+        "repos__google-gemini__gemini-cli.json": {
+          "bytes": 1430334,
+          "md5": "5d1a050a224381fe2ac39741230bda83",
+          "sha256": "8ca005f31b887e9f6cfdfea8b4bc7643cb5ba64d026a6652dfbbf810cba778a7"
+        },
+        "repos__google__sam.json": {
+          "bytes": 506105,
+          "md5": "38d15c808353f28f8ae1a2cd10022c8e",
+          "sha256": "95075d9ad3e8224f92cc64d8b213eb8aacb4bbd88bdf7b1e7f109b28f4245205"
+        },
+        "repos__jdubois__boot-ui.json": {
+          "bytes": 872800,
+          "md5": "7769ecf2aae987444800d4debebb8c03",
+          "sha256": "1f9060117771bf1ea1e9632f9fbf145e76bf0a33b64f1d3d8039977b6a11d4dd"
+        },
+        "repos__langchain-ai__langchain.json": {
+          "bytes": 3523790,
+          "md5": "73bdfdb0b034cf960f9ece8b9f50b4bb",
+          "sha256": "3cc738bc8b557c675d29407b093a762b998036fcf5730aef83d1b9fe2b64712e"
+        },
+        "repos__langgenius__dify.json": {
+          "bytes": 3556782,
+          "md5": "f3bda807d741a00bb601d060faac2638",
+          "sha256": "b0aa252a0764221a151a5c0ead59ea1892677f452bf06bde635bab68c72b81a7"
+        },
+        "repos__lidge-ai__cli-jaw.json": {
+          "bytes": 1370071,
+          "md5": "93a9ffe0345b535cb7608e7d9e5d697d",
+          "sha256": "14accc774303d2c978d72b68cb7a721ad36bb5fc0285dc4134c81278039f0036"
+        },
+        "repos__lidge-ai__ima2-gen.json": {
+          "bytes": 680690,
+          "md5": "529ef430a0d1bacc250633572d538a25",
+          "sha256": "e854165da534f506a25bd1db95754e61f9f67a69bf69c5443657fc590b18cb67"
+        },
+        "repos__lobehub__lobe-chat.json": {
+          "bytes": 4302909,
+          "md5": "8491b068ecfb94a129ba6475c188cc03",
+          "sha256": "8a4e0d954d7b293303d0c0d923f4ed07c433805091006b790d2a68c026204724"
+        },
+        "repos__managarm__managarm.json": {
+          "bytes": 1795294,
+          "md5": "e8c61009dae741badcdd36016b10d89b",
+          "sha256": "1824903e2bcbe67d9a2ff057d1bde4839a7a5b7502200863b4da40602f9e013a"
+        },
+        "repos__mem0ai__mem0.json": {
+          "bytes": 562722,
+          "md5": "632fb67f83e14637b019f1cbc2800f25",
+          "sha256": "743b066f247a7c46e3a228e67558b61b833eace9223ca879d2ffea1a867cefa0"
+        },
+        "repos__microsoft__BCApps.json": {
+          "bytes": 1257372,
+          "md5": "be71f72d2148f60b52bd16ee5cf5dc59",
+          "sha256": "e121cc14e1190bc4420d6f0168fe3396488eaef13ad977fd0a453737d459cf54"
+        },
+        "repos__microsoft__vscode-copilot-chat.json": {
+          "bytes": 814031,
+          "md5": "fda108535013164330ed05b914ffd582",
+          "sha256": "2371e4663397d9e5996b0399763e308ce1136fc11dfeb0f9095b38a38ec42176"
+        },
+        "repos__microsoft__vscode.json": {
+          "bytes": 33501544,
+          "md5": "5a3301bfae93283244ed6e36cf595fbd",
+          "sha256": "784079d767790ac94d101c7c9538a88f39ef83159e82269f0fb7ec266bebe5a3"
+        },
+        "repos__openai__codex.json": {
+          "bytes": 3296970,
+          "md5": "d6081d916ff6827ab6c3e419b078a5f7",
+          "sha256": "87b1fab19b7dfec16bf84b9869096765c1b669b1f24217b3840af07ce052a7dc"
+        },
+        "repos__openai__openai-agents-python.json": {
+          "bytes": 607644,
+          "md5": "503c12f82e96df1cecf8dee8c0698315",
+          "sha256": "99dc7fb5eecc45ed86ec25e3d25668b25b7179c159d9953a391143e5db535afa"
+        },
+        "repos__openai__openai-python.json": {
+          "bytes": 436616,
+          "md5": "94d302990d0700dbb0914d5b760992f1",
+          "sha256": "f2c8455cc99a10dd4f9af62c063e45a629f5b7fa92b365e4742577c33f841551"
+        },
+        "repos__pydantic__pydantic-ai.json": {
+          "bytes": 1812090,
+          "md5": "5f5e58fb9f3b4ba78b26a15096cd7b24",
+          "sha256": "c154e826a716e5f6b3aa1cf91f4c151e7e983c8d95f8df69447999393742c681"
+        },
+        "repos__ray-project__ray.json": {
+          "bytes": 6936561,
+          "md5": "819a3f46ffd64d57761de479d0a64f2e",
+          "sha256": "c47504a533d140c5a47c3eef6954f87115dd78ae067fb22a749204618d66146e"
+        },
+        "repos__run-llama__llama_index.json": {
+          "bytes": 1647886,
+          "md5": "29727b7335ba948ff7bfdcaf56f825e3",
+          "sha256": "f26edc2591fc1f36ab875e86c3dfb4725a62ebb87c1f77afc84269665aba4e24"
+        },
+        "repos__secdev__scapy.json": {
+          "bytes": 1205655,
+          "md5": "f983180462f532f804bb3374009935b0",
+          "sha256": "27004e77814935e06e68847caf7b8dff48132e1ecfd5b9d96062f1f8d8801dfd"
+        },
+        "repos__smithersai__smithers.json": {
+          "bytes": 8495354,
+          "md5": "f08b1ef50883654d43c399542b34172b",
+          "sha256": "1a3ae96c6628ef7895195e725b4c213afcb640b279d5b8d021229de87ba9568c"
+        },
+        "repos__sst__opencode.json": {
+          "bytes": 6610395,
+          "md5": "4d5a875523e79fbf57b636bc4b76547b",
+          "sha256": "3b41854272b5e54fd397ae5a7779bc524fa2b632a7413b983ce7f8cee56a044f"
+        },
+        "repos__stackblitz__bolt.new.json": {
+          "bytes": 26839,
+          "md5": "ba9328b68202ef5de11fbe37935ca203",
+          "sha256": "e60f8e3d2b3554ae48186cbc2fd94fd66dda0e63acfe35c97e89ffea7911dfa8"
+        },
+        "repos__vercel__next.js.json": {
+          "bytes": 7647086,
+          "md5": "a3519284eeda0246eaf439dc7133dd60",
+          "sha256": "3ca4bbca5bd912b41e3be763fade382d4e17d4a5531d6c5d9ebd23912678e490"
+        },
+        "repos__vllm-project__llm-compressor.json": {
+          "bytes": 735657,
+          "md5": "d9de312ea08e6f746e5e3b8d41ba0ad3",
+          "sha256": "b52c7a888da3143b67f963ee1c1e360bfd5b74ac24c5e5b8f5050e5517a9a3e8"
+        },
+        "repos__xing-shuyin__pi-web-ui.json": {
+          "bytes": 484975,
+          "md5": "706bba8ef18dc62bf9caed703d9c681b",
+          "sha256": "2db5d00af079754b6f3e0b15f43745a59d2801d8cbfabf617d50f225db078c0f"
+        },
+        "repos__youknowone__pyre.json": {
+          "bytes": 17931562,
+          "md5": "5639b2a58e26939e6f50a0e31fbc87dd",
+          "sha256": "1bf9ac4b5e526ce39e315a6345e08d4fee609a6c93c8adf463170823b24d3aca"
+        },
+        "repos__zed-industries__zed.json": {
+          "bytes": 7777154,
+          "md5": "44607e369f635b843fe62267a4c79747",
+          "sha256": "a3a88900b92a300b78c02a299e35cf51465149eb21ec5aa3d2e6dd6b7b137592"
+        }
+      },
+      "manifest_requires_semantic_check": true
+    }
+  },
+  "source_commit": "57ce27ac5676d230fe6a6f3692893c2018bffd0d"
+}

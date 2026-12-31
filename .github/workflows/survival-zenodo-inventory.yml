@@ -1,0 +1,30 @@
+name: Causari Zenodo inventory (read only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: causari-zenodo-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'croviatrust/causari'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/zenodo_inventory
+      - name: Offline tests
+        working-directory: scripts/zenodo_inventory
+        run: python3 -m unittest -v
+      - name: Read Causari inventory only
+        working-directory: scripts/zenodo_inventory
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: python3 inventory.py
