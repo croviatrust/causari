@@ -1034,7 +1034,8 @@ def card_png(f: dict[str, Any], out: Path) -> bool:
 
 # ----------------------------------------------------------------------------- html
 
-def page_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, Any]) -> str:
+def page_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, Any], *, index: bool = False) -> str:
+    index_css = f'\n  <link rel="stylesheet" href="{asset_url("evidence-index.css")}" />' if index else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1060,7 +1061,7 @@ def page_head(title: str, desc: str, url: str, image: str, jsonld: dict[str, Any
   <meta name="twitter:image" content="{esc(image)}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="{asset_url('styles.css')}" />
-  <link rel="stylesheet" href="{asset_url('evidence-v2.css')}" />
+  <link rel="stylesheet" href="{asset_url('evidence-v2.css')}" />{index_css}
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
 <body>
@@ -1468,6 +1469,54 @@ def archive_rate_note(archive: list[dict[str, Any]]) -> str:
     )
 
 
+HF_DATASET = "https://huggingface.co/datasets/CroviaResearch/causari-survival"
+HF_MANIFEST = HF_DATASET + "/resolve/main/manifest.json"
+
+
+def publication_panel(latest: dict[str, Any] | None) -> str:
+    """Distinguish a report in this site, a recorded DOI, and the external mirror.
+
+    Mirror evidence is a dated observation, never derived from the website's
+    report metadata. Only the #16 archive displays the checked #15 snapshot.
+    A later archive must recheck the manifest instead of reusing it as current.
+    """
+    if latest is None:
+        return """
+    <section class="index-publication" id="publication-status" aria-labelledby="publication-title">
+      <h2 id="publication-title">Publication and evidence</h2>
+      <p class="index-publication-intro">No numbered report is present in this archive. DOI and dataset mirror status are not evaluated.</p>
+    </section>"""
+    rid = esc(latest["id"])
+    number = latest["number"]
+    date = esc(latest["date"])
+    doi = latest.get("doi")
+    if doi:
+        doi_status = f'<a href="https://doi.org/{esc(doi)}" rel="noopener">DOI recorded</a>'
+        doi_detail = f'{esc(doi)}. The identifier is recorded in this report.'
+    else:
+        doi_status = "Pending · no DOI recorded"
+        doi_detail = "The numbered web report is available separately. No assigned DOI is recorded in its JSON."
+    if latest["id"] == "2026/16":
+        mirror_status = "Report #15 at last check"
+        mirror_detail = (
+            'Public manifest observed on <time datetime="2026-12-31">2026-12-31</time> (UTC): '
+            '<code translate="no">latest = 2026/15</code>. This was behind the #16 archive at that check, '
+            'not a live synchronization guarantee.'
+        )
+    else:
+        mirror_status = "Check separately"
+        mirror_detail = "No current mirror observation is included for this archive."
+    return f"""    <section class="index-publication" id="publication-status" aria-labelledby="publication-title">
+      <h2 id="publication-title">Publication and evidence</h2>
+      <p class="index-publication-intro">The numbered web report, its DOI deposit and the Hugging Face dataset are three separate publication surfaces. One does not establish the state of another.</p>
+      <dl class="index-status-grid">
+        <div><dt>Numbered web report</dt><dd><a href="/{REPORTS_REL}/{rid}/">Report #{number} · in this archive</a><p><time datetime="{date}">{date}</time> · <a href="/{REPORTS_REL}/{rid}/report.json">Source JSON</a> · <a href="/{REPORTS_REL}/latest.json">latest.json</a></p></dd></div>
+        <div><dt>Zenodo / DOI</dt><dd>{doi_status}<p>{doi_detail} <a href="/{REPORTS_REL}/{rid}/report.json">Inspect the recorded DOI field</a>.</p></dd></div>
+        <div><dt>Hugging Face mirror</dt><dd>{mirror_status}<p>{mirror_detail} <a href="{HF_MANIFEST}" rel="noopener">Check the manifest</a> · <a href="{HF_DATASET}" rel="noopener">Open dataset</a>.</p></dd></div>
+      </dl>
+    </section>"""
+
+
 def render_index(archive: list[dict[str, Any]]) -> str:
     url = f"{SITE_URL}/{REPORTS_REL}/"
     title = "Survival Report · weekly"
@@ -1487,11 +1536,12 @@ def render_index(archive: list[dict[str, Any]]) -> str:
     )
     rate_note = archive_rate_note(archive)
     rate_html = f'\n    <p class="muted" id="archive-rates">{esc(rate_note)}</p>' if rate_note else ""
-    latest_block = ""
+    latest_block = publication_panel(None)
     if latest:
         latest_block = f"""
     <p class="rp-latest">Latest: <a href="/{REPORTS_REL}/{esc(latest['id'])}/">Survival Report #{latest['number']}</a> · {esc(latest['date'])} — {esc(headline(latest))}</p>
-    <p><a class="btn btn-primary" href="/{REPORTS_REL}/{esc(latest['id'])}/">Read Survival Report #{latest['number']}</a></p>
+{publication_panel(latest)}
+    <nav class="index-route" aria-label="Report navigation"><a class="btn btn-primary" href="/{REPORTS_REL}/{esc(latest['id'])}/">Read Survival Report #{latest['number']}</a><a class="btn btn-quiet" href="/{REPOS_REL}/">Browse repositories</a><a class="btn btn-quiet" href="#archive">Go to report archive</a></nav>
     <details class="evidence-card-preview"><summary>Report image for sharing</summary>
     <a href="/{REPORTS_REL}/{esc(latest['id'])}/"><img class="rp-card" src="/{REPORTS_REL}/{esc(latest['id'])}/card.png" alt="Survival Report #{latest['number']} card" width="1200" height="630" /></a>
     </details>"""
@@ -1507,8 +1557,10 @@ def render_index(archive: list[dict[str, Any]]) -> str:
 {latest_block}
     <div class="rp-section">
     <h2 id="archive">All reports</h2>
-    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Numbered report archive, scroll horizontally if needed">
+    <p class="index-scroll-note" id="archive-scroll">On narrow screens, swipe or focus the table region and use the arrow keys to view every column. Report names stay visible.</p>
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Numbered report archive, scroll horizontally if needed" aria-describedby="archive-scroll">
       <table class="lb-table" id="archive-table">
+        <caption>One row per numbered report, newest first.</caption>
         <thead><tr><th scope="col">Report</th><th scope="col">Date</th><th scope="col">Repositories</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th class="txt" scope="col">Method</th><th class="txt" scope="col">DOI</th></tr></thead>
         <tbody>
 {rows}
@@ -1524,7 +1576,7 @@ def render_index(archive: list[dict[str, Any]]) -> str:
 </section>
 """
     image = f"{SITE_URL}/{REPORTS_REL}/{latest['id']}/card.png" if latest else f"{SITE_URL}/assets/og.png"
-    return page_head(title, desc, url, image, jsonld) + body + page_foot()
+    return page_head(title, desc, url, image, jsonld, index=True) + body + page_foot()
 
 
 def render_feed(archive: list[dict[str, Any]]) -> str:
@@ -1902,8 +1954,11 @@ def render_repo_index(entries: list[dict[str, Any]]) -> str:
     <h2 id="repositories">Repositories</h2>
     <p class="muted">Latest counts per repository, from the most recent report it was measured in. <em>n &lt; 5</em>: fewer AI-tagged commits than the sample floor; counts are published, no ratio is aggregated.</p>
     {empty}
-    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Repository measurements, scroll horizontally if needed">
+    <nav class="index-route" aria-label="Repository navigation"><a class="btn btn-primary" href="/{REPORTS_REL}/#publication-status">Report publication status</a><a class="btn btn-quiet" href="#badge">How to use the badge</a></nav>
+    <p class="index-scroll-note" id="repo-scroll">On narrow screens, swipe or focus the table region and use the arrow keys to view every column. Repository names stay visible. Use your browser’s find-on-page feature to locate a repository without changing the alphabetical order.</p>
+    <div class="tbl-scroll wide" role="region" tabindex="0" aria-label="Repository measurements, scroll horizontally if needed" aria-describedby="repo-scroll">
       <table class="lb-table" id="repos">
+        <caption>One row per repository, with its latest measured report and date.</caption>
         <thead><tr><th scope="col">Repository</th><th scope="col">AI-tagged commits</th><th scope="col">Lines introduced</th><th scope="col">Still at HEAD</th><th scope="col">Line-weighted</th><th scope="col">Report</th><th scope="col">Date</th></tr></thead>
         <tbody>
 {rows}
@@ -1919,7 +1974,7 @@ def render_repo_index(entries: list[dict[str, Any]]) -> str:
   </div>
 </section>
 """
-    return page_head(title, desc, url, f"{SITE_URL}/assets/og.png", jsonld) + body + page_foot()
+    return page_head(title, desc, url, f"{SITE_URL}/assets/og.png", jsonld, index=True) + body + page_foot()
 
 
 REPO_PAGE_FILES = {"index.html", "badge.svg", "badge-dark.svg", "latest.json"}
