@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 112,
+  "generation": 113,
   "recent": [
-    {
-      "id": "1797993555843-ca4225c3",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-23T02:39:15.847Z",
-      "finished": "2026-12-23T02:46:17.398Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Insufficient context to verify the specific aggregation logic for `SurvivalReport` in `src/audit.rs`. The provided text (offset 1400) covers evidence classes and commit metadata parsing but does not contain the `SurvivalReport` struct definition or its aggregation methods. Without seeing the code that calculates headline figures versus repository baselines, I cannot verify if commits with `confidence < VERIFIED_THRESHOLD` are correctly excluded from headlines but included in baselines.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "Offset 1400 contains evidence thresholds and commit metadata parsing, but the `SurvivalReport` aggregation logic is not visible in this excerpt.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Please provide the specific offset range containing the `SurvivalReport` struct definition and its `aggregate` or similar method, or search for 'headline' and 'baseline' within src/audit.rs to locate the relevant code.",
-      "probes": []
-    },
     {
       "id": "1798021809456-d141f5dc",
       "repo": "croviatrust/causari",
@@ -604,6 +582,28 @@
       ],
       "next": "None required; the implementation already satisfies the requirement. If a test failure or edge case exists, it would have been caught during the initial probe phase.",
       "probes": []
+    },
+    {
+      "id": "1798700028348-7d00ba66",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-31T06:53:48.355Z",
+      "finished": "2026-12-31T06:57:23.728Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The code in `scripts/survival_discover.py` correctly implements the survival-discover rate-limit backoff logic without truncating the search queue. The 90-minute deadline is respected only after exhausting the retry budget.",
+      "error": "",
+      "findings": [
+        {
+          "path": "scripts/survival_discover.py",
+          "repository": "self",
+          "sha": "57ce27ac5676d230fe6a6f3692893c2018bffd0d",
+          "note": "The function `_unfinished(client, now)` is called when `client.out_of_time()` returns true or `client.stopped_stage` is set. This function records the incomplete state without truncating the search queue or discarding partial results. The logic ensures that HTTP 403 responses trigger backoff and pacing adjustments (via `client`), but do not prematurely stop the discovery process until the retry budget is exhausted.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "None",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -627,7 +627,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 27,
+      "attempts": 28,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -636,8 +636,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "None required; the implementation already satisfies the requirement. If a test failure or edge case exists, it would have been caught during the initial probe phase.",
-    "attempts": 1
+    "question": "None",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -649,9 +649,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 108,
+        "attempts": 109,
         "verified": 0,
-        "lastSeen": 112
+        "lastSeen": 113
       },
       {
         "id": "critic",
@@ -659,9 +659,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 108,
+        "attempts": 109,
         "verified": 0,
-        "lastSeen": 112
+        "lastSeen": 113
+      },
+      {
+        "id": "specialist-8b946ce834d9cdde",
+        "role": "engineering",
+        "mission": "Validate that the 'survival-discover' rate-limit backoff logic in PR #110 correctly handles sequential HTTP 403 responses without truncating the search queue, ensuring the 90-minute deadline is respected only after exhausting the retry budget.",
+        "parent": "crovia",
+        "born": 113,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 113
       },
       {
         "id": "specialist-d3679dbb4c6a039e",
@@ -712,24 +722,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 108
-      },
-      {
-        "id": "specialist-fcce460409228f44",
-        "role": "engineering",
-        "mission": "Validate that the 'Survival Report' aggregation logic correctly excludes commits with confidence < 0.9 from the VERIFIED count, as per the design rule in src/audit.rs.",
-        "parent": "crovia",
-        "born": 107,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 107
       }
     ],
     "last": {
-      "episode": "1798674640791-1d29314f",
+      "episode": "1798700028348-7d00ba66",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-d3679dbb4c6a039e",
+        "specialist-8b946ce834d9cdde",
         "critic"
       ],
       "modelCalls": 7,
