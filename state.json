@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 114,
+  "generation": 115,
   "recent": [
-    {
-      "id": "1798048874746-d7726968",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-23T18:01:14.751Z",
-      "finished": "2026-12-23T18:08:00.077Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "JSON syntax error in previous turn; cannot proceed with proposal without valid structure.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "File exists and is the target of the mission, but requires reading to validate the SurvivalReport logic before proposing edits.",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Read src/audit.rs to locate the SurvivalReport generation code and verify how it classifies commits by confidence score.",
-      "probes": []
-    },
     {
       "id": "1798067953908-12fb1774",
       "repo": "croviatrust/causari",
@@ -604,12 +582,34 @@
       ],
       "next": "Is there any specific scenario where the UNKNOWN baseline inflates the VERIFIED rate that I need to investigate further?",
       "probes": []
+    },
+    {
+      "id": "1798754516122-b213802e",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2026-12-31T22:01:56.128Z",
+      "finished": "2026-12-31T22:09:37.476Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "Insufficient context to verify the 'ambiguous timeout' logic in Zenodo upload reconciliation without reading the relevant code files first.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/proxy.rs",
+          "repository": "self",
+          "sha": "57ce27ac5676d230fe6a6f3692893c2018bffd0d",
+          "note": "This file contains LLM proxy capture logic, not Zenodo upload reconciliation. The commit message mentions 'fix: reconcile Zenodo uploads after ambiguous timeouts', but the actual implementation is likely in a different module (e.g., src/commands/zenodo.rs or similar).",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Read the source code for Zenodo upload reconciliation logic to understand how the system handles failed drafts and timeout retries before proposing an edit.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 28,
+      "attempts": 29,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -635,9 +635,9 @@
   },
   "hypotheses": [],
   "pendingResearch": {
-    "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "Is there any specific scenario where the UNKNOWN baseline inflates the VERIFIED rate that I need to investigate further?",
-    "attempts": 3
+    "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+    "question": "Read the source code for Zenodo upload reconciliation logic to understand how the system handles failed drafts and timeout retries before proposing an edit.",
+    "attempts": 1
   },
   "fleet": {
     "version": 1,
@@ -649,9 +649,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 110,
+        "attempts": 111,
         "verified": 0,
-        "lastSeen": 114
+        "lastSeen": 115
       },
       {
         "id": "critic",
@@ -659,9 +659,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 110,
+        "attempts": 111,
         "verified": 0,
-        "lastSeen": 114
+        "lastSeen": 115
+      },
+      {
+        "id": "specialist-2d842424da272c89",
+        "role": "engineering",
+        "mission": "Fix the 'ambiguous timeout' logic in Zenodo upload reconciliation where the system may retry a failed draft before verifying transport checksums, violating the 'never blindly retry newversion' rule.",
+        "parent": "crovia",
+        "born": 115,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 115
       },
       {
         "id": "specialist-89b6268e4475835c",
@@ -712,24 +722,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 110
-      },
-      {
-        "id": "specialist-de0e29c82e6eeed9",
-        "role": "engineering",
-        "mission": "Validate that the 'survival' metric (lines surviving at HEAD) remains stable when synthetic AI-authored commits are injected into a repository, specifically testing the boundary where machine-readable metadata is absent.",
-        "parent": "crovia",
-        "born": 109,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 109
       }
     ],
     "last": {
-      "episode": "1798731061265-e479d419",
+      "episode": "1798754516122-b213802e",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-89b6268e4475835c",
+        "specialist-2d842424da272c89",
         "critic"
       ],
       "modelCalls": 7,
