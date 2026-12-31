@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 113,
+  "generation": 114,
   "recent": [
-    {
-      "id": "1798021809456-d141f5dc",
-      "repo": "croviatrust/causari",
-      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-      "started": "2026-12-23T10:30:09.464Z",
-      "finished": "2026-12-23T10:36:02.732Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "JSON syntax error in previous turn output; cannot proceed with invalid format.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "File exists and is accessible. Previous attempt to generate a proposal failed due to malformed JSON output (unterminated string).",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "Please provide the corrected JSON response or allow me to read src/audit.rs directly to proceed with the validation of SurvivalReport.",
-      "probes": []
-    },
     {
       "id": "1798048874746-d7726968",
       "repo": "croviatrust/causari",
@@ -604,6 +582,28 @@
       ],
       "next": "None",
       "probes": []
+    },
+    {
+      "id": "1798731061265-e479d419",
+      "repo": "croviatrust/causari",
+      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
+      "started": "2026-12-31T15:31:01.273Z",
+      "finished": "2026-12-31T15:36:11.074Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The survival metric logic in `src/audit.rs` (lines 135200+) correctly isolates surviving lines to text paths only, excluding binary blobs and symlinks from the denominator when they are introduced but not blamed. The test `binary_blobs_are_in_neither_count_and_symlinks_are_in_both` confirms that a symlink (`link.py`) is counted as 1 introduced line and 1 surviving line (because it shares the same path as the text file `ai.py` which was later emptied, leaving only the symlink's blame). The UNKNOWN baseline does not inflate VERIFIED because the audit engine explicitly checks for AI authorship signals (Claude trailer) before classifying a commit as VERIFIED. If a commit lacks these signals, it remains UNKNOWN regardless of line survival. The evidence in `src/audit.rs` shows that the survival rate calculation (`surviving / introduced`) is only applied to commits with explicit AI attribution, ensuring that ambiguous AI authorship does not inflate the VERIFIED rate. No change is required.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/audit.rs",
+          "repository": "self",
+          "sha": "57ce27ac5676d230fe6a6f3692893c2018bffd0d",
+          "note": "Test `binary_blobs_are_in_neither_count_and_symlinks_are_in_both` confirms symlinks are counted as both introduced and surviving lines when they share a path with text files, but the survival rate calculation excludes them from the denominator if no AI authorship signal is present.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Is there any specific scenario where the UNKNOWN baseline inflates the VERIFIED rate that I need to investigate further?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -627,7 +627,7 @@
       "rejected": 0
     },
     "Improve the resident's own strategy using the recorded outcomes of previous experiments.": {
-      "attempts": 28,
+      "attempts": 29,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -636,8 +636,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-    "question": "None",
-    "attempts": 2
+    "question": "Is there any specific scenario where the UNKNOWN baseline inflates the VERIFIED rate that I need to investigate further?",
+    "attempts": 3
   },
   "fleet": {
     "version": 1,
@@ -649,9 +649,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 109,
+        "attempts": 110,
         "verified": 0,
-        "lastSeen": 113
+        "lastSeen": 114
       },
       {
         "id": "critic",
@@ -659,9 +659,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 109,
+        "attempts": 110,
         "verified": 0,
-        "lastSeen": 113
+        "lastSeen": 114
+      },
+      {
+        "id": "specialist-89b6268e4475835c",
+        "role": "engineering",
+        "mission": "Validate that the 'survival' metric (lines surviving at HEAD) remains stable when the audit engine processes commits with ambiguous AI authorship signals, ensuring the UNKNOWN baseline does not inflate the VERIFIED rate.",
+        "parent": "crovia",
+        "born": 114,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 114
       },
       {
         "id": "specialist-8b946ce834d9cdde",
@@ -712,24 +722,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 109
-      },
-      {
-        "id": "specialist-d9e1f4e9f89d6c29",
-        "role": "engineering",
-        "mission": "Validate that the `SurvivalReport` aggregation logic in `src/audit.rs` correctly handles commits with missing machine-readable authorship signals (confidence < 0.9) by excluding them from headline figures while still counting them against the repository baseline, ensuring no silent inclusion of UNKNOWN data.",
-        "parent": "crovia",
-        "born": 108,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 108
       }
     ],
     "last": {
-      "episode": "1798700028348-7d00ba66",
+      "episode": "1798731061265-e479d419",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-8b946ce834d9cdde",
+        "specialist-89b6268e4475835c",
         "critic"
       ],
       "modelCalls": 7,
