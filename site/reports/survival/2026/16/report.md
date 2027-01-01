@@ -6,6 +6,7 @@ Page: https://causari.dev/reports/survival/2026/16/
 Data: https://causari.dev/reports/survival/2026/16/report.json  
 Feed: https://causari.dev/reports/survival/feed.xml  
 Licence: CC-BY-4.0  
+DOI: https://doi.org/10.5281/zenodo.25726374  
 
 ## Aggregate
 
@@ -173,4 +174,4 @@ Prior measurement work asks related questions with different instruments. GitCle
 
 ## Cite
 
-Crovia Trust. Survival Report #16 (2026-12-28). https://causari.dev/reports/survival/2026/16/
+Crovia Trust. Survival Report #16 (2026-12-28). https://causari.dev/reports/survival/2026/16/ DOI 10.5281/zenodo.25726374
