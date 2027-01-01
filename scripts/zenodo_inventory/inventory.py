@@ -5,7 +5,7 @@ import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from reconcile import assess
+from reconcile import assess, normalize_files
 
 BASE = "https://zenodo.org/api/deposit/depositions"
 CONCEPT = 22863965
@@ -20,16 +20,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def get_page(token, page, opener=None):
-    query = urllib.parse.urlencode({
-        "q": f"conceptrecid:{CONCEPT}", "all_versions": "true",
-        "page": page, "size": LIMIT,
-    })
+def _get_json(token, suffix, opener=None):
+    """Internal, fixed-origin GET for the validated list or point-read route."""
     request = urllib.request.Request(
-        BASE + "?" + query,
+        BASE + suffix,
         headers={"Authorization": "Bearer " + token,
                  "Accept": "application/json",
-                 "User-Agent": "Causari-Zenodo-Inventory/1.0 (+https://causari.dev; info@croviatrust.com)"},
+                 "User-Agent": "Causari-Zenodo-Inventory/2.0 (+https://causari.dev; info@croviatrust.com)"},
         method="GET",
     )
     opener = opener or urllib.request.build_opener(NoRedirect())
@@ -39,13 +36,42 @@ def get_page(token, page, opener=None):
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("response too large")
-    result = json.loads(raw)
+    return json.loads(raw)
+
+
+def get_page(token, page, opener=None):
+    query = urllib.parse.urlencode({
+        "q": f"conceptrecid:{CONCEPT}", "all_versions": "true",
+        "page": page, "size": LIMIT,
+    })
+    result = _get_json(token, "?" + query, opener)
     if not isinstance(result, list) or len(result) > LIMIT:
         raise ValueError("unexpected collection")
     return result
 
 
-def summarize(expected, fetch):
+def _draft_suffix(ident):
+    # Never accept arbitrary URLs, links, slugs or externally supplied paths.
+    if type(ident) is not int or ident <= 0:
+        raise ValueError("invalid record")
+    return f"/{ident}"
+
+
+def get_detail(token, ident, opener=None):
+    result = _get_json(token, _draft_suffix(ident), opener)
+    if not isinstance(result, dict):
+        raise ValueError("unexpected detail")
+    return result
+
+
+def get_files(token, ident, opener=None):
+    result = _get_json(token, _draft_suffix(ident) + "/files", opener)
+    if not isinstance(result, list):
+        raise ValueError("unexpected file collection")
+    return result
+
+
+def select_candidate(fetch):
     # A missing known public record makes the query unconfirmed, not proof of no draft.
     seen = set()
     public = False
@@ -75,12 +101,68 @@ def summarize(expected, fetch):
     else:
         raise ValueError("incomplete pagination")
     if not public:
-        return {"state": "query_unconfirmed", "write_allowed": False}
+        return None, {"state": "query_unconfirmed", "write_allowed": False}
     if not drafts:
-        return {"state": "no_draft_returned", "write_allowed": False}
+        return None, {"state": "no_draft_returned", "write_allowed": False}
     if len(drafts) != 1:
-        return {"state": "multiple_drafts_stop", "write_allowed": False}
-    return assess(expected, drafts[0])
+        return None, {"state": "multiple_drafts_stop", "write_allowed": False}
+    return drafts[0], None
+
+
+def summarize(expected, fetch):
+    """Original list-only assessment retained for offline regression checks."""
+    draft, stop = select_candidate(fetch)
+    return stop if stop is not None else assess(expected, draft)
+
+
+def _require_same_unsubmitted(row, ident):
+    if (not isinstance(row, dict) or type(row.get("id")) is not int or
+            row["id"] != ident or str(row.get("conceptrecid")) != str(CONCEPT) or
+            row.get("submitted") is not False):
+        raise ValueError("point read not confirmed in target concept")
+    stamp = row.get("modified")
+    if not isinstance(stamp, str) or not stamp:
+        raise ValueError("missing draft modification marker")
+    return stamp
+
+
+def diagnose(expected, fetch_page, fetch_detail, fetch_files):
+    # Point-read exactly one candidate, only after the positive control and
+    # concept-scoped enumeration establish it. Never follow URLs returned by API.
+    draft, stop = select_candidate(fetch_page)
+    if stop is not None:
+        return stop
+    ident = draft["id"]
+    before = fetch_detail(ident)
+    stamp_before = _require_same_unsubmitted(before, ident)
+    direct = fetch_files(ident)
+    after = fetch_detail(ident)
+    stamp_after = _require_same_unsubmitted(after, ident)
+
+    observed = normalize_files(direct)
+    # A missing embedded view is unknown, not an empty file list. Validate any
+    # view that is actually supplied and compare transport keys, not raw links.
+    view_list = normalize_files(draft["files"]) if "files" in draft else None
+    view_before = normalize_files(before["files"]) if "files" in before else None
+    view_after = normalize_files(after["files"]) if "files" in after else None
+    counts = {
+        "series_list_files": len(view_list) if view_list is not None else None,
+        "record_files_before": len(view_before) if view_before is not None else None,
+        "record_files_after": len(view_after) if view_after is not None else None,
+        "direct_files": len(observed),
+        "direct_report_json_present": "report.json" in observed,
+        "series_list_differs": view_list is not None and view_list != observed,
+    }
+    if stamp_before != stamp_after:
+        return {"state": "draft_changed_during_read", **counts, "write_allowed": False}
+    if any(v is not None and v != observed for v in (view_before, view_after)):
+        return {"state": "point_inventory_views_disagree", **counts, "write_allowed": False}
+    result = assess(expected, {"conceptrecid": CONCEPT, "submitted": False, "files": direct})
+    if not observed:
+        # The endpoint returned an empty list. This does not establish identity
+        # or prove the absence of delayed/unindexed storage objects.
+        result["state"] = "direct_inventory_empty_identity_unknown"
+    return {**result, **counts}
 
 
 def load_expected():
@@ -100,7 +182,9 @@ def main():
         if not token:
             print('{"state":"missing_token","write_allowed":false}')
             return 1
-        result = summarize(load_expected(), lambda page: get_page(token, page))
+        result = diagnose(load_expected(), lambda page: get_page(token, page),
+                          lambda ident: get_detail(token, ident),
+                          lambda ident: get_files(token, ident))
         print(json.dumps(result, sort_keys=True))
         return 0 if result["state"] in {
             "no_draft_returned", "partial_transport_match",

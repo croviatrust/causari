@@ -2,6 +2,23 @@
 import argparse, json, re
 from pathlib import Path
 
+def normalize_files(entries):
+    """Compare only transport metadata; never follow links or return raw rows."""
+    if not isinstance(entries,list):
+        raise ValueError("unknown inventory")
+    observed={}
+    for entry in entries:
+        if not isinstance(entry,dict):
+            raise ValueError("invalid inventory")
+        name=entry.get('filename',entry.get('key'))
+        size=entry.get('filesize',entry.get('size'))
+        md5=str(entry.get('checksum','')).lower().removeprefix('md5:')
+        if not isinstance(name,str) or not name or name in observed or not isinstance(size,int) or isinstance(size,bool) or size<0 or not re.fullmatch(r'[0-9a-f]{32}',md5):
+            raise ValueError("invalid inventory")
+        observed[name]=(size,md5)
+    return observed
+
+
 def assess(expected, draft):
     # Do not infer identity from a title (a new draft may inherit it).
     if str(draft.get('conceptrecid', '')) != str(expected['concept_id']):
@@ -11,15 +28,10 @@ def assess(expected, draft):
     entries=draft.get('files')
     if not isinstance(entries,list):
         return {'state':'unknown_inventory','write_allowed':False}
-    observed={}
-    for entry in entries:
-        if not isinstance(entry,dict):return {'state':'invalid_inventory','write_allowed':False}
-        name=entry.get('filename',entry.get('key'))
-        size=entry.get('filesize',entry.get('size'))
-        md5=str(entry.get('checksum','')).lower().removeprefix('md5:')
-        if not isinstance(name,str) or not name or name in observed or not isinstance(size,int) or isinstance(size,bool) or size<0 or not re.fullmatch(r'[0-9a-f]{32}',md5):
-            return {'state':'invalid_inventory','write_allowed':False}
-        observed[name]=(size,md5)
+    try:
+        observed=normalize_files(entries)
+    except ValueError:
+        return {'state':'invalid_inventory','write_allowed':False}
     identities=[rid for rid, v in expected['reports'].items() if observed.get('report.json')==(v['files']['report.json']['bytes'],v['files']['report.json']['md5'])]
     if len(identities)!=1:
         return {'state':'unknown_identity','report_json_present':'report.json' in observed,'files':len(observed),'write_allowed':False}
