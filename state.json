@@ -1,21 +1,7 @@
 {
   "version": 1,
-  "generation": 115,
+  "generation": 116,
   "recent": [
-    {
-      "id": "1798067953908-12fb1774",
-      "repo": "croviatrust/causari",
-      "focus": "Improve the resident's own strategy using the recorded outcomes of previous experiments.",
-      "started": "2026-12-23T23:19:13.921Z",
-      "finished": "2026-12-23T23:24:06.992Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "Timeout occurred during file inspection; cannot proceed without reading actual code. The instruction 'Correct the action or stop honestly' requires acknowledging the failure and halting further speculative actions.",
-      "error": "",
-      "findings": [],
-      "next": "Retry reading src/main.rs with a fresh session or request explicit file content before proposing edits.",
-      "probes": []
-    },
     {
       "id": "1798083088178-668fb58d",
       "repo": "croviatrust/causari",
@@ -604,12 +590,34 @@
       ],
       "next": "Read the source code for Zenodo upload reconciliation logic to understand how the system handles failed drafts and timeout retries before proposing an edit.",
       "probes": []
+    },
+    {
+      "id": "1798772147969-52311cff",
+      "repo": "croviatrust/causari",
+      "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
+      "started": "2027-01-01T02:55:47.978Z",
+      "finished": "2027-01-01T02:57:46.237Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "No recovery.rs file exists in the repository; the commit message references logic that does not appear to be implemented or located at the expected path.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/mod.rs",
+          "repository": "self",
+          "sha": "57ce27ac5676d230fe6a6f3692893c2018bffd0d",
+          "note": "Module list explicitly omits 'recovery' while the recent commit #111 claims to fix Zenodo recovery logic, indicating either a missing file, incorrect module registration, or that the logic resides elsewhere (e.g., in scripts or a different branch).",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "Search for 'zenodo' or 'reconcile' text across all repositories to locate the actual implementation of the upload logic, or check if the logic is implemented in a sibling repository (e.g., croviatrust/agentcrash) before proposing an edit.",
+      "probes": []
     }
   ],
   "outcomes": {},
   "skills": {
     "Find a concrete failure in an existing user workflow and repair it with a regression test.": {
-      "attempts": 29,
+      "attempts": 30,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -636,8 +644,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Find a concrete failure in an existing user workflow and repair it with a regression test.",
-    "question": "Read the source code for Zenodo upload reconciliation logic to understand how the system handles failed drafts and timeout retries before proposing an edit.",
-    "attempts": 1
+    "question": "Search for 'zenodo' or 'reconcile' text across all repositories to locate the actual implementation of the upload logic, or check if the logic is implemented in a sibling repository (e.g., croviatrust/agentcrash) before proposing an edit.",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -649,9 +657,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 111,
+        "attempts": 112,
         "verified": 0,
-        "lastSeen": 115
+        "lastSeen": 116
       },
       {
         "id": "critic",
@@ -659,9 +667,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 111,
+        "attempts": 112,
         "verified": 0,
-        "lastSeen": 115
+        "lastSeen": 116
+      },
+      {
+        "id": "specialist-adc1890dff603356",
+        "role": "engineering",
+        "mission": "Fix the Zenodo upload reconciliation logic to prevent blind retries on ambiguous timeouts by verifying transport checksums against the local registry before publishing.",
+        "parent": "crovia",
+        "born": 116,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 116
       },
       {
         "id": "specialist-2d842424da272c89",
@@ -712,24 +730,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 111
-      },
-      {
-        "id": "specialist-8597e30ad20ce9db",
-        "role": "engineering",
-        "mission": "Construct a falsifiable experiment to verify that synthetic AI commits lacking explicit machine-readable metadata signatures result in a survival rate (lines surviving at HEAD) dropping below 95% within three iterations, as hypothesized in the pending focus.",
-        "parent": "crovia",
-        "born": 110,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 110
       }
     ],
     "last": {
-      "episode": "1798754516122-b213802e",
+      "episode": "1798772147969-52311cff",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-2d842424da272c89",
+        "specialist-adc1890dff603356",
         "critic"
       ],
       "modelCalls": 7,
