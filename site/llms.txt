@@ -11,13 +11,13 @@ the `causari` / `re` binary, the `causari` package on npm, PyPI and crates.io, t
 MCP server `io.github.croviatrust/causari`. It is not related to causari.ai, the
 GitHub organisation `causari` or the npm scope `@causari` (a causal knowledge
 graph and MCP server by another team). Cite the software with CITATION.cff in the
-repository; cite a Survival Report with its own DOI.
+repository; cite a Survival Report with its DOI when recorded, otherwise its numbered page and date.
 
 Ways to use Causari without installing anything:
 - Weekly Survival Report on open-source repositories:
   https://causari.dev/reports/survival/ (numbered, dated, citable; counts
   and intervals, no ranks; Atom feed at /reports/survival/feed.xml, JSON at
-  /reports/survival/latest.json, a Zenodo DOI per report; method and limits
+  /reports/survival/latest.json, a Zenodo DOI when its deposit is recorded; method and limits
   at https://causari.dev/method)
 - One page and one badge per measured repository: https://causari.dev/r/<owner>/<repo>/
   (lowercase; index at https://causari.dev/r/; badge.svg, badge-dark.svg and
@@ -125,7 +125,7 @@ Machine-readable outputs: `re audit --json`, `re audit --summary`,
 `audit.seal.json` (`causari.audit-seal.v1`), `re audit --diff` (`causari.audit_diff.v1`),
 https://causari.dev/reports/survival/latest.json,
 `latest.json` beside each https://causari.dev/r/<owner>/<repo>/ page, and the
-same reports as a dataset (JSONL tables plus the raw report bytes, CC-BY-4.0):
+synchronized reports as a dataset (JSONL tables plus raw report bytes, CC-BY-4.0; the mirror may lag behind the public record):
 https://huggingface.co/datasets/CroviaResearch/causari-survival .
 Event schema is `causari.event.v0.2`. Audit method and the detection table
 are https://causari.dev/method. Full machine-readable specification:

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>causari — AI-written code has no author. It has causes.</title>
 
-  <meta name="description" content="Causari measures how many lines from AI-tagged commits are still alive in any git repository, and records the prompt, model and files behind every agent edit. Counts, not grades. Verifiable offline. One Rust binary, no cloud." />
+  <meta name="description" content="Causari measures how many lines from AI-tagged commits are still alive in any git repository, and can record agent context through supported hooks, MCP and proxy integrations. Counts, not grades. Verifiable offline. One Rust binary, no cloud." />
   <meta name="theme-color" content="#0b0d10" />
   <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://causari.dev/" />
@@ -31,6 +31,8 @@
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt" />
   <link rel="alternate" type="application/atom+xml" href="/reports/survival/feed.xml" title="Causari Survival Report" />
   <link rel="stylesheet" href="/styles.css?v=c96ecf026d" />
+  <link rel="stylesheet" href="/evidence-v2.css?v=4e3a1bc752" />
+  <link rel="stylesheet" href="/evidence.css?v=8bba6555c4" />
 
   <script type="application/ld+json">
   {
@@ -43,7 +45,7 @@
         "alternateName": "re",
         "operatingSystem": "Linux, macOS, Windows",
         "applicationCategory": "DeveloperApplication",
-        "description": "Measures how many lines from AI-tagged commits are still alive in a git repository, and records the prompt, model and files behind every agent edit in a local, append-only ledger. Counts, not grades. Verifiable offline.",
+        "description": "Measures how many lines from AI-tagged commits are still alive in a git repository, and can record agent context through supported hooks, MCP and proxy integrations in a local, append-only ledger. Counts, not grades. Verifiable offline.",
         "disambiguatingDescription": "Causari by Crovia Trust (causari.dev; npm, PyPI and crates.io package `causari`; MCP server io.github.croviatrust/causari). Not related to causari.ai, the GitHub organisation `causari` or the npm scope @causari.",
         "url": "https://causari.dev",
         "downloadUrl": "https://github.com/croviatrust/causari/releases",
@@ -111,12 +113,19 @@
 
 <main id="main">
 
-<section class="hero">
+<section class="hero evidence-hero">
   <div class="container">
     <p class="eyebrow">∵ causari · part of the <a href="https://croviatrust.com" rel="noopener">Crovia</a> family · v0.5.0</p>
-    <h1>AI-written code has no author. It has causes. Causari records them.</h1>
+    <div class="hero-layout"><div>
+        <h1>AI code.<br>What survives?</h1>
     <p class="lede">How many lines from AI-tagged commits are still alive in your repository? One command, any git repo, no setup. A count, not a grade.</p>
 
+        <div class="actions"><a class="btn btn-primary" href="/reports/survival/">Explore the evidence</a><a class="btn" href="/verify/">Verify a seal</a></div>
+      </div><aside class="evidence-panel" aria-label="Latest Survival Report">
+        <p class="evidence-kicker">01 / Public record</p><h2 id="evidence-title">Latest Survival Report</h2><p class="evidence-date" id="evidence-date">Weekly · numbered · dated</p><span class="deposit" id="evidence-deposit">DOI not evaluated</span>
+        <dl><div><dt>Line-weighted survival</dt><dd class="evidence-number" id="evidence-survival">See report</dd></div><div><dt>Repositories aggregated</dt><dd class="evidence-number" id="evidence-repos">See report</dd></div></dl>
+        <div class="evidence-rule"><span id="evidence-interval">Interval: consult the report.</span> Counts describe the selected repositories, not all open source. <a href="/method">Read the method and limits.</a></div><a class="evidence-record" href="/reports/survival/">Read the weekly record →</a><p class="evidence-rule"><a href="/reports/survival/#publication-status">Compare the web report, DOI and dataset mirror →</a></p><p class="evidence-rule" id="evidence-status" role="status">Published values from latest.json; otherwise see the report itself.</p>
+      </aside></div>
     <div class="term term-hero">
       <div class="term-head"><span>install · audit</span><button class="copy" data-copy="install" aria-label="Copy the install and audit commands">copy</button></div>
 <pre translate="no" id="install"><code translate="no">curl -fsSL https://causari.dev/install.sh | sh
@@ -133,7 +142,7 @@ re audit vercel/next.js     <span class="dim"># any public repository</span></co
     <div class="screen-grid">
       <div class="screen-text">
         <p class="eyebrow">01 · measure · <code translate="no">re audit</code></p>
-        <h2>Everyone argues about how much code AI writes. Nobody can check the numbers.</h2>
+        <h2>Measure exactly what remains in Git.</h2>
         <p><code translate="no">re audit</code> reads plain git history — <code translate="no">Co-Authored-By</code> trailers, bot authors, agent markers — and asks <code translate="no">git blame</code> how many lines from those commits are still at HEAD. No model, no estimate, no survey. The same bytes require the same commit, method, blame flags and refs/notes/ai. A repository that has moved does not match.</p>
         <p class="muted"><code translate="no">--json</code> gives the exact bytes behind any published row; <code translate="no">--summary</code> writes the same count as Markdown for CI.</p>
       </div>
@@ -172,7 +181,7 @@ Baseline <span class="dim">(untagged lines of the same repository)</span>
     <div class="screen-grid">
       <div class="screen-text">
         <p class="eyebrow">02 · record · <code translate="no">re init</code></p>
-        <h2>Git remembers what changed. The ledger records what the runtime declared.</h2>
+        <h2>Git records changes. The ledger records agent context.</h2>
         <p>The same binary can record each agent edit — prompt, model, files read and written — into a local ledger in <code translate="no">.causari/</code>, gitignored. <code translate="no">re why</code> names the ledger event associated with a line. That is what the recorder stored. It is not a proof of who wrote the line, and a miss is not a finding that a human did.</p>
       </div>
       <div class="term">
@@ -217,7 +226,7 @@ src/auth.ts:42  ⊢  introduced by event 2d070eb8cf
     <div class="screen-grid">
       <div class="screen-text">
         <p class="eyebrow">03 · prove · <code translate="no">re audit --seal</code></p>
-        <h2>A measurement nobody can check is an opinion.</h2>
+        <h2>Make an audit independently checkable.</h2>
         <p><code translate="no">re audit --seal</code> signs the exact audit JSON, bound to the commit and the method version, with the repository's Ed25519 issuer key: a <a href="https://croviatrust.com/registry/seal/" rel="noopener">Crovia Seal</a> (<code translate="no">crovia.seal.v1</code>). <code translate="no">re seal verify audit.seal.json</code> checks it with the file alone — no server, no account, no trust in us — and the same check runs in a browser at <a href="/verify/">causari.dev/verify</a> without a network request.</p>
         <div class="actions">
           <a class="btn" href="/verify/">Verify a seal in the browser</a>
@@ -259,8 +268,8 @@ src/auth.ts:42  ⊢  introduced by event 2d070eb8cf
     <div class="screen-grid">
       <div class="screen-text">
         <p class="eyebrow">04 · report · weekly</p>
-        <h2>One numbered report a week, on open-source repositories.</h2>
-        <p>The Survival Report counts, for each measured repository, the lines introduced by AI-tagged commits and the lines <code translate="no">git blame</code> still attributes to them at HEAD. Alphabetical and unranked, with intervals over the sample, a DOI per report, and opt-out by pull request; every row links to the audit bytes behind it.</p>
+        <h2>A weekly record you can inspect and cite.</h2>
+        <p>The Survival Report counts, for each measured repository, the lines introduced by AI-tagged commits and the lines <code translate="no">git blame</code> still attributes to them at HEAD. Alphabetical and unranked, with intervals over the sample, a DOI where the archive records an assigned deposit, and opt-out by pull request; every row links to the audit bytes behind it.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/reports/survival/">Read the Survival Report</a>
           <a class="small" href="/reports/survival/feed.xml">Atom feed</a>
@@ -290,11 +299,11 @@ src/auth.ts:42  ⊢  introduced by event 2d070eb8cf
   </div>
 </section>
 
-<section id="install" class="screen">
+<section id="install-options" class="screen">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">install</p>
-      <h2>One binary. Verified download.</h2>
+      <h2>One binary. Check the release before you run it.</h2>
     </div>
     <div class="strip">
       <div class="term">
@@ -330,7 +339,7 @@ pipx run causari audit</code></pre>
     <div class="screen-grid">
       <div class="screen-text">
         <p class="eyebrow">in CI · <code translate="no">croviatrust/causari@v1</code></p>
-        <h2>On every pull request.</h2>
+        <h2>Bring the same measurement into CI.</h2>
         <p>The Action downloads the prebuilt Linux binary, runs <code translate="no">re audit --summary</code>, writes the count to the job summary and keeps one sticky comment per PR. No traffic lights, no verdict: a count with its coverage statement. <a href="https://github.com/croviatrust/causari-audit-demo/pull/1" rel="noopener">A live example.</a></p>
       </div>
       <div class="term">
@@ -348,16 +357,18 @@ jobs:
   </div>
 </section>
 
+<nav class="container doc-route" aria-label="Explore Causari"><p class="route-label">The evidence collection</p><ul><li><a href="/" aria-current="page">Start</a></li><li><a href="/reports/survival/">Weekly reports</a></li><li><a href="/r/">Repositories</a></li><li><a href="/method">Method</a></li><li><a href="/verify/">Verify a seal</a></li><li><a href="/faq">FAQ</a></li><li><a href="/facts">Check the facts</a></li><li><a href="/compare">Compare instruments</a></li></ul></nav>
 </main>
 
 <footer class="footer">
   <div class="container foot-bottom">
-    <p>© <span id="year">2026</span> Crovia · <em>causari</em> is a trademark of Crovia Trust · <a href="https://github.com/croviatrust/causari/blob/main/NOTICE" rel="noopener">notice</a> · <a href="mailto:security@croviatrust.com">security</a> · <a href="https://github.com/croviatrust/causari/blob/main/CITATION.cff" rel="noopener">cite</a></p>
+    <p>© <span id="year">2026</span> Crovia · <em>causari</em> is a trademark of Crovia Trust · <a href="https://github.com/croviatrust/causari/blob/main/NOTICE" rel="noopener">notice</a> · Contact: <a href="mailto:info@croviatrust.com">info@croviatrust.com</a> · <a href="mailto:security@croviatrust.com">security</a> · <a href="https://github.com/croviatrust/causari/blob/main/CITATION.cff" rel="noopener">cite</a></p>
     <p class="foot-note">Not related to causari.ai, the GitHub organisation <code translate="no">causari</code> or the npm scope <code translate="no">@causari</code>, a causal knowledge graph by another team. This is the <code translate="no">causari</code> package on npm, PyPI and crates.io.</p>
     <p><a href="/reports/survival/">survival report</a> · <a href="/method">method</a> · <a href="/verify/">verify</a> · <a href="/faq">faq</a> · <a href="/facts">facts</a> · <a href="/compare">compare</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/croviatrust/causari/blob/main/MANIFESTO.md" rel="noopener">manifesto</a> · <a href="https://github.com/croviatrust/causari/blob/main/ROADMAP.md" rel="noopener">roadmap</a> · <a href="https://croviatrust.com" rel="noopener">the Crovia family</a></p>
   </div>
 </footer>
 
 <script src="/app.js?v=b8add14453" defer></script>
+<script defer src="/evidence.js?v=09b1fd544a"></script>
 </body>
 </html>

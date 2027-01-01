@@ -1,0 +1,91 @@
+/* Index-only layout: no changes to report rows, evidence bytes or shared assets. */
+.index-publication {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--doc-focus);
+  border-radius: 6px;
+  margin: 0 0 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+}
+.index-publication h2 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); margin: 0 0 .45rem; }
+.index-publication-intro { color: var(--fg-2); margin: 0 0 1rem; max-width: 70ch; }
+.index-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+}
+.index-status-grid > div {
+  padding: .8rem;
+  border: 1px solid var(--line);
+  min-width: 0;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.index-status-grid dt {
+  color: var(--fg-2);
+  font: 600 .76rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin: 0 0 .35rem;
+}
+.index-status-grid dd { margin: 0; color: var(--fg); font-weight: 600; }
+.index-status-grid p {
+  color: var(--fg-2);
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: .55rem 0 0;
+}
+.index-status-grid a, .index-publication-intro a { text-underline-offset: .17em; }
+.index-route { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.index-route .btn {
+  min-height: 44px;
+  white-space: normal;
+  justify-content: center;
+  line-height: 1.35;
+}
+.index-scroll-note {
+  color: var(--fg-2);
+  font: .82rem/1.5 var(--mono);
+  margin: .3rem 0 .6rem;
+}
+.tbl-scroll.wide table caption {
+  padding: .4rem .1rem;
+  color: var(--fg-2);
+  text-align: left;
+}
+.rp-section > h2[id], #publication-status, #badge { scroll-margin-top: 7rem; }
+@media (max-width: 760px) {
+  .index-status-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .nav .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: auto;
+    padding-top: .35rem;
+    padding-bottom: .35rem;
+    gap: .3rem;
+  }
+  .nav .brand { min-height: 44px; }
+  .nav .brand-name { display: inline; }
+  .nav .nav-links {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .15rem .4rem;
+  }
+  .nav .nav-links > a, .nav .theme-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .nav .nav-links > a.hide-sm { display: none; }
+  .index-route .btn { flex: 1 1 100%; }
+  .tbl-scroll.wide table td, .tbl-scroll.wide table th { padding: .65rem .65rem; }
+  .tbl-scroll.wide table td:first-child, .tbl-scroll.wide table th:first-child {
+    min-width: 8rem;
+    max-width: min(9rem, 42vw);
+    overflow-wrap: anywhere;
+  }
+}
