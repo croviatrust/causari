@@ -1,0 +1,343 @@
+{
+ "report": "2026/16",
+ "number": 16,
+ "date": "2026-12-28",
+ "generated_at": "2027-01-01T20:37:25Z",
+ "files": [
+  {
+   "path": "card.png",
+   "bytes": 131974,
+   "sha256": "85f3abed670ce663c15fb1429a1b2347f2fee31c5b12dd73347af14622341273"
+  },
+  {
+   "path": "card.svg",
+   "bytes": 1770,
+   "sha256": "58e85c5df06222973cb1d104533e37c688b326a1cb27b8238a7501fe41a14c30"
+  },
+  {
+   "path": "egress-policy.json",
+   "bytes": 71,
+   "sha256": "6372da25b16275eeceff9b20ef5639a395c8b5f1e584a18abb5970e22e53c020"
+  },
+  {
+   "path": "reach.sheet.json",
+   "bytes": 1924,
+   "sha256": "60c526a818255ac290a3a4938bfaff1ea4549094f07b1e44993857f2dac81d05"
+  },
+  {
+   "path": "report.json",
+   "bytes": 314150,
+   "sha256": "a6bf6ba0f361231aac727cc247871fe326b546cabedfe72d6f2e66e24fb821c7"
+  },
+  {
+   "path": "report.md",
+   "bytes": 18714,
+   "sha256": "7143d545236c64d5da3554d30dba2e7a64db9bc15b4783e560b3915b57d6cda8"
+  },
+  {
+   "path": "repos/Aider-AI__aider.json",
+   "bytes": 3713058,
+   "sha256": "ff69bd1f5e198a022a993af020ff9db632e34615d69dbc2ff967a13d17fe20fd"
+  },
+  {
+   "path": "repos/BerriAI__litellm.json",
+   "bytes": 11844251,
+   "sha256": "b663d73f4c951f43be387bed607478c2abd994770709165f106b50910fde18e5"
+  },
+  {
+   "path": "repos/GoogleCloudPlatform__scion.json",
+   "bytes": 2180488,
+   "sha256": "b1159ff858c7cc8cf62758c36b91217e6147e5445431ad66ebb10da6df1f340b"
+  },
+  {
+   "path": "repos/NVIDIA-NeMo__Switchyard.json",
+   "bytes": 197494,
+   "sha256": "69986717e00e2d0c30c76087179db4598f87a2a027fe098e616edc58c926c8a1"
+  },
+  {
+   "path": "repos/NovaSky-AI__SkyRL.json",
+   "bytes": 416460,
+   "sha256": "e2e95b1eec8f38e2174b2609fa11105723c790536a100485b5363ec39fbdf8f0"
+  },
+  {
+   "path": "repos/OpenHands__OpenHands.json",
+   "bytes": 2383205,
+   "sha256": "cc485efe41eb5b98e83feae2438e52f248ac3ad9c25a11d7c0fed023c6897c5e"
+  },
+  {
+   "path": "repos/OpenHands__extensions.json",
+   "bytes": 164100,
+   "sha256": "fca0c10d6ff5706f05516cb13d3b7a95cc52e07cedc1719af2d9c9e523db2502"
+  },
+  {
+   "path": "repos/OpenHands__software-agent-sdk.json",
+   "bytes": 995823,
+   "sha256": "d80de9fac89761aa3ed9afd22fa5c0a755debda1709fae488c2864acaf3553b2"
+  },
+  {
+   "path": "repos/PrefectHQ__prefect.json",
+   "bytes": 4223610,
+   "sha256": "2a8abf23a4a2b1b47180e5a9a77a28d11b50b54f67a6c3b523fc4bb854367f06"
+  },
+  {
+   "path": "repos/QwenLM__qwen-code.json",
+   "bytes": 3253103,
+   "sha256": "75d8a1976e47b2e7637a8c68dc64831d3ffcfceeafdbf22bb9bbe62d0d60a8b3"
+  },
+  {
+   "path": "repos/RooCodeInc__Roo-Code.json",
+   "bytes": 1273516,
+   "sha256": "37d20af371f52a31650f38fb68ff2a0ea1ba59890556eb6a5443cd52b7397ea5"
+  },
+  {
+   "path": "repos/TracecatHQ__tracecat.json",
+   "bytes": 1518732,
+   "sha256": "235fe4d75f875d9473617b3a7654a1759f9d4d53e31538497d0584b3d8a5c9a4"
+  },
+  {
+   "path": "repos/airbytehq__airbyte.json",
+   "bytes": 12194528,
+   "sha256": "98b47dda2649935e62a43ce3a661534be61796f3ea9fad5918353e0480f35507"
+  },
+  {
+   "path": "repos/anthropics__anthropic-sdk-python.json",
+   "bytes": 447576,
+   "sha256": "3252dba51e529ce9084bbd3f0d9a98ac6f37612ba1e45b14f5e4b3c89fa58ef0"
+  },
+  {
+   "path": "repos/anthropics__anthropic-sdk-typescript.json",
+   "bytes": 435014,
+   "sha256": "bd5a83907899d5909bff6c62c8e700103663ec837f49e9e8241be4e8e3f2e4c4"
+  },
+  {
+   "path": "repos/anthropics__claude-code.json",
+   "bytes": 259561,
+   "sha256": "568daebf9afbec8e21e37676defe63d5dc31cdc851f48efcd54a53dd79d910e0"
+  },
+  {
+   "path": "repos/apache__fluss.json",
+   "bytes": 572019,
+   "sha256": "28e635ed6770fa8b405c6d146e372e3fb7928da4cd4af6be05272006a39b49d8"
+  },
+  {
+   "path": "repos/apache__spark.json",
+   "bytes": 10243320,
+   "sha256": "748c66a5665376be82d2a2c9fb3d16d9d14f2e0621a7270688a9ea9a17044007"
+  },
+  {
+   "path": "repos/apache__texera.json",
+   "bytes": 1690672,
+   "sha256": "3771fed8a5aa5db6f23155cadeef5d266636002bc85adb1dbe3d807ebe6dd7f3"
+  },
+  {
+   "path": "repos/browser-use__browser-use.json",
+   "bytes": 1684503,
+   "sha256": "bbd63f5eb9d8113802cc1cdd498941d2069833080572181740ded2d31c2f86f5"
+  },
+  {
+   "path": "repos/cfug__flutter.cn.json",
+   "bytes": 2219010,
+   "sha256": "87918a7e5fafc243430c708263d5951d147789a12e7110f2af5b9c25f8ca075a"
+  },
+  {
+   "path": "repos/cline__cline.json",
+   "bytes": 1601931,
+   "sha256": "f0b833bcbbae0148272f8fb2730feb35aef73a8ea5a32c4c27bf7962c57285b6"
+  },
+  {
+   "path": "repos/cloudflare__workers-sdk.json",
+   "bytes": 1939345,
+   "sha256": "d1ea7a1510685c6b1f75abe3505b2ddd7c61563e34396797da63398fcd67dc6a"
+  },
+  {
+   "path": "repos/continuedev__continue.json",
+   "bytes": 3328829,
+   "sha256": "f85f3511eedef69b4c0fdf26c4dd3f95c7456e1a99be4b417b540c29c82b6096"
+  },
+  {
+   "path": "repos/cozystack__cozystack.json",
+   "bytes": 1856048,
+   "sha256": "a8654c67752d85a955c2d0a48c9f7ce0e9f4e54000d2d5cee4ff747511a1bcca"
+  },
+  {
+   "path": "repos/crewAIInc__crewAI.json",
+   "bytes": 767746,
+   "sha256": "461b451ef742a1149d7668efd02a4c7f1fa26b4342013cf2c7a942899a2d68d9"
+  },
+  {
+   "path": "repos/croviatrust__causari.json",
+   "bytes": 76333,
+   "sha256": "c7694cd5ba2b73f0afc626f4a3de28562d113c2338aea3dcff509e0f92e840c5"
+  },
+  {
+   "path": "repos/danny-avila__LibreChat.json",
+   "bytes": 1942078,
+   "sha256": "50db6cf7d3cb8cb9a61a71c703c711bb382cf186655ccf8f02fee700671376ba"
+  },
+  {
+   "path": "repos/fastrepl__anarlog.json",
+   "bytes": 2511018,
+   "sha256": "dc1ab534e260dcbdd30c5b5e1045a5fcec9784c5bf8eb02a2208b7d68186fe79"
+  },
+  {
+   "path": "repos/flutter__flutter.json",
+   "bytes": 18460205,
+   "sha256": "21876ee655fa05268c12afc80a6591294dbd11ee3295ee88ce07cfb09a568c96"
+  },
+  {
+   "path": "repos/flutter__website.json",
+   "bytes": 1810962,
+   "sha256": "50b70310aff320e06e7bfa3157cb8afcc68d86222800ab71a9fa13a20bcffc10"
+  },
+  {
+   "path": "repos/ghostty-org__ghostty.json",
+   "bytes": 2944415,
+   "sha256": "088bd40e47301c169e2463d4fe03b04be65ca467ffc5057c19f74b3b73c040a9"
+  },
+  {
+   "path": "repos/github__gh-aw-mcpg.json",
+   "bytes": 2297917,
+   "sha256": "31ce6b8325f798253ff54ec9aa89f796937ae202c4d7bd1d048a5bdf1ec539f6"
+  },
+  {
+   "path": "repos/google-gemini__gemini-cli.json",
+   "bytes": 1430334,
+   "sha256": "8ca005f31b887e9f6cfdfea8b4bc7643cb5ba64d026a6652dfbbf810cba778a7"
+  },
+  {
+   "path": "repos/google__sam.json",
+   "bytes": 506105,
+   "sha256": "95075d9ad3e8224f92cc64d8b213eb8aacb4bbd88bdf7b1e7f109b28f4245205"
+  },
+  {
+   "path": "repos/jdubois__boot-ui.json",
+   "bytes": 872800,
+   "sha256": "1f9060117771bf1ea1e9632f9fbf145e76bf0a33b64f1d3d8039977b6a11d4dd"
+  },
+  {
+   "path": "repos/langchain-ai__langchain.json",
+   "bytes": 3523790,
+   "sha256": "3cc738bc8b557c675d29407b093a762b998036fcf5730aef83d1b9fe2b64712e"
+  },
+  {
+   "path": "repos/langgenius__dify.json",
+   "bytes": 3556782,
+   "sha256": "b0aa252a0764221a151a5c0ead59ea1892677f452bf06bde635bab68c72b81a7"
+  },
+  {
+   "path": "repos/lidge-ai__cli-jaw.json",
+   "bytes": 1370071,
+   "sha256": "14accc774303d2c978d72b68cb7a721ad36bb5fc0285dc4134c81278039f0036"
+  },
+  {
+   "path": "repos/lidge-ai__ima2-gen.json",
+   "bytes": 680690,
+   "sha256": "e854165da534f506a25bd1db95754e61f9f67a69bf69c5443657fc590b18cb67"
+  },
+  {
+   "path": "repos/lobehub__lobe-chat.json",
+   "bytes": 4302909,
+   "sha256": "8a4e0d954d7b293303d0c0d923f4ed07c433805091006b790d2a68c026204724"
+  },
+  {
+   "path": "repos/managarm__managarm.json",
+   "bytes": 1795294,
+   "sha256": "1824903e2bcbe67d9a2ff057d1bde4839a7a5b7502200863b4da40602f9e013a"
+  },
+  {
+   "path": "repos/mem0ai__mem0.json",
+   "bytes": 562722,
+   "sha256": "743b066f247a7c46e3a228e67558b61b833eace9223ca879d2ffea1a867cefa0"
+  },
+  {
+   "path": "repos/microsoft__BCApps.json",
+   "bytes": 1257372,
+   "sha256": "e121cc14e1190bc4420d6f0168fe3396488eaef13ad977fd0a453737d459cf54"
+  },
+  {
+   "path": "repos/microsoft__vscode-copilot-chat.json",
+   "bytes": 814031,
+   "sha256": "2371e4663397d9e5996b0399763e308ce1136fc11dfeb0f9095b38a38ec42176"
+  },
+  {
+   "path": "repos/microsoft__vscode.json",
+   "bytes": 33501544,
+   "sha256": "784079d767790ac94d101c7c9538a88f39ef83159e82269f0fb7ec266bebe5a3"
+  },
+  {
+   "path": "repos/openai__codex.json",
+   "bytes": 3296970,
+   "sha256": "87b1fab19b7dfec16bf84b9869096765c1b669b1f24217b3840af07ce052a7dc"
+  },
+  {
+   "path": "repos/openai__openai-agents-python.json",
+   "bytes": 607644,
+   "sha256": "99dc7fb5eecc45ed86ec25e3d25668b25b7179c159d9953a391143e5db535afa"
+  },
+  {
+   "path": "repos/openai__openai-python.json",
+   "bytes": 436616,
+   "sha256": "f2c8455cc99a10dd4f9af62c063e45a629f5b7fa92b365e4742577c33f841551"
+  },
+  {
+   "path": "repos/pydantic__pydantic-ai.json",
+   "bytes": 1812090,
+   "sha256": "c154e826a716e5f6b3aa1cf91f4c151e7e983c8d95f8df69447999393742c681"
+  },
+  {
+   "path": "repos/ray-project__ray.json",
+   "bytes": 6936561,
+   "sha256": "c47504a533d140c5a47c3eef6954f87115dd78ae067fb22a749204618d66146e"
+  },
+  {
+   "path": "repos/run-llama__llama_index.json",
+   "bytes": 1647886,
+   "sha256": "f26edc2591fc1f36ab875e86c3dfb4725a62ebb87c1f77afc84269665aba4e24"
+  },
+  {
+   "path": "repos/secdev__scapy.json",
+   "bytes": 1205655,
+   "sha256": "27004e77814935e06e68847caf7b8dff48132e1ecfd5b9d96062f1f8d8801dfd"
+  },
+  {
+   "path": "repos/smithersai__smithers.json",
+   "bytes": 8495354,
+   "sha256": "1a3ae96c6628ef7895195e725b4c213afcb640b279d5b8d021229de87ba9568c"
+  },
+  {
+   "path": "repos/sst__opencode.json",
+   "bytes": 6610395,
+   "sha256": "3b41854272b5e54fd397ae5a7779bc524fa2b632a7413b983ce7f8cee56a044f"
+  },
+  {
+   "path": "repos/stackblitz__bolt.new.json",
+   "bytes": 26839,
+   "sha256": "e60f8e3d2b3554ae48186cbc2fd94fd66dda0e63acfe35c97e89ffea7911dfa8"
+  },
+  {
+   "path": "repos/vercel__next.js.json",
+   "bytes": 7647086,
+   "sha256": "3ca4bbca5bd912b41e3be763fade382d4e17d4a5531d6c5d9ebd23912678e490"
+  },
+  {
+   "path": "repos/vllm-project__llm-compressor.json",
+   "bytes": 735657,
+   "sha256": "b52c7a888da3143b67f963ee1c1e360bfd5b74ac24c5e5b8f5050e5517a9a3e8"
+  },
+  {
+   "path": "repos/xing-shuyin__pi-web-ui.json",
+   "bytes": 484975,
+   "sha256": "2db5d00af079754b6f3e0b15f43745a59d2801d8cbfabf617d50f225db078c0f"
+  },
+  {
+   "path": "repos/youknowone__pyre.json",
+   "bytes": 17931562,
+   "sha256": "1bf9ac4b5e526ce39e315a6345e08d4fee609a6c93c8adf463170823b24d3aca"
+  },
+  {
+   "path": "repos/zed-industries__zed.json",
+   "bytes": 7777154,
+   "sha256": "a3a88900b92a300b78c02a299e35cf51465149eb21ec5aa3d2e6dd6b7b137592"
+  }
+ ]
+}

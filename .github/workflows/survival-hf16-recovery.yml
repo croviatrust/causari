@@ -1,0 +1,85 @@
+name: survival-hf16-recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish only the reviewed #16 plan after separate approval (default: preview)"
+        type: boolean
+        default: false
+      approved_plan_sha:
+        description: "Exact reviewed SHA-256; required only for authorized publication"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# Serialize with the existing manual dataset workflow, without changing it.
+concurrency:
+  group: survival-dataset-sync
+  cancel-in-progress: false
+
+jobs:
+  recovery:
+    if: github.repository == 'croviatrust/causari' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Validate explicit publication scope before any preparation
+        if: inputs.publish
+        env:
+          APPROVED_PLAN: ${{ inputs.approved_plan_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$APPROVED_PLAN" = f38414c90ccef856be57dd6d1d5067f3224091858a60c71ce75eaa50792e8149
+
+      - name: Restore exact reviewed inputs (public GET only)
+        run: |
+          set -euo pipefail
+          cp -a scripts/survival_hf_recovery "$RUNNER_TEMP/hf16-recovery"
+          cd "$RUNNER_TEMP/hf16-recovery"
+          python3 restore_inputs.py
+          python3 fetch_audits.py
+          python3 prepare.py stage candidate
+          python3 hf_publisher.py review
+          python3 hf_publisher.py preflight
+
+      - name: Install pinned Hub SDK for tests
+        run: python3 -m pip install --quiet -r scripts/survival_hf_recovery/requirements-publisher.txt
+
+      - name: Test reconstruction and guarded adapter without authenticated requests
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/hf16-recovery"
+          python3 -m unittest -v test_prepare.py test_readiness.py test_hf_publisher.py test_workflow_host.py
+
+      - name: Publish once (separate explicit approval required)
+        if: inputs.publish && github.run_attempt == 1
+        env:
+          RECOVERY_PUBLISH: "true"
+          RECOVERY_APPROVED_PLAN_SHA: ${{ inputs.approved_plan_sha }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/hf16-recovery"
+          python3 workflow_host.py
+
+      - name: Preserve local attempt receipt even on verification failure
+        if: always() && inputs.publish
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hf16-attempt-${{ github.run_id }}
+          path: ${{ runner.temp }}/hf16-recovery/candidate/attempt.json
+          if-no-files-found: warn
+          retention-days: 90
