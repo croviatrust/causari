@@ -216,7 +216,71 @@ def _upload_verified(dep_id: int, bucket: str, key: str, blob: bytes, attempts: 
             time.sleep(2**i)
     return False, {"status": st, "error": "bounded upload retry exhausted; inspect existing draft"}
 
+def _validate_series_state(env: dict) -> None:
+    """Keep autonomous historical deposits outside the version-parent chain."""
+    reports = env.get("reports", {})
+    backfills = env.get("historical_backfills", {})
+    if not isinstance(reports, dict) or not isinstance(backfills, dict):
+        raise ValueError("invalid series or historical backfill state")
+    if set(reports) & set(backfills):
+        raise ValueError("historical backfill duplicated in production series")
+    concept = env.get("concept_doi")
+    if concept and any(not isinstance(row, dict) or row.get("concept_doi") != concept
+                       for row in reports.values()):
+        raise ValueError("record outside the primary series in version-parent state")
+    for report_id, rec in backfills.items():
+        if (not isinstance(rec, dict) or not concept
+                or rec.get("series_concept_doi") != concept
+                or not rec.get("concept_doi") or rec["concept_doi"] == concept
+                or type(rec.get("id")) is not int or rec["id"] <= 0
+                or rec.get("doi") != f"10.5281/zenodo.{rec['id']}"
+                or rec.get("html") != f"https://zenodo.org/records/{rec['id']}"
+                or rec.get("sandbox") is not False
+                or not rec.get("published_at")
+                or any(not isinstance(rec.get(field), str) or len(rec[field]) != 64
+                       or any(c not in "0123456789abcdef" for c in rec[field])
+                       for field in ("content_sha256", "report_json_sha256"))):
+            raise ValueError(f"unconfirmed historical backfill state: {report_id}")
+
+
+def _historical_backfill(f: dict, env: dict, force: bool) -> dict | None:
+    """Return a known backfill only after matching the stored publication identity.
+    Explicitly refuse force: this routine may only deposit into the primary series.
+    """
+    _validate_series_state(env)
+    rec = env.get("historical_backfills", {}).get(f["id"])
+    if rec is None:
+        # A report with an explicitly different concept cannot be silently imported
+        # as a version of this concept, even if its backfill state was lost.
+        z = f.get("zenodo")
+        if (isinstance(z, dict) and z.get("historical_backfill") is True):
+            raise ValueError("historical backfill missing from publication state")
+        if (env.get("concept_doi") and f.get("concept_doi")
+                and f["concept_doi"] != env["concept_doi"]):
+            raise ValueError("report belongs to a different Zenodo concept")
+        if any(f.get("doi") == row.get("doi") for row in env.get("historical_backfills", {}).values()):
+            raise ValueError("historical backfill DOI belongs to a different report")
+        return None
+    if force:
+        raise ValueError("historical backfill cannot be republished by series workflow")
+    z = f.get("zenodo")
+    if (f.get("doi") != rec["doi"] or f.get("concept_doi") != rec["concept_doi"]
+            or not isinstance(z, dict) or z.get("record_id") != rec["id"]
+            or z.get("record_url") != rec["html"] or z.get("version") != rec.get("version")
+            or z.get("sandbox") is not False):
+        raise ValueError("historical backfill publication metadata is inconsistent")
+    # Compare canonical report bytes before DOI write-back, not the altered
+    # published-metadata projection. Do not silently skip a corrected report.
+    original = dict(f)
+    original.update(doi=None, concept_doi=None, zenodo=None)
+    canonical = (json.dumps(original, indent=1, ensure_ascii=False) + "\n").encode()
+    if hashlib.sha256(canonical).hexdigest() != rec["report_json_sha256"]:
+        raise ValueError("historical backfill report content changed; manual review required")
+    return rec
+
+
 def _parent_for_new_version(env: dict) -> int | None:
+    _validate_series_state(env)
     reports = env.get("reports", {})
     if not reports:
         if env.get("concept_id"):
@@ -293,14 +357,26 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(f, dict) or f.get("schema") != "causari.survival_report.v1":
         print(json.dumps({"error": f"{report_dir}/report.json missing or not a survival report"}))
         return 2
-    if not TOKEN and not args.dry_run:
-        print(json.dumps({"error": "ZENODO_TOKEN not set", "hint": "add the secret or run with --dry-run"}))
-        return 2
-
     state = load_json(state_path, {"schema": "causari.zenodo_state.v1", "production": {"concept_doi": None, "concept_id": None, "reports": {}},
                                    "sandbox": {"concept_doi": None, "concept_id": None, "reports": {}}})
     env = state["sandbox" if SANDBOX else "production"]
+    try:
+        # Sandbox can intentionally test production report files. The production
+        # workflow, however, must never publish an autonomous backfill as a version.
+        backfill = None if SANDBOX else _historical_backfill(f, env, args.force)
+        _validate_series_state(env)
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc), "write_allowed": False}))
+        return 4
+    if backfill:
+        print(json.dumps({"skipped": True, "reason": "historical backfill already published",
+                          "report": f["id"], "doi": backfill["doi"], "write_allowed": False}, indent=1))
+        return 0
     prior = env["reports"].get(f["id"])
+
+    if not TOKEN and not args.dry_run:
+        print(json.dumps({"error": "ZENODO_TOKEN not set", "hint": "add the secret or run with --dry-run"}))
+        return 2
 
     files = gather(report_dir)
     if "report.json" not in files or "report.md" not in files:
@@ -319,9 +395,14 @@ def main(argv: list[str] | None = None) -> int:
     meta = metadata(f, version, env.get("concept_doi"))
 
     if args.dry_run:
+        try:
+            dry_parent = _parent_for_new_version(env)
+        except ValueError as exc:
+            print(json.dumps({"error": str(exc), "write_allowed": False}))
+            return 4
         print(json.dumps({
             "dry_run": True, "api": ZENODO_API, "sandbox": SANDBOX, "report": f["id"], "version": version,
-            "parent_record": _parent_for_new_version(env), "concept_doi": env.get("concept_doi"),
+            "parent_record": dry_parent, "concept_doi": env.get("concept_doi"),
             "files": [{"path": k, "bytes": len(v), "sha256": hashlib.sha256(v).hexdigest()} for k, v in sorted(files.items())],
             "content_sha256": digest, "metadata": meta["metadata"],
         }, indent=1, ensure_ascii=False))

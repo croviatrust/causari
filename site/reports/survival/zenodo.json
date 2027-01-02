@@ -169,6 +169,21 @@
     "content_sha256": "cff1cab9453b1f504168c2c53c24dd2e27ea80fa6b2c0226a3b9efc948a3028c",
     "published_at": "2027-01-01T20:40:25Z"
    }
+  },
+  "historical_backfills": {
+   "2026/15": {
+    "doi": "10.5281/zenodo.25877624",
+    "concept_doi": "10.5281/zenodo.25877623",
+    "series_concept_doi": "10.5281/zenodo.22863965",
+    "html": "https://zenodo.org/records/25877624",
+    "id": 25877624,
+    "version": "#15",
+    "revision": 1,
+    "sandbox": false,
+    "content_sha256": "463a48ed2f630c0853cbe5e707c290fd4a3c8bf1dddecdeed6d345547c9f65d1",
+    "published_at": "2027-01-01T21:04:33Z",
+    "report_json_sha256": "15af6ee34107a43c52e69356851b19408ce6660ac0c3d506fd40224ccd20c1c2"
+   }
   }
  },
  "sandbox": {
