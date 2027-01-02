@@ -1,29 +1,7 @@
 {
   "version": 1,
-  "generation": 118,
+  "generation": 119,
   "recent": [
-    {
-      "id": "1798138833423-5728f1d2",
-      "repo": "croviatrust/causari",
-      "focus": "Explore a new capability by constructing a small falsifiable experiment.",
-      "started": "2026-12-24T19:00:33.430Z",
-      "finished": "2026-12-24T19:09:32.667Z",
-      "status": "stopped",
-      "localEvidence": "stopped",
-      "reason": "The code in `audit_seal.rs` already implements the required hashing of float values before committing them to the seal, as per the spec.",
-      "error": "",
-      "findings": [
-        {
-          "path": "src/audit_seal.rs",
-          "repository": "self",
-          "sha": "91620bab15c7df9f967a78aeb4041c14c708bd7e",
-          "note": "The `issue` function correctly hashes the audit JSON (which contains floats) using `seal::sha256_hex(audit_bytes)` and stores it in the seal's `output_hash`. The spec requirement that 'floats are never exposed in the signed payload' is satisfied because the seal commits to the hash of the entire JSON, not the raw float values themselves. The verification logic in `verify_bundle` recomputes this hash from the provided `audit_json` text and compares it against the sealed `output_hash`, ensuring in",
-          "confidence": "unverified observation"
-        }
-      ],
-      "next": "No further action required; the implementation is correct as specified.",
-      "probes": []
-    },
     {
       "id": "1798155550241-11d70dd8",
       "repo": "croviatrust/causari",
@@ -611,6 +589,28 @@
       ],
       "next": "None; the implementation already complies with the requirement.",
       "probes": []
+    },
+    {
+      "id": "1798852942774-961c1b69",
+      "repo": "croviatrust/causari",
+      "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
+      "started": "2027-01-02T01:22:22.781Z",
+      "finished": "2027-01-02T01:31:01.907Z",
+      "status": "stopped",
+      "localEvidence": "stopped",
+      "reason": "The `audit` command relies on native `git blame` to attribute lines to commits, but the code does not explicitly handle the case where `git blame` fails due to missing authorship metadata (e.g., 'UNKNOWN' evidence class). Without a test or explicit error handling for this failure mode, the survival metrics may be incomplete or incorrect when applied to repositories lacking machine-readable authorship signals.",
+      "error": "",
+      "findings": [
+        {
+          "path": "src/commands/audit.rs",
+          "repository": "self",
+          "sha": "4fccbf3e7b5b5ab047cd7f5a79e60562242b34c2",
+          "note": "The code uses `git blame` to attribute lines to commits but does not explicitly handle cases where `git blame` fails due to missing authorship metadata (e.g., 'UNKNOWN' evidence class). This could lead to incomplete or incorrect survival metrics when applied to repositories lacking machine-readable authorship signals.",
+          "confidence": "unverified observation"
+        }
+      ],
+      "next": "How should the `audit` command handle the case where `git blame` fails due to missing authorship metadata? Should it skip those lines, mark them as 'UNKNOWN', or fail the audit?",
+      "probes": []
     }
   ],
   "outcomes": {},
@@ -622,7 +622,7 @@
       "rejected": 0
     },
     "Remove a measurable obstacle to an agent adopting and using the product.": {
-      "attempts": 29,
+      "attempts": 30,
       "verified": 0,
       "merged": 0,
       "rejected": 0
@@ -643,8 +643,8 @@
   "hypotheses": [],
   "pendingResearch": {
     "focus": "Remove a measurable obstacle to an agent adopting and using the product.",
-    "question": "None; the implementation already complies with the requirement.",
-    "attempts": 1
+    "question": "How should the `audit` command handle the case where `git blame` fails due to missing authorship metadata? Should it skip those lines, mark them as 'UNKNOWN', or fail the audit?",
+    "attempts": 2
   },
   "fleet": {
     "version": 1,
@@ -656,9 +656,9 @@
         "mission": "Find external evidence and define the next specialization",
         "parent": "crovia",
         "born": 5,
-        "attempts": 114,
+        "attempts": 115,
         "verified": 0,
-        "lastSeen": 118
+        "lastSeen": 119
       },
       {
         "id": "critic",
@@ -666,9 +666,19 @@
         "mission": "Challenge the proposed experiment independently",
         "parent": "crovia",
         "born": 5,
-        "attempts": 114,
+        "attempts": 115,
         "verified": 0,
-        "lastSeen": 118
+        "lastSeen": 119
+      },
+      {
+        "id": "specialist-ad1a40e48ce5fa83",
+        "role": "engineering",
+        "mission": "Validate that the `audit` command's reliance on native `git` commands (numstat/blame) produces reproducible survival metrics when run in a disposable environment, specifically testing the 'UNKNOWN' evidence class handling for commits lacking machine-readable authorship signals.",
+        "parent": "crovia",
+        "born": 119,
+        "attempts": 1,
+        "verified": 0,
+        "lastSeen": 119
       },
       {
         "id": "specialist-23ee3f07fec76f40",
@@ -719,24 +729,14 @@
         "attempts": 1,
         "verified": 0,
         "lastSeen": 114
-      },
-      {
-        "id": "specialist-8b946ce834d9cdde",
-        "role": "engineering",
-        "mission": "Validate that the 'survival-discover' rate-limit backoff logic in PR #110 correctly handles sequential HTTP 403 responses without truncating the search queue, ensuring the 90-minute deadline is respected only after exhausting the retry budget.",
-        "parent": "crovia",
-        "born": 113,
-        "attempts": 1,
-        "verified": 0,
-        "lastSeen": 113
       }
     ],
     "last": {
-      "episode": "1798834039060-6ec53d2b",
+      "episode": "1798852942774-961c1b69",
       "status": "stopped",
       "membersUsed": [
         "scout",
-        "specialist-23ee3f07fec76f40",
+        "specialist-ad1a40e48ce5fa83",
         "critic"
       ],
       "modelCalls": 7,
