@@ -12622,7 +12622,15 @@
    "re pnx verify reach.sheet.json --policy egress-policy.json"
   ]
  },
- "doi": null,
- "concept_doi": null,
- "zenodo": null
+ "doi": "10.5281/zenodo.25877624",
+ "concept_doi": "10.5281/zenodo.25877623",
+ "zenodo": {
+  "record_url": "https://zenodo.org/records/25877624",
+  "record_id": 25877624,
+  "version": "#15",
+  "sandbox": false,
+  "published_at": "2027-01-01T21:04:33Z",
+  "historical_backfill": true,
+  "series_concept_doi": "10.5281/zenodo.22863965"
+ }
 }
